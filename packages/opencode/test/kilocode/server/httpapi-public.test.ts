@@ -14,6 +14,7 @@ import { SessionPaths } from "../../../src/server/routes/instance/httpapi/groups
 import { PublicApi } from "../../../src/server/routes/instance/httpapi/public"
 
 type Schema = {
+  $ref?: string
   anyOf?: Schema[]
   items?: Schema
   properties?: Record<string, Schema>
@@ -22,12 +23,17 @@ type Schema = {
   minLength?: number
   maxLength?: number
   pattern?: string
+  minimum?: number
+  maximum?: number
+  exclusiveMinimum?: number
+  required?: string[]
 }
 
 type Parameter = {
   in?: string
   name?: string
   schema?: Schema
+  required?: boolean
 }
 
 type Method = "get" | "post" | "patch" | "put"

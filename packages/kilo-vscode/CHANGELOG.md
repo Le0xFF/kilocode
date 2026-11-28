@@ -14,6 +14,23 @@ This build is the **offline `leocode` fork** of Kilo Code, synced to upstream v7
 - New in this cycle: in-memory Basic proxy authentication for the `kilo serve` backend — corporate proxy credentials are pushed to the CLI over the authenticated loopback API and held in process memory only (never in environment variables or on disk), applied per-request. Set them with the "Kilo Code: Set Proxy Credentials" palette command (or the Network settings tab), or zero-config via `http.proxy` with inline `user:pass@`; "Clear"/"Show Proxy Credentials Status" commands manage and inspect them (host + username only, never the password). Session-only by default, or optionally remembered in the OS keychain (VS Code SecretStorage) and re-pushed on every backend restart. Basic is the only supported scheme (Digest/NTLM planned as dependency-free backends; Kerberos needs an OS native backend; unsupported schemes can be bridged with a local forwarder such as gost, squid + `ntlm_auth`, or ccproxy). "Take Heap Snapshot" is refused while credentials are active, and OS-level crash-dump collection should be avoided in that window.
 - Close-out (2026-11-07): all gates green (typecheck, lint, root guards, `check:offline` 18/18, unit suite, `compile`, `package:vsix` with the `dist/node_modules` playwright-runtime self-check carrying Playwright 1.64.1, offline smoke `/provider` = local/configured providers only); visual baselines regenerated once — 8 new Agent Manager splash story baselines added (the splash is off by default, so the baselines capture the states the suite renders for it) and every other baseline compared unchanged; the window's one modified PNG (`agentmanager/readable-chat-420`) sits in the upstream SKIP set adopted in S7c, so it keeps its v7.8.17 baseline — the single deferred item.
 
+## 7.8.30
+
+### Minor Changes
+
+- [#16080](https://github.com/Kilo-Org/kilocode/pull/16080) [`54de37a`](https://github.com/Kilo-Org/kilocode/commit/54de37a85dfef8feb828382d8a71f84139857121) - Retire the Mercury Edit 2 autocomplete models and Next Edit. Codestral is now the default autocomplete model, and saved Mercury or Inception selections use Codestral. The SDK no longer has `client.kilo.edit`, and `@kilocode/kilo-gateway` no longer exports `./edit` or `./edit-prompt`.
+
+### Patch Changes
+
+- Updated dependencies [[`37b2900`](https://github.com/Kilo-Org/kilocode/commit/37b2900fcb6223fec33c2bd5f59263e93682c670), [`8a762f8`](https://github.com/Kilo-Org/kilocode/commit/8a762f8487734a5db566cbd8938f84dec9076379), [`54de37a`](https://github.com/Kilo-Org/kilocode/commit/54de37a85dfef8feb828382d8a71f84139857121)]:
+  - @kilocode/sdk@7.9.0
+  - @kilocode/kilo-gateway@7.9.0
+  - @kilocode/kilo-ui@7.8.29
+  - @kilocode/plugin@7.8.29
+  - @opencode-ai/ui@7.8.29
+  - @opencode-ai/core@7.8.29
+  - @kilocode/kilo-indexing@7.8.29
+
 ## 7.8.28
 
 ## 7.8.26

@@ -70,7 +70,7 @@ describe("KiloSession.providerCost — raw AI SDK usage escape hatch", () => {
     expect(result.cost).toBe(0.879694)
   })
 
-  test("ignores provider `cost` when no upstream_inference_cost is reported", () => {
+  test("ignores normalized OpenRouter metadata in favor of the raw usage", () => {
     const result = SessionNs.getUsage({
       model: model(),
       usage: new Usage({
