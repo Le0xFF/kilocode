@@ -41,6 +41,11 @@ const ProvidersTab: Component = () => {
 
   onCleanup(action.dispose)
 
+  // Offline fork: the Kilo Gateway provider is hard-cut from /provider, so the
+  // gateway "signed in" / failure memos are dropped; the generic provider-read
+  // failure flag (#16505-era loadFailed) is kept for the local-surface rows.
+  const loadFailed = provider.loadFailed
+
   const connectedProviders = createMemo(() => {
     const all = provider.providers()
     const configured = new Set(Object.keys(config().provider ?? {}))
@@ -139,6 +144,20 @@ const ProvidersTab: Component = () => {
 
   return (
     <div>
+      {/* Reports the provider read itself, so it stays visible for every provider row. */}
+      <Show when={loadFailed()}>
+        <span
+          style={{
+            display: "block",
+            "margin-top": "8px",
+            "font-size": "var(--kilo-font-size-12)",
+            color: "var(--vscode-errorForeground)",
+          }}
+        >
+          {language.t("dialog.model.loadFailed")}
+        </span>
+      </Show>
+
       {/* Connected providers */}
       <h4 style={{ "margin-top": "16px", "margin-bottom": "8px" }}>
         {language.t("settings.providers.section.connected")}
