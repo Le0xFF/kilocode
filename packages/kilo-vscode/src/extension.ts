@@ -130,14 +130,8 @@ export async function activate(context: vscode.ExtensionContext) {
         .reregisterIfEnabled()
         .catch((error) => console.warn("[Kilo New] Playwright MCP re-registration failed:", error))
       const config = connectionService.getServerConfig()
-      if (config) {
-        telemetry.configure(config.baseUrl, config.password)
-        // Sync the CLI's PostHog client with the current consent state. The
-        // CLI reads KILO_TELEMETRY_LEVEL once at spawn, so without this call
-        // a fresh CLI started while VS Code telemetry was off would stay
-        // opted out for the rest of the session.
-        telemetry.setEnabled(vscode.env.isTelemetryEnabled)
-      }
+      // Telemetry is removed from the offline fork (level pinned off); configure is a no-op.
+      if (config) telemetry.configure(config.baseUrl, config.password)
     }
   })
 

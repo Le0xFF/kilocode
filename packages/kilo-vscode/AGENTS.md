@@ -53,7 +53,7 @@ The VS Code extension spawns or connects to a `kilo serve` process and communica
 | `packages/kilo-vscode/` | `kilo-code-offline` | **This package.** VS Code extension. |
 | `packages/kilo-gateway/` | `@kilocode/kilo-gateway` | **Absent in this fork** (pruned in the offline fork, invariant I7) — upstream role: auth (device flow), AI provider routing (OpenRouter), Kilo API integration (profile, balance, teams) |
 | `packages/kilo-ui/` | `@kilocode/kilo-ui` | SolidJS component library (40+ components, built on `@kobalte/core`). Shared by this extension's webview and docs screenshot stories |
-| `packages/kilo-telemetry/` | `@kilocode/kilo-telemetry` | **Absent in this fork** (pruned in the offline fork, invariant I7) — upstream role: PostHog analytics + OpenTelemetry tracing for the CLI |
+| `packages/kilo-telemetry/` | `@kilocode/kilo-telemetry` | **Absent in this fork** (pruned in the offline fork, invariant I7) — upstream role: PostHog analytics + OpenTelemetry tracing for the CLI. The upstream telemetry-preference / level API (`#16342`) is likewise neutralized in this fork: preference UI removed, level pinned off, endpoint absent by construction (invariant I19) |
 | `packages/kilo-i18n/` | `@kilocode/kilo-i18n` | Translation strings (16 languages) |
 | `packages/kilo-docs/` | `@kilocode/kilo-docs` | **Absent in this fork** (docs site pruned; only the `public/` directory with screenshot-test baselines is retained) |
 

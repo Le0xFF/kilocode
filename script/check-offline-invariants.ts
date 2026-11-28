@@ -2,7 +2,7 @@
 // kilocode_change - new file
 
 /**
- * Deterministic, read-only guard that asserts the 18 offline invariants (I1–I18)
+ * Deterministic, read-only guard that asserts the 19 offline invariants (I1–I19)
  * from `docs/upstream-sync.md`. It translates each invariant's grep/`ls` command
  * into a programmatic check so a future upstream sync cannot silently re-activate
  * online surface (models.dev fetch, network probes, gateway/telemetry packages,
@@ -620,6 +620,68 @@ const fail = (id: string, name: string, detail: string) => results.push({ id, na
     if (parts.length === 0) pass("I18", "probe short-circuit wired")
     else fail("I18", "probe short-circuit wired", parts.join("; "))
   }
+}
+
+// ---------------------------------------------------------------------------
+// I19 — Telemetry permanently disabled and removed (offline-fork hard
+// requirement, a guard-only approach is rejected). No code path can re-enable
+// telemetry: (a) no live KILO_TELEMETRY_LEVEL reference in production code
+// (tests excluded — the env name may linger in test/ fixtures), (b) the
+// telemetry-preference UI/handlers are absent from the extension AND the
+// telemetry HTTP surface (group + handler) stays deleted, and (c) the
+// experimental.openTelemetry flag is pinned to off (config decoding default
+// false) and never set to a non-off value by fork code. Comments are stripped
+// so a comment naming any of these cannot satisfy or fake a check.
+// ---------------------------------------------------------------------------
+{
+  const parts: string[] = []
+  const prodPrefixes = ["packages/opencode/src/", "packages/kilo-vscode/src/"]
+  const prodFiles = tracked.filter((f) => f.endsWith(".ts") && prodPrefixes.some((p) => f.startsWith(p)))
+
+  // Comment-stripped production code, read once and reused by every sub-check.
+  const prodText = new Map<string, string>()
+  for (const file of prodFiles) {
+    const text = await readText(file)
+    if (text !== null) prodText.set(file, withoutComments(text))
+  }
+  const envOff2 = [...prodText.entries()].filter(([, code]) => code.includes("KILO_TELEMETRY_LEVEL")).map(([file]) => file)
+  if (envOff2.length > 0) parts.push(`live KILO_TELEMETRY_LEVEL in production code: ${envOff2.slice(0, 5).join(", ")}`)
+
+  // (b) Telemetry preference surface absent: no setTelemetryLevel handler or
+  // telemetryLevelResult message in the extension, and the telemetry HTTP
+  // group + handler stay deleted (keep-deleted).
+  const extOffenders = [...prodText.entries()].filter(([file, code]) => file.startsWith("packages/kilo-vscode/src/") && (code.includes("setTelemetryLevel") || code.includes("telemetryLevelResult"))).map(([file]) => file)
+  if (extOffenders.length > 0) parts.push(`telemetry preference handler present in extension: ${extOffenders.slice(0, 5).join(", ")}`)
+  const surface = ["packages/opencode/src/kilocode/server/httpapi/groups/telemetry.ts", "packages/opencode/src/kilocode/server/httpapi/handlers/telemetry.ts"]
+  const surfacePresent = surface.filter((p) => hasFile(p))
+  if (surfacePresent.length > 0) parts.push(`telemetry HTTP surface reappeared: ${surfacePresent.join(", ")}`)
+
+  // (c) experimental.openTelemetry is pinned to off: the config decoding
+  // default is false (not true), and no fork code assigns openTelemetry: true.
+  const cfgRel = "packages/core/src/v1/config/config.ts"
+  const cfg = await readText(cfgRel)
+  if (cfg === null) {
+    parts.push(`${cfgRel} not found`)
+  } else {
+    const line = withoutComments(cfg).split("\n").find((l) => l.includes("openTelemetry:"))
+    if (line === undefined) parts.push(`${cfgRel} has no openTelemetry schema field`)
+    else if (!/succeed\(\s*false\s*\)/.test(line) || /succeed\(\s*true\s*\)/.test(line)) parts.push(`${cfgRel} openTelemetry default is not pinned to false`)
+  }
+  const trueAssign = [...prodText.entries()].filter(([, code]) => /openTelemetry\s*:\s*true\b/.test(code)).map(([file]) => file)
+  for (const file of tracked.filter((f) => f.endsWith(".ts") && f.startsWith("packages/core/src/"))) {
+    const text = await readText(file)
+    if (text === null) continue
+    if (/openTelemetry\s*:\s*true\b/.test(withoutComments(text))) trueAssign.push(file)
+  }
+  if (trueAssign.length > 0) parts.push(`openTelemetry set to true in: ${[...new Set(trueAssign)].slice(0, 5).join(", ")}`)
+
+  if (parts.length === 0)
+    pass(
+      "I19",
+      "telemetry disabled and removed",
+      "no KILO_TELEMETRY_LEVEL in production code; preference handlers + telemetry HTTP surface absent; openTelemetry pinned off",
+    )
+  else fail("I19", "telemetry disabled and removed", parts.join("; "))
 }
 
 // ---------------------------------------------------------------------------

@@ -148,6 +148,12 @@ Ogni invariante va ri-verificata con grep dopo il merge (i path sono relativi a 
 | Playwright runtime 1.64.1 (S7c) | bump `playwright-core`/`@playwright/test` 1.57.0/1.59 → 1.64.1; assert di `script/pack-vsix.ts` + `tests/unit/vsix-packaging.test.ts` aggiornati se pinnano la versione; il runtime resta nel payload `dist/node_modules` (I11) — auto-verificato da `package:vsix` al close-out |
 | Baseline PNG (S7c ×1 M, S7d ×8 A) | NON mergiate nelle slice: rigenerate una sola volta al close-out (questo sync: `readable-chat-420` + 8 `splash-*`, splash off-by-default → le baseline catturano gli stati che la suite renderizza); mai `git rm` in blocco su `packages/kilo-docs/` |
 
+### Casi limite emersi nel sync v7.8.30 → v7.8.31 (2026-11-28, S11)
+
+| Caso | Gestione |
+|---|---|
+| `#16342` core telemetry-level API: preference nel About tab + endpoint `/telemetry/*` + rigenerazione SDK | Neutralizzato come "assente per costruzione". Decisione: **endpoint rimosso (keep-deleted)**, non "kept-but-forced-off". Rimossi dalla estensione la riga UI della preference e i message handlers; il default `experimental.openTelemetry` è pinna a `false` (chiave inerte); il backend spawnato non riceve env di telemetria; il group `/telemetry/*` resta non registrato e la rigenerazione SDK sparisce le route telemetry. Nessuna path utente può abilitare la telemetria. Bloccato dall'invariante **I19** (aggiunta in questo sync a `script/check-offline-invariants.ts`: no `KILO_TELEMETRY_LEVEL` live in prod, no handler/route telemetry-level, `openTelemetry` pinna a `false`). Effetto su S12: `#16293` (endpoint core gemello) si risolve come "già fatto" — verificare, non ri-editare. |
+
 ## Rollback
 
 Il tag `pre-sync-*` congela il HEAD di `leocode` prima del merge:

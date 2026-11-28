@@ -350,8 +350,10 @@ export const Info = Schema.Struct({
         description: "API key sent as a bearer token to the custom speech-to-text base URL",
       }),
       // kilocode_change end
-      openTelemetry: Schema.Boolean.pipe(Schema.optional, Schema.withDecodingDefault(Effect.succeed(true))).annotate({
-        description: "Enable telemetry. Set to false to opt-out.",
+      // kilocode_change start - offline fork: telemetry is removed (no client), so pin the
+      // experimental telemetry flag to off. The key is inert in the fork; see invariant I19.
+      openTelemetry: Schema.Boolean.pipe(Schema.optional, Schema.withDecodingDefault(Effect.succeed(false))).annotate({
+        description: "Telemetry is disabled in the offline fork (always off); this key is inert.",
       }),
       // kilocode_change end
       primary_tools: Schema.optional(Schema.mutable(Schema.Array(Schema.String))).annotate({

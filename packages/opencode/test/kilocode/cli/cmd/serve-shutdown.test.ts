@@ -45,7 +45,6 @@ process.stdin.once("data", () => process.emit("SIGTERM"))
         KILO_DISABLE_PROJECT_CONFIG: "1",
         KILO_DISABLE_AUTOUPDATE: "1",
         KILO_DISABLE_MODELS_FETCH: "1",
-        KILO_TELEMETRY_LEVEL: "off",
         KILO_PURE: "1",
         KILO_SERVER_PASSWORD: "",
         KILO_PARENT_PID: "",

@@ -215,6 +215,8 @@ export class ServerManager {
           ...bwrapEnv,
           ...resolveRipgrepEnv(cliPath),
           ...extraEnv,
+          // Telemetry is removed from the offline fork (level pinned off); the spawned
+          // backend receives no telemetry env. See check-offline invariant I19.
           KILO_EXPERIMENTAL_CLAUDE_MIGRATION: claudeMigration,
         },
         stdio: ["ignore", "pipe", "pipe"],
