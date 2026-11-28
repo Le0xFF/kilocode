@@ -84,7 +84,6 @@ export async function activate(context: vscode.ExtensionContext) {
   })
   context.subscriptions.push(vscode.window.onDidChangeActiveColorTheme(() => browserBroker.retheme()))
 
-
   // Shared proxy-auth credential state (session-only by default; stored in the
   // OS keychain only when the user opts in). One instance for the whole window.
   const proxyAuthState = new ProxyAuthState(context.secrets, readEffectiveProxy)
@@ -391,14 +390,11 @@ export async function activate(context: vscode.ExtensionContext) {
   const autoApprove = registerToggleAutoApprove(
     context,
     connectionService,
-    (sessionId) => {
-      if (sessionId) {
-        const dir =
-          provider.getSessionDirectories().get(sessionId) ?? agentManagerProvider.getSessionDirectories().get(sessionId)
-        if (dir) return dir
-      }
-      return defaultDir()
-    },
+    (sessionId) =>
+      sessionId
+        ? (provider.getSessionDirectories().get(sessionId) ??
+          agentManagerProvider.getSessionDirectories().get(sessionId))
+        : undefined,
     () => {
       const dirs = new Set([defaultDir()])
       for (const dir of provider.getSessionDirectories().values()) dirs.add(dir)
@@ -451,10 +447,10 @@ export async function activate(context: vscode.ExtensionContext) {
         agentManagerProvider.deserializePanel(ctx)
         return Promise.resolve()
       },
-}),
+    }),
   )
 
-// Create diff virtual provider (lightweight single-file diff for permission approval)
+  // Create diff virtual provider (lightweight single-file diff for permission approval)
   const diffVirtualProvider = new DiffVirtualProvider(context.extensionUri)
   provider.setDiffVirtualProvider(diffVirtualProvider)
   agentManagerHost.setDiffVirtualProvider(diffVirtualProvider)
@@ -577,7 +573,7 @@ export async function activate(context: vscode.ExtensionContext) {
     }),
   )
 
-// Task-close commands stop work on whichever surface the user is on, so they
+  // Task-close commands stop work on whichever surface the user is on, so they
   // resolve their target from the last focused surface rather than from panel
   // activation alone.
   const taskTarget = () =>
@@ -602,7 +598,7 @@ export async function activate(context: vscode.ExtensionContext) {
     vscode.commands.registerCommand("kilo-code.new.sidebarTitle.historyButtonClicked", () => {
       track("kilo-code.new.historyButtonClicked")
     }),
-vscode.commands.registerCommand("kilo-code.new.sidebarTitle.agentManagerOpen", () => {
+    vscode.commands.registerCommand("kilo-code.new.sidebarTitle.agentManagerOpen", () => {
       track("kilo-code.new.agentManagerOpen")
     }),
     vscode.commands.registerCommand("kilo-code.new.sidebarTitle.settingsButtonClicked", () => {
@@ -613,13 +609,13 @@ vscode.commands.registerCommand("kilo-code.new.sidebarTitle.agentManagerOpen", (
       if (tab) tab.postMessage({ type: "action", action: "plusButtonClicked" })
       else provider.postMessage({ type: "action", action: "plusButtonClicked" })
     }),
-vscode.commands.registerCommand("kilo-code.new.closeTask", () => {
+    vscode.commands.registerCommand("kilo-code.new.closeTask", () => {
       taskTarget().postMessage({ type: "action", action: "closeTask" })
     }),
     vscode.commands.registerCommand("kilo-code.new.closeAllTasks", () => {
       taskTarget().postMessage({ type: "action", action: "closeAllTasks" })
     }),
-vscode.commands.registerCommand("kilo-code.new.agentManagerOpen", () => {
+    vscode.commands.registerCommand("kilo-code.new.agentManagerOpen", () => {
       agentManagerProvider.openPanel()
     }),
     vscode.commands.registerCommand("kilo-code.new.historyButtonClicked", () => {
@@ -872,7 +868,6 @@ export async function deactivate() {
   }
   TelemetryProxy.getInstance().shutdown()
   await agentManager?.shutdown()
-
 }
 
 /** Current IDE color scheme, so the Integrated Browser matches the editor theme. */
@@ -887,7 +882,6 @@ function openKiloInNewTab(
   attach: (panel: vscode.WebviewPanel) => KiloProvider,
   diffVirtualProvider: DiffVirtualProvider,
   autoApprove: ReturnType<typeof registerToggleAutoApprove>,
-
 ) {
   const panel = vscode.window.createWebviewPanel(
     "kilo-code.new.TabPanel",

@@ -1,4 +1,3 @@
-
 export const anacondaDesktopDict = {
   "provider.anaconda.title.connect": "Anaconda Desktop'a bağlan",
   "provider.anaconda.title.manage": "Anaconda Desktop'ı yönet",
@@ -59,27 +58,33 @@ export const dict = {
   "settings.experimental.conversationPromptHistory.description":
     "İstem geçmişini (ArrowUp/ArrowDown) tüm sohbetlerde tek bir geçmiş paylaşmak yerine her sohbet için ayrı tutun.",
   "settings.experimental.claudeMigration.title": "Claude Code Migration (Experimental)",
-  "settings.experimental.claudeMigration.description": "On the next backend start, import supported global CLAUDE.md instructions, simple skills, and disabled MCP definitions. This runs once with no automatic retry; global Claude instructions and skills are then handed off to Kilo. Claude files stay unchanged; keep them if you still use Claude Code.",
+  "settings.experimental.claudeMigration.description":
+    "On the next backend start, import supported global CLAUDE.md instructions, simple skills, and disabled MCP definitions. This runs once with no automatic retry; global Claude instructions and skills are then handed off to Kilo. Claude files stay unchanged; keep them if you still use Claude Code.",
   "settings.experimental.agentManagerSplash.title": "Agent Manager karşılama ekranı",
   "settings.experimental.agentManagerSplash.description":
     "İş akışı örnekleriyle yeni Agent Manager tanıtımını deneyin. Hemen uygulanır.",
   "settings.agentBehaviour.pushFixes.title": "Push Pull Request Fixes",
-  "settings.agentBehaviour.pushFixes.description": "When you send pull request CI failures or review comments to the agent, or update a worktree from its base, ask it to commit and push so the pull request updates. Permission prompts still apply. Turn off to keep commits manual.",
+  "settings.agentBehaviour.pushFixes.description":
+    "When you send pull request CI failures or review comments to the agent, or update a worktree from its base, ask it to commit and push so the pull request updates. Permission prompts still apply. Turn off to keep commits manual.",
   "session.activity.waiting": "Yanıt veya onay bekleniyor.",
   "session.activity.scheduled": "Zamanlanmış bir uyandırmayı bekliyor.",
   "session.tabs.switcher.scheduled": "Zamanlandı",
   "session.tabs.pinHint": "Sabitlemek veya kaldırmak için Shift+tıkla",
   "settings.display.presets.title": "Görüntüleme ön ayarları",
-  "settings.display.presets.description": "Aşağıdaki görüntüleme seçeneklerini değiştirir, izinleri değil. Uygulamak için kaydedin.",
+  "settings.display.presets.description":
+    "Aşağıdaki görüntüleme seçeneklerini değiştirir, izinleri değil. Uygulamak için kaydedin.",
   "settings.display.preview.title": "Önizleme",
   "settings.display.preview.model": "Örnek model",
   "settings.display.preview.prompt": "Selamlamadaki fazla boşlukları kaldırın ve testleri kontrol edin.",
-  "settings.display.preview.reasoning": "**Selamlamayı kontrol et.** İşlev, düz bir ad ve iki ucunda fazla boşluk bulunan bir ad için aynı selamlamayı üretmelidir. Mevcut işlev imzasını ve selamlama biçimini koruyacağım ve yalnızca adın döndürülen dizeye nasıl girdiğini değiştireceğim.\n\n`  Ada  ` gibi bir girdide istenmeyen boşluklar girdiye aittir, selamlama şablonuna değil. Tamamlanmış selamlamayı kırpmak, adın yanında boşluk bırakırdı. Bu nedenle kırpma işlemi, ad eklenmeden önce yapılmalıdır.\n\n`trim()` işlevinin her iki uçtaki boşlukları kaldırdığını ve yeni bir dize döndürdüğünü doğrulamak için dize belgelerini kontrol edeceğim. Özgün girdiyi değiştirmeden bırakmalıdır. Bu değişiklik için düzenli ifade, ek bağımlılık veya ayrı bir yardımcı işleve gerek yoktur.\n\nBir adın içindeki boşluklar bozulmadan kalmalıdır. `Ada Lovelace` gibi bir ad `AdaLovelace` olmamalı ve büyük/küçük harf durumu değişmemelidir. Boş veya yalnızca boşluk içeren bir girdi, bu odaklı düzeltmenin parçası olarak yeni bir yedek selamlama gerektirmez.\n\nDeğişiklik, şablonun şu anda `name` kullandığı yerde `name.trim()` kullanılarak return ifadesinde kalabilir. Çevredeki noktalama işaretlerini ve selamlamadan sonraki kasıtlı boşluğu koruyacağım. Bu, diff'i küçük tutar ve davranışın incelenmesini kolaylaştırır.\n\nSon olarak `bun test greeting.test.ts` komutunu çalıştıracağım ve iki sonucu da kontrol edeceğim. Boşluklu ad durumu fazla boşlukların kaldırıldığını doğrulamalı, düz ad durumu ise mevcut çıktıyı korumalıdır. Değişikliği ve test sonuçlarını yalnızca komut tamamlandıktan sonra bildireceğim.",
+  "settings.display.preview.reasoning":
+    "**Selamlamayı kontrol et.** İşlev, düz bir ad ve iki ucunda fazla boşluk bulunan bir ad için aynı selamlamayı üretmelidir. Mevcut işlev imzasını ve selamlama biçimini koruyacağım ve yalnızca adın döndürülen dizeye nasıl girdiğini değiştireceğim.\n\n`  Ada  ` gibi bir girdide istenmeyen boşluklar girdiye aittir, selamlama şablonuna değil. Tamamlanmış selamlamayı kırpmak, adın yanında boşluk bırakırdı. Bu nedenle kırpma işlemi, ad eklenmeden önce yapılmalıdır.\n\n`trim()` işlevinin her iki uçtaki boşlukları kaldırdığını ve yeni bir dize döndürdüğünü doğrulamak için dize belgelerini kontrol edeceğim. Özgün girdiyi değiştirmeden bırakmalıdır. Bu değişiklik için düzenli ifade, ek bağımlılık veya ayrı bir yardımcı işleve gerek yoktur.\n\nBir adın içindeki boşluklar bozulmadan kalmalıdır. `Ada Lovelace` gibi bir ad `AdaLovelace` olmamalı ve büyük/küçük harf durumu değişmemelidir. Boş veya yalnızca boşluk içeren bir girdi, bu odaklı düzeltmenin parçası olarak yeni bir yedek selamlama gerektirmez.\n\nDeğişiklik, şablonun şu anda `name` kullandığı yerde `name.trim()` kullanılarak return ifadesinde kalabilir. Çevredeki noktalama işaretlerini ve selamlamadan sonraki kasıtlı boşluğu koruyacağım. Bu, diff'i küçük tutar ve davranışın incelenmesini kolaylaştırır.\n\nSon olarak `bun test greeting.test.ts` komutunu çalıştıracağım ve iki sonucu da kontrol edeceğim. Boşluklu ad durumu fazla boşlukların kaldırıldığını doğrulamalı, düz ad durumu ise mevcut çıktıyı korumalıdır. Değişikliği ve test sonuçlarını yalnızca komut tamamlandıktan sonra bildireceğim.",
   "settings.display.preview.shell": "Selamlama testini kontrol et",
-  "settings.display.preview.shellOutput": "bun test greeting.test.ts\n\n[pass] fazla boşlukları kaldırır\n[pass] düz bir adı korur\n\n2 test geçti",
+  "settings.display.preview.shellOutput":
+    "bun test greeting.test.ts\n\n[pass] fazla boşlukları kaldırır\n[pass] düz bir adı korur\n\n2 test geçti",
   "settings.display.preview.query": "Dize kırpma",
   "settings.display.preview.result": "trim() bir dizenin her iki ucundaki boşlukları kaldırır.",
-  "settings.display.preview.answer": "Selamlama, fazla boşlukları kaldıracak şekilde güncellendi. Her iki test de geçiyor.",
+  "settings.display.preview.answer":
+    "Selamlama, fazla boşlukları kaldıracak şekilde güncellendi. Her iki test de geçiyor.",
   "settings.display.reasoningDisplay.expanded": "Genişletilmiş",
   "settings.display.reasoningDisplay.headline": "Başlık",
   "settings.display.reasoningDisplay.preview": "Önizleme",
@@ -279,6 +284,7 @@ export const dict = {
   "ui.permission.rule.removeFromAllowed": "İzin listesinden kaldır",
   "ui.permission.rule.addToDenied": "Engel listesine ekle",
   "ui.permission.rule.removeFromDenied": "Engel listesinden kaldır",
+  "ui.permission.rule.fromConfig": "Yapılandırma dosyası tarafından yönetilir",
   "ui.permission.toolLabel.read": "Oku",
   "ui.permission.toolLabel.edit": "Düzenle",
   "ui.permission.toolLabel.write": "Yaz",
@@ -740,19 +746,23 @@ export const dict = {
   "settings.network.proxy.title": "Proxy",
   "settings.network.proxy.none": "Proxy yapılandırılmadı (http.proxy boş veya proxy desteği kapalı).",
   "settings.network.inlineCredentials": "Satır içi kimlik bilgileri",
-  "settings.network.inlineCredentials.description": "http.proxy değeri kimlik bilgileri içerir; bunlar buradan yönetilen kimlik bilgilerine öncelik tanır.",
+  "settings.network.inlineCredentials.description":
+    "http.proxy değeri kimlik bilgileri içerir; bunlar buradan yönetilen kimlik bilgilerine öncelik tanır.",
   "settings.network.credentials.title": "Kimlik bilgileri",
-  "settings.network.credentials.description": "Kullanımdaki kimlik bilgilerinin ana makinesi, mekanizması ve kullanıcı adı; parola asla gösterilmez.",
+  "settings.network.credentials.description":
+    "Kullanımdaki kimlik bilgilerinin ana makinesi, mekanizması ve kullanıcı adı; parola asla gösterilmez.",
   "settings.network.credentials.none": "Yapılandırılmış kimlik bilgisi yok.",
   "settings.network.credentials.anonymous": "anonim",
   "settings.network.credentials.user": "kullanıcı: {{user}}",
   "settings.network.credentials.session": "yalnızca oturum",
   "settings.network.credentials.stored": "İS anahtarlığında saklanıyor",
   "settings.network.remember.title": "Kimlik bilgilerini hatırla",
-  "settings.network.remember.description": "Proxy kimlik bilgilerini işletim sistemi anahtarlığında güvenle saklar. İşaretlenmezse yalnızca bu oturum için tutulur.",
+  "settings.network.remember.description":
+    "Proxy kimlik bilgilerini işletim sistemi anahtarlığında güvenle saklar. İşaretlenmezse yalnızca bu oturum için tutulur.",
   "settings.network.set": "Ayarla",
   "settings.network.clear": "Temizle",
-  "settings.network.note": "Yalnızca Basic kimlik doğrulama. Digest, NTLM ve Kerberos proxy'leri henüz desteklenmiyor — harici bir yerel forwarder çalıştırıp http.proxy değerini ona yönlendirin.",
+  "settings.network.note":
+    "Yalnızca Basic kimlik doğrulama. Digest, NTLM ve Kerberos proxy'leri henüz desteklenmiyor — harici bir yerel forwarder çalıştırıp http.proxy değerini ona yönlendirin.",
 
   "common.add": "Ekle",
 
@@ -915,7 +925,8 @@ export const dict = {
   "settings.autoApprove.tool.list":
     "Dizin içerikleri listele. Bir dizindeki dosya ve klasörleri görüntülemeye izin verir.",
   "settings.autoApprove.tool.task": "Alt ajanlar başlat. Belirli görevler için özel alt ajanlar başlatmaya izin verir.",
-  "settings.autoApprove.tool.skill": "Becerileri yükle. Ada göre önceden tanımlanmış becerileri yüklemeye izin verir.",  "settings.autoApprove.tool.todoreadwrite":
+  "settings.autoApprove.tool.skill": "Becerileri yükle. Ada göre önceden tanımlanmış becerileri yüklemeye izin verir.",
+  "settings.autoApprove.tool.todoreadwrite":
     "Görev listesini yönet. Dahili görev listesini okuma ve güncellemeye izin verir.",
   "settings.autoApprove.tool.webfetch": "URL getir. Belirli bir URL'den içerik almaya izin verir.",
   "settings.autoApprove.tool.doom_loop":
@@ -1042,7 +1053,8 @@ export const dict = {
   "settings.providers.subagentModel.description":
     "task-tool alt aracıları için varsayılan model ve akıl yürütme çabası. Çağıran aracının modelini devralmak için boş bırakın.",
   "settings.models.hidePromptTraining.title": "İstemlerle eğitilen modelleri gizle",
-  "settings.models.hidePromptTraining.description": "Sağlayıcıları istemlerinizi eğitim için kullanabilecek modelleri gizleyin.",
+  "settings.models.hidePromptTraining.description":
+    "Sağlayıcıları istemlerinizi eğitim için kullanabilecek modelleri gizleyin.",
   "settings.providers.modeModels": "Mod Başına Model",
   "settings.providers.modeModels.description":
     "Belirli modlar için varsayılan modeli geçersiz kılın. Ayarlanmadıysa genel varsayılan model kullanılır.",
@@ -1278,29 +1290,39 @@ export const dict = {
   "migration.roo.empty": "No Roo Code sessions found.",
   "prompt.paste.expand": "Click to expand pasted text",
   "prompt.action.autoApprove.sandboxExcluded": "Sandbox escalation prompts are always excluded.",
-  "prompt.action.sandbox.description.escalation": "Permission rules and auto-approve apply inside the sandbox. Commands that must leave it always ask.",
+  "prompt.action.sandbox.description.escalation":
+    "Permission rules and auto-approve apply inside the sandbox. Commands that must leave it always ask.",
   "settings.agentBehaviour.sharedAgentBoard.title": "Kilo Swarm",
-  "settings.agentBehaviour.sharedAgentBoard.description": "Share a board between a main session and its task subagents, including nested subagents. Use it for parallel solution attempts or complementary work, not every task.",
-  "settings.models.speechToText.disabledDescription": "No transcription source is configured. Enter an OpenAI-compatible transcription base URL and API key above to use voice input.",
-  "settings.models.speechToText.remoteDescription": "Voice input is unavailable in remote windows. Open Kilo in a local window to use the microphone.",
+  "settings.agentBehaviour.sharedAgentBoard.description":
+    "Share a board between a main session and its task subagents, including nested subagents. Use it for parallel solution attempts or complementary work, not every task.",
+  "settings.models.speechToText.disabledDescription":
+    "No transcription source is configured. Enter an OpenAI-compatible transcription base URL and API key above to use voice input.",
+  "settings.models.speechToText.remoteDescription":
+    "Voice input is unavailable in remote windows. Open Kilo in a local window to use the microphone.",
   "settings.models.speechToTextModel.title": "Speech to Text Model",
-  "settings.models.speechToTextModel.description": "Transcription model used by the local Kilo backend. Leave empty to use the default model.",
-  "settings.models.speechToTextModel.customDescription": "Model ID sent to your custom transcription endpoint, for example whisper-1. Voice input is unavailable until you set one.",
+  "settings.models.speechToTextModel.description":
+    "Transcription model used by the local Kilo backend. Leave empty to use the default model.",
+  "settings.models.speechToTextModel.customDescription":
+    "Model ID sent to your custom transcription endpoint, for example whisper-1. Voice input is unavailable until you set one.",
   "settings.models.speechToTextModel.customPlaceholder": "whisper-1",
   "settings.models.speechToTextBaseUrl.title": "Speech to Text Base URL",
-  "settings.models.speechToTextBaseUrl.description": "Use an OpenAI-compatible transcription API instead of the local backend. Models are read from /models and audio is sent to /audio/transcriptions. Leave empty to use the local backend.",
+  "settings.models.speechToTextBaseUrl.description":
+    "Use an OpenAI-compatible transcription API instead of the local backend. Models are read from /models and audio is sent to /audio/transcriptions. Leave empty to use the local backend.",
   "settings.models.speechToTextBaseUrl.placeholder": "https://api.openai.com/v1",
   "settings.models.speechToTextApiKey.title": "Speech to Text API Key",
-  "settings.models.speechToTextApiKey.description": "Bearer token sent to the custom transcription base URL. Stored in your Kilo config file.",
+  "settings.models.speechToTextApiKey.description":
+    "Bearer token sent to the custom transcription base URL. Stored in your Kilo config file.",
   "settings.models.speechToTextApiKey.placeholder": "sk-...",
   "settings.experimental.browserAutomation.title": "Integrated Browser",
   "settings.experimental.browserAutomation.description":
     "Agent Manager'da yerel uygulama önizlemelerini gösterin ve browser_open aracını Agent Manager oturumlarına sunun.",
   "settings.experimental.browserAutomation.systemChrome.title": "Use System Chrome",
-  "settings.experimental.browserAutomation.systemChrome.description": "Use installed Google Chrome for the Integrated Browser. Disable only when a compatible Playwright Chromium browser is already installed.",
+  "settings.experimental.browserAutomation.systemChrome.description":
+    "Use installed Google Chrome for the Integrated Browser. Disable only when a compatible Playwright Chromium browser is already installed.",
   "settings.context.compactionModel.hint": "To choose which model is used for compaction, see the Models settings.",
   "settings.display.reasoningDisplay.title": "Reasoning Blocks",
-  "settings.display.reasoningDisplay.description": "Choose how reasoning blocks start. Expanded shows the full text, Preview caps it to a short scrolling preview, and Headline shows only the title and streaming indicator until you open it.",
+  "settings.display.reasoningDisplay.description":
+    "Choose how reasoning blocks start. Expanded shows the full text, Preview caps it to a short scrolling preview, and Headline shows only the title and streaming indicator until you open it.",
   "settings.providers.action.changeApiKey": "Change API key",
   "ui.permission.feedbackHint": "Enter to reject, Esc to cancel",
   "ui.permission.feedbackPlaceholder": "Tell Kilo what to do differently",
@@ -1311,9 +1333,11 @@ export const dict = {
   "diffViewer.comment.sendToGithub": "Send to GitHub #{{number}}",
   "diffViewer.comment.sendToKilo": "Send to Kilo",
   "diffViewer.comment.unavailable": "This line is not available in the current pull request snapshot.",
-  "notification.permission.descriptionSandboxEscalation": "This runs the whole command with filesystem and network restrictions removed, for this command only. Git must write to .git, which is read-only in the sandbox and outside the worktree in a linked worktree. Bash allow rules and auto-approve never approve this prompt automatically.",
+  "notification.permission.descriptionSandboxEscalation":
+    "This runs the whole command with filesystem and network restrictions removed, for this command only. Git must write to .git, which is read-only in the sandbox and outside the worktree in a linked worktree. Bash allow rules and auto-approve never approve this prompt automatically.",
   "settings.experimental.codeMode.title": "Programmatic Tool Calling",
-  "settings.experimental.codeMode.description": "Route MCP tool calls through a confined JavaScript runtime with on-demand tool discovery instead of exposing every MCP tool directly. Saves context when many MCP tools are connected.",
+  "settings.experimental.codeMode.description":
+    "Route MCP tool calls through a confined JavaScript runtime with on-demand tool discovery instead of exposing every MCP tool directly. Saves context when many MCP tools are connected.",
   "prompt.issues.title": "Oturum sorunları",
   "prompt.mcp.openSettings": "Ayarlarda Aç",
   "prompt.mcp.provider": "{{name}} MCP",
@@ -1322,24 +1346,29 @@ export const dict = {
   "settings.agentBehaviour.editMcp.oauth.callbackPort": "Geri çağırma bağlantı noktası",
   "settings.agentBehaviour.editMcp.oauth.clientId": "İstemci kimliği",
   "settings.agentBehaviour.editMcp.oauth.clientSecret": "İstemci sırrı",
-  "settings.agentBehaviour.editMcp.oauth.help": "Sunucu önceden kayıtlı bir istemci gerektirmedikçe Otomatik olarak bırakın. İstemci sırrı Kilo yapılandırma dosyanızda saklanır.",
+  "settings.agentBehaviour.editMcp.oauth.help":
+    "Sunucu önceden kayıtlı bir istemci gerektirmedikçe Otomatik olarak bırakın. İstemci sırrı Kilo yapılandırma dosyanızda saklanır.",
   "settings.agentBehaviour.editMcp.oauth.mode": "Mod",
   "settings.agentBehaviour.editMcp.oauth.mode.automatic": "Otomatik",
   "settings.agentBehaviour.editMcp.oauth.mode.custom": "Özel istemci",
   "settings.agentBehaviour.editMcp.oauth.mode.disabled": "Devre dışı",
   "settings.agentBehaviour.editMcp.oauth.port.invalid": "1 ile 65535 arasında bir bağlantı noktası girin.",
   "settings.agentBehaviour.editMcp.oauth.redirectUri": "Yönlendirme URI'si",
-  "settings.agentBehaviour.editMcp.oauth.redirectUri.help": "Varsayılan değer http://127.0.0.1:19876/mcp/oauth/callback'tir ve geri çağırma bağlantı noktasını geçersiz kılar.",
+  "settings.agentBehaviour.editMcp.oauth.redirectUri.help":
+    "Varsayılan değer http://127.0.0.1:19876/mcp/oauth/callback'tir ve geri çağırma bağlantı noktasını geçersiz kılar.",
   "settings.agentBehaviour.editMcp.oauth.redirectUri.invalid": "Geçerli bir yönlendirme URI'si girin.",
   "settings.agentBehaviour.editMcp.oauth.scope": "Kapsam",
   "settings.agentBehaviour.editMcp.oauth.secret.invalid": "İstemci sırrı bir istemci kimliği gerektirir.",
   "settings.agentBehaviour.mcpRemoving": "Kaldırılıyor…",
   "settings.agentBehaviour.mcpResetAuth": "Oturumu sıfırla",
-  "settings.agentBehaviour.mcpResetAuth.confirm": "\"{{name}}\" için kaydedilmiş oturum temizlensin mi? Yeniden oturum açmanız gerekecek.",
+  "settings.agentBehaviour.mcpResetAuth.confirm":
+    '"{{name}}" için kaydedilmiş oturum temizlensin mi? Yeniden oturum açmanız gerekecek.',
   "settings.agentBehaviour.mcpResetAuth.title": "MCP oturumunu sıfırla",
   "settings.agentBehaviour.mcpSignIn.cancel": "Oturum açmayı iptal et",
-  "settings.agentBehaviour.removeMcp.bundleConfirm": "\"{{name}}\" MCP sunucusu ve eşlik eden becerileri kaldırılsın mı? Bu, bu Marketplace yüklemesine ait sunucuyu ve her beceriyi kaldırır.",
-  "settings.agentBehaviour.removeSkill.bundleConfirm": "\"{{name}}\" becerisi kaldırılsın mı? Bu, aynı Marketplace yüklemesinden {{mcp}} MCP sunucusunu ve her eşlik eden beceriyi de kaldıracaktır.",
+  "settings.agentBehaviour.removeMcp.bundleConfirm":
+    '"{{name}}" MCP sunucusu ve eşlik eden becerileri kaldırılsın mı? Bu, bu Marketplace yüklemesine ait sunucuyu ve her beceriyi kaldırır.',
+  "settings.agentBehaviour.removeSkill.bundleConfirm":
+    '"{{name}}" becerisi kaldırılsın mı? Bu, aynı Marketplace yüklemesinden {{mcp}} MCP sunucusunu ve her eşlik eden beceriyi de kaldıracaktır.',
   "task.todos.done": "Hepsi tamam",
   "task.todos.title": "Görevler",
   "settings.experimental.browserLinks.title": "Bağlantıların açılacağı yer",

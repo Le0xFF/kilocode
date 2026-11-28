@@ -1,4 +1,3 @@
-
 export const anacondaDesktopDict = {
   "provider.anaconda.title.connect": "توصيل Anaconda Desktop",
   "provider.anaconda.title.manage": "إدارة Anaconda Desktop",
@@ -57,12 +56,14 @@ export const dict = {
   "settings.experimental.conversationPromptHistory.description":
     "إبقاء سجل مطالبات الإدخال (استدعاء بالسهمين لأعلى/لأسفل) منفصلاً لكل محادثة بدلاً من مشاركة سجل واحد بين جميع المحادثات.",
   "settings.experimental.claudeMigration.title": "Claude Code Migration (Experimental)",
-  "settings.experimental.claudeMigration.description": "On the next backend start, import supported global CLAUDE.md instructions, simple skills, and disabled MCP definitions. This runs once with no automatic retry; global Claude instructions and skills are then handed off to Kilo. Claude files stay unchanged; keep them if you still use Claude Code.",
+  "settings.experimental.claudeMigration.description":
+    "On the next backend start, import supported global CLAUDE.md instructions, simple skills, and disabled MCP definitions. This runs once with no automatic retry; global Claude instructions and skills are then handed off to Kilo. Claude files stay unchanged; keep them if you still use Claude Code.",
   "settings.experimental.agentManagerSplash.title": "شاشة ترحيب Agent Manager",
   "settings.experimental.agentManagerSplash.description":
     "جرّب المقدمة الجديدة لـ Agent Manager مع أمثلة لسير العمل. تُطبّق فورًا.",
   "settings.agentBehaviour.pushFixes.title": "Push Pull Request Fixes",
-  "settings.agentBehaviour.pushFixes.description": "When you send pull request CI failures or review comments to the agent, or update a worktree from its base, ask it to commit and push so the pull request updates. Permission prompts still apply. Turn off to keep commits manual.",
+  "settings.agentBehaviour.pushFixes.description":
+    "When you send pull request CI failures or review comments to the agent, or update a worktree from its base, ask it to commit and push so the pull request updates. Permission prompts still apply. Turn off to keep commits manual.",
   "session.activity.waiting": "في انتظار إجابة أو موافقة.",
   "session.activity.scheduled": "في انتظار استيقاظ مجدول.",
   "session.tabs.switcher.scheduled": "مجدولة",
@@ -72,9 +73,11 @@ export const dict = {
   "settings.display.preview.title": "معاينة",
   "settings.display.preview.model": "نموذج تجريبي",
   "settings.display.preview.prompt": "أزل المسافات الزائدة من التحية وتحقق من الاختبارات.",
-  "settings.display.preview.reasoning": "**تحقق من التحية.** يجب أن تنتج الدالة التحية نفسها لاسم عادي واسم به مسافات زائدة في كلا الطرفين. سأحتفظ بتوقيع الدالة وتنسيق التحية الحاليين، وسأغيّر فقط كيفية دخول الاسم إلى السلسلة المعادة.\n\nبالنسبة لإدخال مثل `  Ada  `، تنتمي المسافات غير المرغوبة إلى الإدخال، لا إلى قالب التحية. تقليم التحية المكتملة سيترك مسافات بجوار الاسم. لذلك يجب أن تتم عملية التقليم قبل إدراج الاسم.\n\nسأراجع توثيق السلاسل للتأكد من أن `trim()` يزيل المسافات البيضاء من كلا الطرفين ويعيد سلسلة جديدة. وينبغي أن يترك الإدخال الأصلي دون تغيير. لا حاجة إلى تعبير نمطي أو تبعية أخرى أو دالة مساعدة منفصلة لهذا التغيير.\n\nيجب أن تبقى المسافات داخل الاسم كما هي. اسم مثل `Ada Lovelace` يجب ألا يصبح `AdaLovelace`، وينبغي ألا يتغير حال الأحرف. الإدخال الفارغ أو الذي يتكون من مسافات فقط لا يتطلب تحية احتياطية جديدة في إطار هذا الإصلاح المركّز.\n\nيمكن أن يبقى التعديل في تعبير الإرجاع باستخدام `name.trim()` حيث يستخدم القالب حاليًا `name`. سأحافظ على علامات الترقيم المحيطة والمسافة المقصودة بعد التحية. وهذا يبقي الفرق صغيرًا ويسهل مراجعة السلوك.\n\nأخيرًا، سأشغّل `bun test greeting.test.ts` وأتحقق من كلتا النتيجتين. يجب أن تؤكد حالة الاسم الحشو إزالة المسافات الزائدة، بينما تحمي حالة الاسم العادي المخرجات الحالية. لن أبلّغ عن التغيير ونتائج الاختبارات إلا بعد اكتمال الأمر.",
+  "settings.display.preview.reasoning":
+    "**تحقق من التحية.** يجب أن تنتج الدالة التحية نفسها لاسم عادي واسم به مسافات زائدة في كلا الطرفين. سأحتفظ بتوقيع الدالة وتنسيق التحية الحاليين، وسأغيّر فقط كيفية دخول الاسم إلى السلسلة المعادة.\n\nبالنسبة لإدخال مثل `  Ada  `، تنتمي المسافات غير المرغوبة إلى الإدخال، لا إلى قالب التحية. تقليم التحية المكتملة سيترك مسافات بجوار الاسم. لذلك يجب أن تتم عملية التقليم قبل إدراج الاسم.\n\nسأراجع توثيق السلاسل للتأكد من أن `trim()` يزيل المسافات البيضاء من كلا الطرفين ويعيد سلسلة جديدة. وينبغي أن يترك الإدخال الأصلي دون تغيير. لا حاجة إلى تعبير نمطي أو تبعية أخرى أو دالة مساعدة منفصلة لهذا التغيير.\n\nيجب أن تبقى المسافات داخل الاسم كما هي. اسم مثل `Ada Lovelace` يجب ألا يصبح `AdaLovelace`، وينبغي ألا يتغير حال الأحرف. الإدخال الفارغ أو الذي يتكون من مسافات فقط لا يتطلب تحية احتياطية جديدة في إطار هذا الإصلاح المركّز.\n\nيمكن أن يبقى التعديل في تعبير الإرجاع باستخدام `name.trim()` حيث يستخدم القالب حاليًا `name`. سأحافظ على علامات الترقيم المحيطة والمسافة المقصودة بعد التحية. وهذا يبقي الفرق صغيرًا ويسهل مراجعة السلوك.\n\nأخيرًا، سأشغّل `bun test greeting.test.ts` وأتحقق من كلتا النتيجتين. يجب أن تؤكد حالة الاسم الحشو إزالة المسافات الزائدة، بينما تحمي حالة الاسم العادي المخرجات الحالية. لن أبلّغ عن التغيير ونتائج الاختبارات إلا بعد اكتمال الأمر.",
   "settings.display.preview.shell": "تحقق من اختبار التحية",
-  "settings.display.preview.shellOutput": "bun test greeting.test.ts\n\n[pass] يزيل المسافات الزائدة\n[pass] يحافظ على اسم عادي\n\nنجح اختباران",
+  "settings.display.preview.shellOutput":
+    "bun test greeting.test.ts\n\n[pass] يزيل المسافات الزائدة\n[pass] يحافظ على اسم عادي\n\nنجح اختباران",
   "settings.display.preview.query": "تقليم السلاسل",
   "settings.display.preview.result": "trim() يزيل المسافات من كلا طرفي السلسلة.",
   "settings.display.preview.answer": "حُدّثت التحية لإزالة المسافات الزائدة. ينجح الاختباران.",
@@ -271,6 +274,7 @@ export const dict = {
   "ui.permission.rule.removeFromAllowed": "أزل من قائمة المسموح",
   "ui.permission.rule.addToDenied": "أضف إلى قائمة المرفوض",
   "ui.permission.rule.removeFromDenied": "أزل من قائمة المرفوض",
+  "ui.permission.rule.fromConfig": "تتم الإدارة بواسطة ملف تكوين",
   "ui.permission.toolLabel.read": "قراءة",
   "ui.permission.toolLabel.edit": "تعديل",
   "ui.permission.toolLabel.write": "كتابة",
@@ -578,7 +582,7 @@ export const dict = {
   "settings.agentBehaviour.title": "سلوك الوكيل",
   "settings.autoApprove.title": "الموافقة التلقائية",
   "settings.webTools.title": "أدوات الويب",
-  "settings.webTools.description": 'تكوين أتمتة المتصفح.',
+  "settings.webTools.description": "تكوين أتمتة المتصفح.",
   "settings.webTools.browserAutomation": "أتمتة المتصفح",
   "settings.checkpoints.title": "نقاط التحقق",
   "settings.display.title": "العرض",
@@ -728,19 +732,23 @@ export const dict = {
   "settings.network.proxy.title": "الوكيل",
   "settings.network.proxy.none": "لم يتم تعيين وكيل (http.proxy فارغ أو دعم الوكيل معطّل).",
   "settings.network.inlineCredentials": "بيانات اعتماد مضمّنة",
-  "settings.network.inlineCredentials.description": "قيمة http.proxy تضمّن بيانات اعتماد لها الأولوية على البيانات المُدارة هنا.",
+  "settings.network.inlineCredentials.description":
+    "قيمة http.proxy تضمّن بيانات اعتماد لها الأولوية على البيانات المُدارة هنا.",
   "settings.network.credentials.title": "بيانات الاعتماد",
-  "settings.network.credentials.description": "المضيف وآلية واسم المستخدم للبيانات المستخدمة؛ لا تُعرض كلمة المرور أبداً.",
+  "settings.network.credentials.description":
+    "المضيف وآلية واسم المستخدم للبيانات المستخدمة؛ لا تُعرض كلمة المرور أبداً.",
   "settings.network.credentials.none": "لا توجد بيانات اعتماد مُعدّة.",
   "settings.network.credentials.anonymous": "مجهول",
   "settings.network.credentials.user": "المستخدم: {{user}}",
   "settings.network.credentials.session": "جلسة فقط",
   "settings.network.credentials.stored": "مخزّنة في سلسلة مفاتيح نظام التشغيل",
   "settings.network.remember.title": "تذكّر بيانات الاعتماد",
-  "settings.network.remember.description": "تُخزّن بيانات اعتماد الوكيل بأمان في سلسلة مفاتيح نظام التشغيل. إذا لم يتم التعيين، فستبقى لهذه الجلسة فقط.",
+  "settings.network.remember.description":
+    "تُخزّن بيانات اعتماد الوكيل بأمان في سلسلة مفاتيح نظام التشغيل. إذا لم يتم التعيين، فستبقى لهذه الجلسة فقط.",
   "settings.network.set": "تعيين",
   "settings.network.clear": "مسح",
-  "settings.network.note": "مصادقة Basic فقط. وكلاء Digest وNTLM وKerberos غير مدعومين بعد — شغّل عارضاً محلياً خارجياً وجعل http.proxy يشير إليه.",
+  "settings.network.note":
+    "مصادقة Basic فقط. وكلاء Digest وNTLM وKerberos غير مدعومين بعد — شغّل عارضاً محلياً خارجياً وجعل http.proxy يشير إليه.",
 
   "common.add": "إضافة",
 
@@ -1237,29 +1245,39 @@ export const dict = {
   "migration.roo.empty": "No Roo Code sessions found.",
   "prompt.paste.expand": "Click to expand pasted text",
   "prompt.action.autoApprove.sandboxExcluded": "Sandbox escalation prompts are always excluded.",
-  "prompt.action.sandbox.description.escalation": "Permission rules and auto-approve apply inside the sandbox. Commands that must leave it always ask.",
+  "prompt.action.sandbox.description.escalation":
+    "Permission rules and auto-approve apply inside the sandbox. Commands that must leave it always ask.",
   "settings.agentBehaviour.sharedAgentBoard.title": "Kilo Swarm",
-  "settings.agentBehaviour.sharedAgentBoard.description": "Share a board between a main session and its task subagents, including nested subagents. Use it for parallel solution attempts or complementary work, not every task.",
-  "settings.models.speechToText.disabledDescription": "No transcription source is configured. Enter an OpenAI-compatible transcription base URL and API key above to use voice input.",
-  "settings.models.speechToText.remoteDescription": "Voice input is unavailable in remote windows. Open Kilo in a local window to use the microphone.",
+  "settings.agentBehaviour.sharedAgentBoard.description":
+    "Share a board between a main session and its task subagents, including nested subagents. Use it for parallel solution attempts or complementary work, not every task.",
+  "settings.models.speechToText.disabledDescription":
+    "No transcription source is configured. Enter an OpenAI-compatible transcription base URL and API key above to use voice input.",
+  "settings.models.speechToText.remoteDescription":
+    "Voice input is unavailable in remote windows. Open Kilo in a local window to use the microphone.",
   "settings.models.speechToTextModel.title": "Speech to Text Model",
-  "settings.models.speechToTextModel.description": "Transcription model used by the local Kilo backend. Leave empty to use the default model.",
-  "settings.models.speechToTextModel.customDescription": "Model ID sent to your custom transcription endpoint, for example whisper-1. Voice input is unavailable until you set one.",
+  "settings.models.speechToTextModel.description":
+    "Transcription model used by the local Kilo backend. Leave empty to use the default model.",
+  "settings.models.speechToTextModel.customDescription":
+    "Model ID sent to your custom transcription endpoint, for example whisper-1. Voice input is unavailable until you set one.",
   "settings.models.speechToTextModel.customPlaceholder": "whisper-1",
   "settings.models.speechToTextBaseUrl.title": "Speech to Text Base URL",
-  "settings.models.speechToTextBaseUrl.description": "Use an OpenAI-compatible transcription API instead of the local backend. Models are read from /models and audio is sent to /audio/transcriptions. Leave empty to use the local backend.",
+  "settings.models.speechToTextBaseUrl.description":
+    "Use an OpenAI-compatible transcription API instead of the local backend. Models are read from /models and audio is sent to /audio/transcriptions. Leave empty to use the local backend.",
   "settings.models.speechToTextBaseUrl.placeholder": "https://api.openai.com/v1",
   "settings.models.speechToTextApiKey.title": "Speech to Text API Key",
-  "settings.models.speechToTextApiKey.description": "Bearer token sent to the custom transcription base URL. Stored in your Kilo config file.",
+  "settings.models.speechToTextApiKey.description":
+    "Bearer token sent to the custom transcription base URL. Stored in your Kilo config file.",
   "settings.models.speechToTextApiKey.placeholder": "sk-...",
   "settings.experimental.browserAutomation.title": "Integrated Browser",
   "settings.experimental.browserAutomation.description":
     "عرض معاينات التطبيقات المحلية في Agent Manager وإتاحة أداة browser_open لجلسات Agent Manager.",
   "settings.experimental.browserAutomation.systemChrome.title": "Use System Chrome",
-  "settings.experimental.browserAutomation.systemChrome.description": "Use installed Google Chrome for the Integrated Browser. Disable only when a compatible Playwright Chromium browser is already installed.",
+  "settings.experimental.browserAutomation.systemChrome.description":
+    "Use installed Google Chrome for the Integrated Browser. Disable only when a compatible Playwright Chromium browser is already installed.",
   "settings.context.compactionModel.hint": "To choose which model is used for compaction, see the Models settings.",
   "settings.display.reasoningDisplay.title": "Reasoning Blocks",
-  "settings.display.reasoningDisplay.description": "Choose how reasoning blocks start. Expanded shows the full text, Preview caps it to a short scrolling preview, and Headline shows only the title and streaming indicator until you open it.",
+  "settings.display.reasoningDisplay.description":
+    "Choose how reasoning blocks start. Expanded shows the full text, Preview caps it to a short scrolling preview, and Headline shows only the title and streaming indicator until you open it.",
   "settings.providers.action.changeApiKey": "Change API key",
   "ui.permission.feedbackHint": "Enter to reject, Esc to cancel",
   "ui.permission.feedbackPlaceholder": "Tell Kilo what to do differently",
@@ -1270,9 +1288,11 @@ export const dict = {
   "diffViewer.comment.sendToGithub": "Send to GitHub #{{number}}",
   "diffViewer.comment.sendToKilo": "Send to Kilo",
   "diffViewer.comment.unavailable": "This line is not available in the current pull request snapshot.",
-  "notification.permission.descriptionSandboxEscalation": "This runs the whole command with filesystem and network restrictions removed, for this command only. Git must write to .git, which is read-only in the sandbox and outside the worktree in a linked worktree. Bash allow rules and auto-approve never approve this prompt automatically.",
+  "notification.permission.descriptionSandboxEscalation":
+    "This runs the whole command with filesystem and network restrictions removed, for this command only. Git must write to .git, which is read-only in the sandbox and outside the worktree in a linked worktree. Bash allow rules and auto-approve never approve this prompt automatically.",
   "settings.experimental.codeMode.title": "Programmatic Tool Calling",
-  "settings.experimental.codeMode.description": "Route MCP tool calls through a confined JavaScript runtime with on-demand tool discovery instead of exposing every MCP tool directly. Saves context when many MCP tools are connected.",
+  "settings.experimental.codeMode.description":
+    "Route MCP tool calls through a confined JavaScript runtime with on-demand tool discovery instead of exposing every MCP tool directly. Saves context when many MCP tools are connected.",
   "prompt.issues.title": "مشكلات الجلسة",
   "prompt.mcp.openSettings": "فتح في الإعدادات",
   "prompt.mcp.provider": "خادم MCP لـ {{name}}",
@@ -1281,24 +1301,29 @@ export const dict = {
   "settings.agentBehaviour.editMcp.oauth.callbackPort": "منفذ الاستدعاء",
   "settings.agentBehaviour.editMcp.oauth.clientId": "معرف العميل",
   "settings.agentBehaviour.editMcp.oauth.clientSecret": "سر العميل",
-  "settings.agentBehaviour.editMcp.oauth.help": "اتركه على التلقائي إلا إذا كان الخادم يتطلب عميلاً مسجلاً مسبقًا. يتم تخزين سر العميل في ملف تهيئة Kilo.",
+  "settings.agentBehaviour.editMcp.oauth.help":
+    "اتركه على التلقائي إلا إذا كان الخادم يتطلب عميلاً مسجلاً مسبقًا. يتم تخزين سر العميل في ملف تهيئة Kilo.",
   "settings.agentBehaviour.editMcp.oauth.mode": "الوضع",
   "settings.agentBehaviour.editMcp.oauth.mode.automatic": "تلقائي",
   "settings.agentBehaviour.editMcp.oauth.mode.custom": "عميل مخصص",
   "settings.agentBehaviour.editMcp.oauth.mode.disabled": "معطل",
   "settings.agentBehaviour.editMcp.oauth.port.invalid": "أدخل منفذًا بين 1 و65535.",
   "settings.agentBehaviour.editMcp.oauth.redirectUri": "عنوان URL لإعادة التوجيه",
-  "settings.agentBehaviour.editMcp.oauth.redirectUri.help": "الافتراضي هو http://127.0.0.1:19876/mcp/oauth/callback ويتجاوز منفذ الاستدعاء.",
+  "settings.agentBehaviour.editMcp.oauth.redirectUri.help":
+    "الافتراضي هو http://127.0.0.1:19876/mcp/oauth/callback ويتجاوز منفذ الاستدعاء.",
   "settings.agentBehaviour.editMcp.oauth.redirectUri.invalid": "أدخل عنوان URL صالحًا لإعادة التوجيه.",
   "settings.agentBehaviour.editMcp.oauth.scope": "النطاق",
   "settings.agentBehaviour.editMcp.oauth.secret.invalid": "سر العميل يتطلب معرف عميل.",
   "settings.agentBehaviour.mcpRemoving": "جارٍ الإزالة…",
   "settings.agentBehaviour.mcpResetAuth": "إعادة تعيين تسجيل الدخول",
-  "settings.agentBehaviour.mcpResetAuth.confirm": "مسح تسجيل الدخول المحفوظ لـ \"{{name}}\"؟ ستحتاج إلى تسجيل الدخول مرة أخرى.",
+  "settings.agentBehaviour.mcpResetAuth.confirm":
+    'مسح تسجيل الدخول المحفوظ لـ "{{name}}"؟ ستحتاج إلى تسجيل الدخول مرة أخرى.',
   "settings.agentBehaviour.mcpResetAuth.title": "إعادة تعيين تسجيل دخول MCP",
   "settings.agentBehaviour.mcpSignIn.cancel": "إلغاء تسجيل الدخول",
-  "settings.agentBehaviour.removeMcp.bundleConfirm": "إزالة خادم MCP \"{{name}}\" ومهاراته المرافقة؟ سيؤدي هذا إلى إزالة الخادم وكل مهارة يملكها هذا التثبيت من المتجر.",
-  "settings.agentBehaviour.removeSkill.bundleConfirm": "إزالة المهارة \"{{name}}\"؟ سيؤدي هذا أيضًا إلى إلغاء تثبيت خادم MCP {{mcp}} وكل مهارة مرافقة من نفس تثبيت المتجر.",
+  "settings.agentBehaviour.removeMcp.bundleConfirm":
+    'إزالة خادم MCP "{{name}}" ومهاراته المرافقة؟ سيؤدي هذا إلى إزالة الخادم وكل مهارة يملكها هذا التثبيت من المتجر.',
+  "settings.agentBehaviour.removeSkill.bundleConfirm":
+    'إزالة المهارة "{{name}}"؟ سيؤدي هذا أيضًا إلى إلغاء تثبيت خادم MCP {{mcp}} وكل مهارة مرافقة من نفس تثبيت المتجر.',
   "task.todos.done": "اكتمل الكل",
   "task.todos.title": "المهام",
   "settings.experimental.browserLinks.title": "فتح الروابط في",

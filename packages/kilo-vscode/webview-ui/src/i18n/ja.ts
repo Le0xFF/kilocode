@@ -1,4 +1,3 @@
-
 export const anacondaDesktopDict = {
   "provider.anaconda.title.connect": "Anaconda Desktop に接続",
   "provider.anaconda.title.manage": "Anaconda Desktop を管理",
@@ -58,24 +57,29 @@ export const dict = {
   "settings.experimental.conversationPromptHistory.description":
     "プロンプト履歴 (ArrowUp/ArrowDown) をすべての会話で共有せず、会話ごとに分けて保持します。",
   "settings.experimental.claudeMigration.title": "Claude Code Migration (Experimental)",
-  "settings.experimental.claudeMigration.description": "On the next backend start, import supported global CLAUDE.md instructions, simple skills, and disabled MCP definitions. This runs once with no automatic retry; global Claude instructions and skills are then handed off to Kilo. Claude files stay unchanged; keep them if you still use Claude Code.",
+  "settings.experimental.claudeMigration.description":
+    "On the next backend start, import supported global CLAUDE.md instructions, simple skills, and disabled MCP definitions. This runs once with no automatic retry; global Claude instructions and skills are then handed off to Kilo. Claude files stay unchanged; keep them if you still use Claude Code.",
   "settings.experimental.agentManagerSplash.title": "Agent Manager スプラッシュ画面",
   "settings.experimental.agentManagerSplash.description":
     "ワークフローの例を含む新しい Agent Manager の紹介画面を試せます。変更はすぐに適用されます。",
   "settings.agentBehaviour.pushFixes.title": "Push Pull Request Fixes",
-  "settings.agentBehaviour.pushFixes.description": "When you send pull request CI failures or review comments to the agent, or update a worktree from its base, ask it to commit and push so the pull request updates. Permission prompts still apply. Turn off to keep commits manual.",
+  "settings.agentBehaviour.pushFixes.description":
+    "When you send pull request CI failures or review comments to the agent, or update a worktree from its base, ask it to commit and push so the pull request updates. Permission prompts still apply. Turn off to keep commits manual.",
   "session.activity.waiting": "回答または承認を待っています。",
   "session.activity.scheduled": "予約されたウェイクアップを待機しています。",
   "session.tabs.switcher.scheduled": "予約済み",
   "session.tabs.pinHint": "Shift+クリックで固定または固定解除",
   "settings.display.presets.title": "表示プリセット",
-  "settings.display.presets.description": "下の表示オプションを変更します。権限は変更しません。適用するには保存してください。",
+  "settings.display.presets.description":
+    "下の表示オプションを変更します。権限は変更しません。適用するには保存してください。",
   "settings.display.preview.title": "プレビュー",
   "settings.display.preview.model": "サンプルモデル",
   "settings.display.preview.prompt": "挨拶から余分な空白を削除し、テストを確認してください。",
-  "settings.display.preview.reasoning": "**挨拶を確認します。** この関数は、通常の名前と両端に余分な空白がある名前に対して、同じ挨拶を生成する必要があります。既存の関数シグネチャと挨拶の形式は維持し、名前が返り値の文字列に入る方法だけを変更します。\n\n`  Ada  ` のような入力では、不要な空白は入力に属し、挨拶のテンプレートには属しません。完成した挨拶をトリムすると、名前の隣に空白が残ってしまいます。したがって、トリム操作は名前を挿入する前に行う必要があります。\n\n文字列のドキュメントを確認し、`trim()` が両端の空白を削除して新しい文字列を返すことを確かめます。元の入力は変更されないはずです。この変更に正規表現、追加の依存関係、別のヘルパーは必要ありません。\n\n名前の中の空白はそのままにしておく必要があります。`Ada Lovelace` のような名前が `AdaLovelace` になってはならず、大文字と小文字も変わってはいけません。空の入力や空白だけの入力には、この限定的な修正の一環として新しいフォールバックの挨拶は必要ありません。\n\nテンプレートが現在 `name` を使っている箇所で `name.trim()` を使うことで、変更を return 式の中に収められます。周囲の句読点と挨拶の後の意図的な空白は維持します。これにより差分が小さくなり、動作を確認しやすくなります。\n\n最後に `bun test greeting.test.ts` を実行し、両方の結果を確認します。空白付きの名前のケースでは余分な空白が削除されることを確認し、通常の名前のケースでは既存の出力を保護します。変更とテスト結果は、コマンドが完了してから報告します。",
+  "settings.display.preview.reasoning":
+    "**挨拶を確認します。** この関数は、通常の名前と両端に余分な空白がある名前に対して、同じ挨拶を生成する必要があります。既存の関数シグネチャと挨拶の形式は維持し、名前が返り値の文字列に入る方法だけを変更します。\n\n`  Ada  ` のような入力では、不要な空白は入力に属し、挨拶のテンプレートには属しません。完成した挨拶をトリムすると、名前の隣に空白が残ってしまいます。したがって、トリム操作は名前を挿入する前に行う必要があります。\n\n文字列のドキュメントを確認し、`trim()` が両端の空白を削除して新しい文字列を返すことを確かめます。元の入力は変更されないはずです。この変更に正規表現、追加の依存関係、別のヘルパーは必要ありません。\n\n名前の中の空白はそのままにしておく必要があります。`Ada Lovelace` のような名前が `AdaLovelace` になってはならず、大文字と小文字も変わってはいけません。空の入力や空白だけの入力には、この限定的な修正の一環として新しいフォールバックの挨拶は必要ありません。\n\nテンプレートが現在 `name` を使っている箇所で `name.trim()` を使うことで、変更を return 式の中に収められます。周囲の句読点と挨拶の後の意図的な空白は維持します。これにより差分が小さくなり、動作を確認しやすくなります。\n\n最後に `bun test greeting.test.ts` を実行し、両方の結果を確認します。空白付きの名前のケースでは余分な空白が削除されることを確認し、通常の名前のケースでは既存の出力を保護します。変更とテスト結果は、コマンドが完了してから報告します。",
   "settings.display.preview.shell": "挨拶のテストを確認する",
-  "settings.display.preview.shellOutput": "bun test greeting.test.ts\n\n[pass] 余分な空白を削除する\n[pass] 通常の名前を保持する\n\n2件のテストに合格",
+  "settings.display.preview.shellOutput":
+    "bun test greeting.test.ts\n\n[pass] 余分な空白を削除する\n[pass] 通常の名前を保持する\n\n2件のテストに合格",
   "settings.display.preview.query": "文字列のトリミング",
   "settings.display.preview.result": "trim() は文字列の両端から空白を削除します。",
   "settings.display.preview.answer": "挨拶を更新して余分な空白を削除しました。両方のテストに合格しました。",
@@ -279,6 +283,7 @@ export const dict = {
   "ui.permission.rule.removeFromAllowed": "許可リストから削除",
   "ui.permission.rule.addToDenied": "拒否リストに追加",
   "ui.permission.rule.removeFromDenied": "拒否リストから削除",
+  "ui.permission.rule.fromConfig": "構成ファイルで管理されています",
   "ui.permission.toolLabel.read": "読み取り",
   "ui.permission.toolLabel.edit": "編集",
   "ui.permission.toolLabel.write": "書き込み",
@@ -453,7 +458,8 @@ export const dict = {
   "settings.providers.subagentModel.description":
     "task-tool サブエージェントのデフォルトモデルと推論の労力。呼び出し元のエージェントのモデルを継承する場合は未設定のままにしてください。",
   "settings.models.hidePromptTraining.title": "プロンプトを学習に使用するモデルを非表示",
-  "settings.models.hidePromptTraining.description": "プロバイダーがプロンプトを学習に使用する可能性のあるモデルを非表示にします。",
+  "settings.models.hidePromptTraining.description":
+    "プロバイダーがプロンプトを学習に使用する可能性のあるモデルを非表示にします。",
   "settings.providers.modeModels": "モードごとのモデル",
   "settings.providers.modeModels.description":
     "特定のモードのデフォルトモデルを上書きします。設定されていない場合、グローバルデフォルトモデルが使用されます。",
@@ -742,19 +748,23 @@ export const dict = {
   "settings.network.proxy.title": "プロキシ",
   "settings.network.proxy.none": "プロキシが設定されていません（http.proxy が空、またはプロキシ機能がオフです）。",
   "settings.network.inlineCredentials": "インライン認証情報",
-  "settings.network.inlineCredentials.description": "http.proxy の値に認証情報が埋め込まれており、ここで管理する認証情報よりも優先されます。",
+  "settings.network.inlineCredentials.description":
+    "http.proxy の値に認証情報が埋め込まれており、ここで管理する認証情報よりも優先されます。",
   "settings.network.credentials.title": "認証情報",
-  "settings.network.credentials.description": "使用中の認証情報のホスト、メカニズム、ユーザー名。パスワードは表示されません。",
+  "settings.network.credentials.description":
+    "使用中の認証情報のホスト、メカニズム、ユーザー名。パスワードは表示されません。",
   "settings.network.credentials.none": "認証情報が設定されていません。",
   "settings.network.credentials.anonymous": "匿名",
   "settings.network.credentials.user": "ユーザー: {{user}}",
   "settings.network.credentials.session": "セッションのみ",
   "settings.network.credentials.stored": "OS キーチェーンに保存",
   "settings.network.remember.title": "認証情報を記憶する",
-  "settings.network.remember.description": "プロキシの認証情報を OS のキーチェーンに安全に保存します。オフの場合はこのセッションの間のみ保持されます。",
+  "settings.network.remember.description":
+    "プロキシの認証情報を OS のキーチェーンに安全に保存します。オフの場合はこのセッションの間のみ保持されます。",
   "settings.network.set": "設定",
   "settings.network.clear": "クリア",
-  "settings.network.note": "Basic 認証のみサポート。Digest、NTLM、Kerberos プロキシは未対応です — 外部ローカルフォワーダーを実行し、http.proxy をそこに設定してください。",
+  "settings.network.note":
+    "Basic 認証のみサポート。Digest、NTLM、Kerberos プロキシは未対応です — 外部ローカルフォワーダーを実行し、http.proxy をそこに設定してください。",
 
   "common.add": "追加",
 
@@ -947,7 +957,8 @@ export const dict = {
   "settings.autoApprove.tool.bash": "ターミナルコマンドを実行。シェルコマンド（例：git status）の実行を許可します。",
   "settings.autoApprove.tool.task":
     "サブエージェントを起動。特定のタスク用に特化したサブエージェントを開始することを許可します。",
-  "settings.autoApprove.tool.skill": "スキルを読み込む。事前定義されたスキルを名前で読み込むことを許可します。",  "settings.autoApprove.tool.todoreadwrite": "タスクリストの管理。内部タスクリストの読み取りと更新を許可します。",
+  "settings.autoApprove.tool.skill": "スキルを読み込む。事前定義されたスキルを名前で読み込むことを許可します。",
+  "settings.autoApprove.tool.todoreadwrite": "タスクリストの管理。内部タスクリストの読み取りと更新を許可します。",
   "settings.autoApprove.tool.webfetch": "URLをフェッチ。特定のURLからコンテンツを取得することを許可します。",
   "settings.autoApprove.tool.external_directory":
     "ワークスペース外のファイルにアクセス。現在のプロジェクトディレクトリ外のファイルにアクセスしたときにトリガーされます。",
@@ -1255,29 +1266,39 @@ export const dict = {
   "migration.roo.empty": "No Roo Code sessions found.",
   "prompt.paste.expand": "Click to expand pasted text",
   "prompt.action.autoApprove.sandboxExcluded": "Sandbox escalation prompts are always excluded.",
-  "prompt.action.sandbox.description.escalation": "Permission rules and auto-approve apply inside the sandbox. Commands that must leave it always ask.",
+  "prompt.action.sandbox.description.escalation":
+    "Permission rules and auto-approve apply inside the sandbox. Commands that must leave it always ask.",
   "settings.agentBehaviour.sharedAgentBoard.title": "Kilo Swarm",
-  "settings.agentBehaviour.sharedAgentBoard.description": "Share a board between a main session and its task subagents, including nested subagents. Use it for parallel solution attempts or complementary work, not every task.",
-  "settings.models.speechToText.disabledDescription": "No transcription source is configured. Enter an OpenAI-compatible transcription base URL and API key above to use voice input.",
-  "settings.models.speechToText.remoteDescription": "Voice input is unavailable in remote windows. Open Kilo in a local window to use the microphone.",
+  "settings.agentBehaviour.sharedAgentBoard.description":
+    "Share a board between a main session and its task subagents, including nested subagents. Use it for parallel solution attempts or complementary work, not every task.",
+  "settings.models.speechToText.disabledDescription":
+    "No transcription source is configured. Enter an OpenAI-compatible transcription base URL and API key above to use voice input.",
+  "settings.models.speechToText.remoteDescription":
+    "Voice input is unavailable in remote windows. Open Kilo in a local window to use the microphone.",
   "settings.models.speechToTextModel.title": "Speech to Text Model",
-  "settings.models.speechToTextModel.description": "Transcription model used by the local Kilo backend. Leave empty to use the default model.",
-  "settings.models.speechToTextModel.customDescription": "Model ID sent to your custom transcription endpoint, for example whisper-1. Voice input is unavailable until you set one.",
+  "settings.models.speechToTextModel.description":
+    "Transcription model used by the local Kilo backend. Leave empty to use the default model.",
+  "settings.models.speechToTextModel.customDescription":
+    "Model ID sent to your custom transcription endpoint, for example whisper-1. Voice input is unavailable until you set one.",
   "settings.models.speechToTextModel.customPlaceholder": "whisper-1",
   "settings.models.speechToTextBaseUrl.title": "Speech to Text Base URL",
-  "settings.models.speechToTextBaseUrl.description": "Use an OpenAI-compatible transcription API instead of the local backend. Models are read from /models and audio is sent to /audio/transcriptions. Leave empty to use the local backend.",
+  "settings.models.speechToTextBaseUrl.description":
+    "Use an OpenAI-compatible transcription API instead of the local backend. Models are read from /models and audio is sent to /audio/transcriptions. Leave empty to use the local backend.",
   "settings.models.speechToTextBaseUrl.placeholder": "https://api.openai.com/v1",
   "settings.models.speechToTextApiKey.title": "Speech to Text API Key",
-  "settings.models.speechToTextApiKey.description": "Bearer token sent to the custom transcription base URL. Stored in your Kilo config file.",
+  "settings.models.speechToTextApiKey.description":
+    "Bearer token sent to the custom transcription base URL. Stored in your Kilo config file.",
   "settings.models.speechToTextApiKey.placeholder": "sk-...",
   "settings.experimental.browserAutomation.title": "Integrated Browser",
   "settings.experimental.browserAutomation.description":
     "Agent Manager でローカルアプリケーションのプレビューを表示し、browser_open ツールを Agent Manager セッションに公開します。",
   "settings.experimental.browserAutomation.systemChrome.title": "Use System Chrome",
-  "settings.experimental.browserAutomation.systemChrome.description": "Use installed Google Chrome for the Integrated Browser. Disable only when a compatible Playwright Chromium browser is already installed.",
+  "settings.experimental.browserAutomation.systemChrome.description":
+    "Use installed Google Chrome for the Integrated Browser. Disable only when a compatible Playwright Chromium browser is already installed.",
   "settings.context.compactionModel.hint": "To choose which model is used for compaction, see the Models settings.",
   "settings.display.reasoningDisplay.title": "Reasoning Blocks",
-  "settings.display.reasoningDisplay.description": "Choose how reasoning blocks start. Expanded shows the full text, Preview caps it to a short scrolling preview, and Headline shows only the title and streaming indicator until you open it.",
+  "settings.display.reasoningDisplay.description":
+    "Choose how reasoning blocks start. Expanded shows the full text, Preview caps it to a short scrolling preview, and Headline shows only the title and streaming indicator until you open it.",
   "settings.providers.action.changeApiKey": "Change API key",
   "ui.permission.feedbackHint": "Enter to reject, Esc to cancel",
   "ui.permission.feedbackPlaceholder": "Tell Kilo what to do differently",
@@ -1288,9 +1309,11 @@ export const dict = {
   "diffViewer.comment.sendToGithub": "Send to GitHub #{{number}}",
   "diffViewer.comment.sendToKilo": "Send to Kilo",
   "diffViewer.comment.unavailable": "This line is not available in the current pull request snapshot.",
-  "notification.permission.descriptionSandboxEscalation": "This runs the whole command with filesystem and network restrictions removed, for this command only. Git must write to .git, which is read-only in the sandbox and outside the worktree in a linked worktree. Bash allow rules and auto-approve never approve this prompt automatically.",
+  "notification.permission.descriptionSandboxEscalation":
+    "This runs the whole command with filesystem and network restrictions removed, for this command only. Git must write to .git, which is read-only in the sandbox and outside the worktree in a linked worktree. Bash allow rules and auto-approve never approve this prompt automatically.",
   "settings.experimental.codeMode.title": "Programmatic Tool Calling",
-  "settings.experimental.codeMode.description": "Route MCP tool calls through a confined JavaScript runtime with on-demand tool discovery instead of exposing every MCP tool directly. Saves context when many MCP tools are connected.",
+  "settings.experimental.codeMode.description":
+    "Route MCP tool calls through a confined JavaScript runtime with on-demand tool discovery instead of exposing every MCP tool directly. Saves context when many MCP tools are connected.",
   "prompt.issues.title": "セッションの問題",
   "prompt.mcp.openSettings": "設定で開く",
   "prompt.mcp.provider": "{{name}} MCP",
@@ -1299,24 +1322,29 @@ export const dict = {
   "settings.agentBehaviour.editMcp.oauth.callbackPort": "コールバックポート",
   "settings.agentBehaviour.editMcp.oauth.clientId": "クライアントID",
   "settings.agentBehaviour.editMcp.oauth.clientSecret": "クライアントシークレット",
-  "settings.agentBehaviour.editMcp.oauth.help": "サーバーが事前登録済みのクライアントを必要としない限り、自動のままにしてください。クライアントシークレットはKilo設定ファイルに保存されます。",
+  "settings.agentBehaviour.editMcp.oauth.help":
+    "サーバーが事前登録済みのクライアントを必要としない限り、自動のままにしてください。クライアントシークレットはKilo設定ファイルに保存されます。",
   "settings.agentBehaviour.editMcp.oauth.mode": "モード",
   "settings.agentBehaviour.editMcp.oauth.mode.automatic": "自動",
   "settings.agentBehaviour.editMcp.oauth.mode.custom": "カスタムクライアント",
   "settings.agentBehaviour.editMcp.oauth.mode.disabled": "無効",
   "settings.agentBehaviour.editMcp.oauth.port.invalid": "1から65535の間のポートを入力してください。",
   "settings.agentBehaviour.editMcp.oauth.redirectUri": "リダイレクトURI",
-  "settings.agentBehaviour.editMcp.oauth.redirectUri.help": "デフォルトはhttp://127.0.0.1:19876/mcp/oauth/callbackで、コールバックポートを上書きします。",
+  "settings.agentBehaviour.editMcp.oauth.redirectUri.help":
+    "デフォルトはhttp://127.0.0.1:19876/mcp/oauth/callbackで、コールバックポートを上書きします。",
   "settings.agentBehaviour.editMcp.oauth.redirectUri.invalid": "有効なリダイレクトURIを入力してください。",
   "settings.agentBehaviour.editMcp.oauth.scope": "スコープ",
   "settings.agentBehaviour.editMcp.oauth.secret.invalid": "クライアントシークレットにはクライアントIDが必要です。",
   "settings.agentBehaviour.mcpRemoving": "削除中…",
   "settings.agentBehaviour.mcpResetAuth": "サインインをリセット",
-  "settings.agentBehaviour.mcpResetAuth.confirm": "\"{{name}}\" の保存されたサインイン情報を消去しますか？再度サインインが必要になります。",
+  "settings.agentBehaviour.mcpResetAuth.confirm":
+    '"{{name}}" の保存されたサインイン情報を消去しますか？再度サインインが必要になります。',
   "settings.agentBehaviour.mcpResetAuth.title": "MCPサインインをリセット",
   "settings.agentBehaviour.mcpSignIn.cancel": "サインインをキャンセル",
-  "settings.agentBehaviour.removeMcp.bundleConfirm": "MCPサーバー \"{{name}}\" と関連スキルを削除しますか？これにより、サーバーとこのMarketplaceインストールが所有するすべてのスキルが削除されます。",
-  "settings.agentBehaviour.removeSkill.bundleConfirm": "スキル \"{{name}}\" を削除しますか？これにより、{{mcp}} MCPサーバーと同じMarketplaceインストールの関連スキルもすべてアンインストールされます。",
+  "settings.agentBehaviour.removeMcp.bundleConfirm":
+    'MCPサーバー "{{name}}" と関連スキルを削除しますか？これにより、サーバーとこのMarketplaceインストールが所有するすべてのスキルが削除されます。',
+  "settings.agentBehaviour.removeSkill.bundleConfirm":
+    'スキル "{{name}}" を削除しますか？これにより、{{mcp}} MCPサーバーと同じMarketplaceインストールの関連スキルもすべてアンインストールされます。',
   "task.todos.done": "すべて完了",
   "task.todos.title": "タスク",
   "settings.experimental.browserLinks.title": "リンクを開く場所",

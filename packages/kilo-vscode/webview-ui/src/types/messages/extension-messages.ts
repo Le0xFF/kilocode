@@ -49,13 +49,7 @@ import type { QuestionRequest, SuggestionRequest, TodoItem } from "./questions"
 import type { SpeechToTextModelDef } from "../../../../src/speech-to-text/models"
 import type { ModelSelection, ModelUsageMap, Provider, ProviderAuthState } from "./providers"
 import type { AgentInfo, SkillInfo, SlashCommandInfo } from "./agents"
-import type {
-  BrowserSettings,
-  Config,
-  ConfigCollections,
-  FeatureFlags,
-  IndexingStatus,
-} from "./config"
+import type { BrowserSettings, Config, ConfigCollections, FeatureFlags, IndexingStatus } from "./config"
 import type { WorkStyle, WorkStyleState } from "../../../../src/shared/work-style-presets"
 import type {
   AgentManagerApplyWorktreeDiffConflict,
@@ -692,8 +686,15 @@ export interface SettingsConfigBinding {
 export interface ConfigLoadedMessage {
   type: "configLoaded"
   config: Config
+  /** Raw primary global config file — the file a settings write targets. */
   globalConfig?: Config
+  /** Merged global scope: every global config file combined. */
+  mergedGlobalConfig?: Config
+  /** Home directory of the machine that runs the rules; a config entry may start with ~ or $HOME. */
+  homeDir?: string
   projectConfig?: Config
+  /** Merged workspace scope from the overlay, every project file combined. */
+  workspaceConfig?: Config
   bindings?: { global?: SettingsConfigBinding; project?: SettingsConfigBinding }
   collections?: ConfigCollections
   settings?: ExtensionSettings
@@ -703,8 +704,15 @@ export interface ConfigLoadedMessage {
 export interface ConfigUpdatedMessage {
   type: "configUpdated"
   config: Config
+  /** Raw primary global config file — the file a settings write targets. */
   globalConfig?: Config
+  /** Merged global scope: every global config file combined. */
+  mergedGlobalConfig?: Config
+  /** Home directory of the machine that runs the rules; a config entry may start with ~ or $HOME. */
+  homeDir?: string
   projectConfig?: Config
+  /** Merged workspace scope from the overlay, every project file combined. */
+  workspaceConfig?: Config
   bindings?: { global?: SettingsConfigBinding; project?: SettingsConfigBinding }
   collections?: ConfigCollections
   settings?: ExtensionSettings
@@ -717,7 +725,12 @@ export interface ConfigUpdateFailedMessage {
   details?: string
   completedScopes?: Array<"global" | "project">
   config?: Config
+  /** Raw primary global config file — the file a settings write targets. */
   globalConfig?: Config
+  /** Merged global scope: every global config file combined. */
+  mergedGlobalConfig?: Config
+  /** Home directory of the machine that runs the rules; a config entry may start with ~ or $HOME. */
+  homeDir?: string
   projectConfig?: Config
   bindings?: { global?: SettingsConfigBinding; project?: SettingsConfigBinding }
 }
@@ -1425,7 +1438,6 @@ export interface ExtensionDataReadyMessage {
   type: "extensionDataReady"
 }
 
-
 export interface ProviderOAuthReadyMessage {
   type: "providerOAuthReady"
   requestId: string
@@ -1801,9 +1813,7 @@ export type ExtensionMessage =
   | AppendReviewCommentsToTerminalMessage
   | TriggerTaskMessage
   | VariantsLoadedMessage
-
   | OpenSessionMessage
-
   | SelectKiloModelMessage
   | AgentManagerBranchesMessage
   | AgentManagerImportResultMessage

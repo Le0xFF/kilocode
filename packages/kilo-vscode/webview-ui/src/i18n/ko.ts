@@ -61,12 +61,14 @@ export const dict = {
   "settings.experimental.conversationPromptHistory.description":
     "프롬프트 기록(ArrowUp/ArrowDown)을 모든 대화에서 공유하지 않고 대화별로 분리하여 유지합니다.",
   "settings.experimental.claudeMigration.title": "Claude Code Migration (Experimental)",
-  "settings.experimental.claudeMigration.description": "On the next backend start, import supported global CLAUDE.md instructions, simple skills, and disabled MCP definitions. This runs once with no automatic retry; global Claude instructions and skills are then handed off to Kilo. Claude files stay unchanged; keep them if you still use Claude Code.",
+  "settings.experimental.claudeMigration.description":
+    "On the next backend start, import supported global CLAUDE.md instructions, simple skills, and disabled MCP definitions. This runs once with no automatic retry; global Claude instructions and skills are then handed off to Kilo. Claude files stay unchanged; keep them if you still use Claude Code.",
   "settings.experimental.agentManagerSplash.title": "Agent Manager 시작 화면",
   "settings.experimental.agentManagerSplash.description":
     "워크플로 예제가 포함된 새로운 Agent Manager 소개 화면을 사용해 보세요. 즉시 적용됩니다.",
   "settings.agentBehaviour.pushFixes.title": "Push Pull Request Fixes",
-  "settings.agentBehaviour.pushFixes.description": "When you send pull request CI failures or review comments to the agent, or update a worktree from its base, ask it to commit and push so the pull request updates. Permission prompts still apply. Turn off to keep commits manual.",
+  "settings.agentBehaviour.pushFixes.description":
+    "When you send pull request CI failures or review comments to the agent, or update a worktree from its base, ask it to commit and push so the pull request updates. Permission prompts still apply. Turn off to keep commits manual.",
   "session.activity.waiting": "답변 또는 승인을 기다리는 중입니다.",
   "session.activity.scheduled": "예약된 웨이크업을 기다리는 중입니다.",
   "session.tabs.switcher.scheduled": "예약됨",
@@ -76,9 +78,11 @@ export const dict = {
   "settings.display.preview.title": "미리보기",
   "settings.display.preview.model": "샘플 모델",
   "settings.display.preview.prompt": "인사말에서 여분의 공백을 제거하고 테스트를 확인하세요.",
-  "settings.display.preview.reasoning": "**인사말을 확인합니다.** 이 함수는 일반 이름과 양쪽 끝에 여분의 공백이 있는 이름에 대해 같은 인사말을 생성해야 합니다. 기존 함수 시그니처와 인사말 형식은 유지하고, 이름이 반환 문자열에 들어가는 방식만 변경합니다.\n\n`  Ada  ` 같은 입력에서 원치 않는 공백은 입력에 속하며 인사말 템플릿에 속하지 않습니다. 완성된 인사말을 트림하면 이름 옆에 공백이 남습니다. 따라서 트림 작업은 이름을 삽입하기 전에 수행해야 합니다.\n\n문자열 문서를 확인하여 `trim()`이 양쪽 끝의 공백을 제거하고 새 문자열을 반환하는지 확인합니다. 원본 입력은 변경하지 않아야 합니다. 이 변경에는 정규식, 추가 의존성 또는 별도의 도우미 함수가 필요하지 않습니다.\n\n이름 안의 공백은 그대로 유지되어야 합니다. `Ada Lovelace` 같은 이름이 `AdaLovelace`가 되어서는 안 되며 대소문자도 바뀌지 않아야 합니다. 빈 입력이나 공백만 있는 입력에는 이 집중적인 수정의 일부로 새로운 대체 인사말이 필요하지 않습니다.\n\n템플릿이 현재 `name`을 사용하는 곳에서 `name.trim()`을 사용하면 변경을 return 식 안에 둘 수 있습니다. 주변 문장 부호와 인사말 뒤의 의도적인 공백은 유지합니다. 이렇게 하면 diff가 작게 유지되고 동작을 검토하기 쉽습니다.\n\n마지막으로 `bun test greeting.test.ts`를 실행하고 두 결과를 확인합니다. 공백이 있는 이름 사례는 여분의 공백이 제거됨을 확인하고, 일반 이름 사례는 기존 출력을 보호합니다. 변경 사항과 테스트 결과는 명령이 완료된 후에만 보고합니다.",
+  "settings.display.preview.reasoning":
+    "**인사말을 확인합니다.** 이 함수는 일반 이름과 양쪽 끝에 여분의 공백이 있는 이름에 대해 같은 인사말을 생성해야 합니다. 기존 함수 시그니처와 인사말 형식은 유지하고, 이름이 반환 문자열에 들어가는 방식만 변경합니다.\n\n`  Ada  ` 같은 입력에서 원치 않는 공백은 입력에 속하며 인사말 템플릿에 속하지 않습니다. 완성된 인사말을 트림하면 이름 옆에 공백이 남습니다. 따라서 트림 작업은 이름을 삽입하기 전에 수행해야 합니다.\n\n문자열 문서를 확인하여 `trim()`이 양쪽 끝의 공백을 제거하고 새 문자열을 반환하는지 확인합니다. 원본 입력은 변경하지 않아야 합니다. 이 변경에는 정규식, 추가 의존성 또는 별도의 도우미 함수가 필요하지 않습니다.\n\n이름 안의 공백은 그대로 유지되어야 합니다. `Ada Lovelace` 같은 이름이 `AdaLovelace`가 되어서는 안 되며 대소문자도 바뀌지 않아야 합니다. 빈 입력이나 공백만 있는 입력에는 이 집중적인 수정의 일부로 새로운 대체 인사말이 필요하지 않습니다.\n\n템플릿이 현재 `name`을 사용하는 곳에서 `name.trim()`을 사용하면 변경을 return 식 안에 둘 수 있습니다. 주변 문장 부호와 인사말 뒤의 의도적인 공백은 유지합니다. 이렇게 하면 diff가 작게 유지되고 동작을 검토하기 쉽습니다.\n\n마지막으로 `bun test greeting.test.ts`를 실행하고 두 결과를 확인합니다. 공백이 있는 이름 사례는 여분의 공백이 제거됨을 확인하고, 일반 이름 사례는 기존 출력을 보호합니다. 변경 사항과 테스트 결과는 명령이 완료된 후에만 보고합니다.",
   "settings.display.preview.shell": "인사말 테스트 확인",
-  "settings.display.preview.shellOutput": "bun test greeting.test.ts\n\n[pass] 여분의 공백 제거\n[pass] 일반 이름 유지\n\n2개 테스트 통과",
+  "settings.display.preview.shellOutput":
+    "bun test greeting.test.ts\n\n[pass] 여분의 공백 제거\n[pass] 일반 이름 유지\n\n2개 테스트 통과",
   "settings.display.preview.query": "문자열 트림",
   "settings.display.preview.result": "trim()은 문자열 양쪽 끝의 공백을 제거합니다.",
   "settings.display.preview.answer": "인사말을 업데이트하여 여분의 공백을 제거했습니다. 두 테스트 모두 통과합니다.",
@@ -278,6 +282,7 @@ export const dict = {
   "ui.permission.rule.removeFromAllowed": "허용 목록에서 제거",
   "ui.permission.rule.addToDenied": "거부 목록에 추가",
   "ui.permission.rule.removeFromDenied": "거부 목록에서 제거",
+  "ui.permission.rule.fromConfig": "구성 파일에서 관리됨",
   "ui.permission.toolLabel.read": "읽기",
   "ui.permission.toolLabel.edit": "편집",
   "ui.permission.toolLabel.write": "쓰기",
@@ -416,7 +421,8 @@ export const dict = {
   "settings.providers.subagentModel.description":
     "task-tool 하위 에이전트의 기본 모델 및 추론 수준입니다. 호출하는 에이전트의 모델을 상속하려면 비워 두세요.",
   "settings.models.hidePromptTraining.title": "프롬프트를 학습에 사용하는 모델 숨기기",
-  "settings.models.hidePromptTraining.description": "제공업체가 사용자의 프롬프트를 학습에 사용할 수 있는 모델을 숨깁니다.",
+  "settings.models.hidePromptTraining.description":
+    "제공업체가 사용자의 프롬프트를 학습에 사용할 수 있는 모델을 숨깁니다.",
   "settings.providers.modeModels": "모드별 모델",
   "settings.providers.modeModels.description":
     "특정 모드의 기본 모델을 재정의합니다. 설정하지 않으면 전역 기본 모델이 사용됩니다.",
@@ -739,19 +745,23 @@ export const dict = {
   "settings.network.proxy.title": "프록시",
   "settings.network.proxy.none": "프록시가 설정되지 않았습니다 (http.proxy가 비어 있거나 프록시 지원이 꺼져 있음).",
   "settings.network.inlineCredentials": "인라인 자격 증명",
-  "settings.network.inlineCredentials.description": "http.proxy 값에 자격 증명이 내장되어 있어 여기에서 관리하는 자격 증명보다 우선합니다.",
+  "settings.network.inlineCredentials.description":
+    "http.proxy 값에 자격 증명이 내장되어 있어 여기에서 관리하는 자격 증명보다 우선합니다.",
   "settings.network.credentials.title": "자격 증명",
-  "settings.network.credentials.description": "사용 중인 자격 증명의 호스트, 메커니즘, 사용자 이름입니다. 비밀번호는 표시되지 않습니다.",
+  "settings.network.credentials.description":
+    "사용 중인 자격 증명의 호스트, 메커니즘, 사용자 이름입니다. 비밀번호는 표시되지 않습니다.",
   "settings.network.credentials.none": "설정된 자격 증명이 없습니다.",
   "settings.network.credentials.anonymous": "익명",
   "settings.network.credentials.user": "사용자: {{user}}",
   "settings.network.credentials.session": "세션 전용",
   "settings.network.credentials.stored": "OS 키체인에 저장됨",
   "settings.network.remember.title": "자격 증명 기억",
-  "settings.network.remember.description": "프록시 자격 증명을 OS 키체인에 안전하게 저장합니다. 선택 해제 시 이 세션에만 유지됩니다.",
+  "settings.network.remember.description":
+    "프록시 자격 증명을 OS 키체인에 안전하게 저장합니다. 선택 해제 시 이 세션에만 유지됩니다.",
   "settings.network.set": "설정",
   "settings.network.clear": "지우기",
-  "settings.network.note": "Basic 인증만 지원됩니다. Digest, NTLM, Kerberos 프록시는 아직 지원하지 않으므로 외부 로컬 포워더를 실행하고 http.proxy를 거기에 지정하세요.",
+  "settings.network.note":
+    "Basic 인증만 지원됩니다. Digest, NTLM, Kerberos 프록시는 아직 지원하지 않으므로 외부 로컬 포워더를 실행하고 http.proxy를 거기에 지정하세요.",
 
   "common.add": "추가",
 
@@ -1243,29 +1253,39 @@ export const dict = {
   "migration.roo.empty": "No Roo Code sessions found.",
   "prompt.paste.expand": "Click to expand pasted text",
   "prompt.action.autoApprove.sandboxExcluded": "Sandbox escalation prompts are always excluded.",
-  "prompt.action.sandbox.description.escalation": "Permission rules and auto-approve apply inside the sandbox. Commands that must leave it always ask.",
+  "prompt.action.sandbox.description.escalation":
+    "Permission rules and auto-approve apply inside the sandbox. Commands that must leave it always ask.",
   "settings.agentBehaviour.sharedAgentBoard.title": "Kilo Swarm",
-  "settings.agentBehaviour.sharedAgentBoard.description": "Share a board between a main session and its task subagents, including nested subagents. Use it for parallel solution attempts or complementary work, not every task.",
-  "settings.models.speechToText.disabledDescription": "No transcription source is configured. Enter an OpenAI-compatible transcription base URL and API key above to use voice input.",
-  "settings.models.speechToText.remoteDescription": "Voice input is unavailable in remote windows. Open Kilo in a local window to use the microphone.",
+  "settings.agentBehaviour.sharedAgentBoard.description":
+    "Share a board between a main session and its task subagents, including nested subagents. Use it for parallel solution attempts or complementary work, not every task.",
+  "settings.models.speechToText.disabledDescription":
+    "No transcription source is configured. Enter an OpenAI-compatible transcription base URL and API key above to use voice input.",
+  "settings.models.speechToText.remoteDescription":
+    "Voice input is unavailable in remote windows. Open Kilo in a local window to use the microphone.",
   "settings.models.speechToTextModel.title": "Speech to Text Model",
-  "settings.models.speechToTextModel.description": "Transcription model used by the local Kilo backend. Leave empty to use the default model.",
-  "settings.models.speechToTextModel.customDescription": "Model ID sent to your custom transcription endpoint, for example whisper-1. Voice input is unavailable until you set one.",
+  "settings.models.speechToTextModel.description":
+    "Transcription model used by the local Kilo backend. Leave empty to use the default model.",
+  "settings.models.speechToTextModel.customDescription":
+    "Model ID sent to your custom transcription endpoint, for example whisper-1. Voice input is unavailable until you set one.",
   "settings.models.speechToTextModel.customPlaceholder": "whisper-1",
   "settings.models.speechToTextBaseUrl.title": "Speech to Text Base URL",
-  "settings.models.speechToTextBaseUrl.description": "Use an OpenAI-compatible transcription API instead of the local backend. Models are read from /models and audio is sent to /audio/transcriptions. Leave empty to use the local backend.",
+  "settings.models.speechToTextBaseUrl.description":
+    "Use an OpenAI-compatible transcription API instead of the local backend. Models are read from /models and audio is sent to /audio/transcriptions. Leave empty to use the local backend.",
   "settings.models.speechToTextBaseUrl.placeholder": "https://api.openai.com/v1",
   "settings.models.speechToTextApiKey.title": "Speech to Text API Key",
-  "settings.models.speechToTextApiKey.description": "Bearer token sent to the custom transcription base URL. Stored in your Kilo config file.",
+  "settings.models.speechToTextApiKey.description":
+    "Bearer token sent to the custom transcription base URL. Stored in your Kilo config file.",
   "settings.models.speechToTextApiKey.placeholder": "sk-...",
   "settings.experimental.browserAutomation.title": "Integrated Browser",
   "settings.experimental.browserAutomation.description":
     "Agent Manager에서 로컬 애플리케이션 미리보기를 표시하고 browser_open 도구를 Agent Manager 세션에 노출합니다.",
   "settings.experimental.browserAutomation.systemChrome.title": "Use System Chrome",
-  "settings.experimental.browserAutomation.systemChrome.description": "Use installed Google Chrome for the Integrated Browser. Disable only when a compatible Playwright Chromium browser is already installed.",
+  "settings.experimental.browserAutomation.systemChrome.description":
+    "Use installed Google Chrome for the Integrated Browser. Disable only when a compatible Playwright Chromium browser is already installed.",
   "settings.context.compactionModel.hint": "To choose which model is used for compaction, see the Models settings.",
   "settings.display.reasoningDisplay.title": "Reasoning Blocks",
-  "settings.display.reasoningDisplay.description": "Choose how reasoning blocks start. Expanded shows the full text, Preview caps it to a short scrolling preview, and Headline shows only the title and streaming indicator until you open it.",
+  "settings.display.reasoningDisplay.description":
+    "Choose how reasoning blocks start. Expanded shows the full text, Preview caps it to a short scrolling preview, and Headline shows only the title and streaming indicator until you open it.",
   "settings.providers.action.changeApiKey": "Change API key",
   "ui.permission.feedbackHint": "Enter to reject, Esc to cancel",
   "ui.permission.feedbackPlaceholder": "Tell Kilo what to do differently",
@@ -1276,9 +1296,11 @@ export const dict = {
   "diffViewer.comment.sendToGithub": "Send to GitHub #{{number}}",
   "diffViewer.comment.sendToKilo": "Send to Kilo",
   "diffViewer.comment.unavailable": "This line is not available in the current pull request snapshot.",
-  "notification.permission.descriptionSandboxEscalation": "This runs the whole command with filesystem and network restrictions removed, for this command only. Git must write to .git, which is read-only in the sandbox and outside the worktree in a linked worktree. Bash allow rules and auto-approve never approve this prompt automatically.",
+  "notification.permission.descriptionSandboxEscalation":
+    "This runs the whole command with filesystem and network restrictions removed, for this command only. Git must write to .git, which is read-only in the sandbox and outside the worktree in a linked worktree. Bash allow rules and auto-approve never approve this prompt automatically.",
   "settings.experimental.codeMode.title": "Programmatic Tool Calling",
-  "settings.experimental.codeMode.description": "Route MCP tool calls through a confined JavaScript runtime with on-demand tool discovery instead of exposing every MCP tool directly. Saves context when many MCP tools are connected.",
+  "settings.experimental.codeMode.description":
+    "Route MCP tool calls through a confined JavaScript runtime with on-demand tool discovery instead of exposing every MCP tool directly. Saves context when many MCP tools are connected.",
   "prompt.issues.title": "세션 문제",
   "prompt.mcp.openSettings": "설정에서 열기",
   "prompt.mcp.provider": "{{name}} MCP",
@@ -1287,24 +1309,29 @@ export const dict = {
   "settings.agentBehaviour.editMcp.oauth.callbackPort": "콜백 포트",
   "settings.agentBehaviour.editMcp.oauth.clientId": "클라이언트 ID",
   "settings.agentBehaviour.editMcp.oauth.clientSecret": "클라이언트 시크릿",
-  "settings.agentBehaviour.editMcp.oauth.help": "서버가 사전 등록된 클라이언트를 요구하지 않는 한 자동으로 두세요. 클라이언트 시크릿은 Kilo 설정 파일에 저장됩니다.",
+  "settings.agentBehaviour.editMcp.oauth.help":
+    "서버가 사전 등록된 클라이언트를 요구하지 않는 한 자동으로 두세요. 클라이언트 시크릿은 Kilo 설정 파일에 저장됩니다.",
   "settings.agentBehaviour.editMcp.oauth.mode": "모드",
   "settings.agentBehaviour.editMcp.oauth.mode.automatic": "자동",
   "settings.agentBehaviour.editMcp.oauth.mode.custom": "사용자 지정 클라이언트",
   "settings.agentBehaviour.editMcp.oauth.mode.disabled": "사용 안 함",
   "settings.agentBehaviour.editMcp.oauth.port.invalid": "1에서 65535 사이의 포트를 입력하세요.",
   "settings.agentBehaviour.editMcp.oauth.redirectUri": "리디렉션 URI",
-  "settings.agentBehaviour.editMcp.oauth.redirectUri.help": "기본값은 http://127.0.0.1:19876/mcp/oauth/callback이며 콜백 포트를 재정의합니다.",
+  "settings.agentBehaviour.editMcp.oauth.redirectUri.help":
+    "기본값은 http://127.0.0.1:19876/mcp/oauth/callback이며 콜백 포트를 재정의합니다.",
   "settings.agentBehaviour.editMcp.oauth.redirectUri.invalid": "유효한 리디렉션 URI를 입력하세요.",
   "settings.agentBehaviour.editMcp.oauth.scope": "범위",
   "settings.agentBehaviour.editMcp.oauth.secret.invalid": "클라이언트 시크릿에는 클라이언트 ID가 필요합니다.",
   "settings.agentBehaviour.mcpRemoving": "제거 중…",
   "settings.agentBehaviour.mcpResetAuth": "로그인 재설정",
-  "settings.agentBehaviour.mcpResetAuth.confirm": "\"{{name}}\"에 저장된 로그인 정보를 지우시겠습니까? 다시 로그인해야 합니다.",
+  "settings.agentBehaviour.mcpResetAuth.confirm":
+    '"{{name}}"에 저장된 로그인 정보를 지우시겠습니까? 다시 로그인해야 합니다.',
   "settings.agentBehaviour.mcpResetAuth.title": "MCP 로그인 재설정",
   "settings.agentBehaviour.mcpSignIn.cancel": "로그인 취소",
-  "settings.agentBehaviour.removeMcp.bundleConfirm": "MCP 서버 \"{{name}}\"과(와) 동반 스킬을 제거하시겠습니까? 이는 서버와 이 마켓플레이스 설치가 소유한 모든 스킬을 함께 제거합니다.",
-  "settings.agentBehaviour.removeSkill.bundleConfirm": "스킬 \"{{name}}\"을(를) 제거하시겠습니까? 이는 {{mcp}} MCP 서버와 동일한 마켓플레이스 설치의 모든 동반 스킬도 제거합니다.",
+  "settings.agentBehaviour.removeMcp.bundleConfirm":
+    'MCP 서버 "{{name}}"과(와) 동반 스킬을 제거하시겠습니까? 이는 서버와 이 마켓플레이스 설치가 소유한 모든 스킬을 함께 제거합니다.',
+  "settings.agentBehaviour.removeSkill.bundleConfirm":
+    '스킬 "{{name}}"을(를) 제거하시겠습니까? 이는 {{mcp}} MCP 서버와 동일한 마켓플레이스 설치의 모든 동반 스킬도 제거합니다.',
   "task.todos.done": "모두 완료",
   "task.todos.title": "할 일",
   "settings.experimental.browserLinks.title": "링크 열기 위치",

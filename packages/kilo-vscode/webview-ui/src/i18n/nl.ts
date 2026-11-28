@@ -1,4 +1,3 @@
-
 export const anacondaDesktopDict = {
   "provider.anaconda.title.connect": "Anaconda Desktop verbinden",
   "provider.anaconda.title.manage": "Anaconda Desktop beheren",
@@ -60,27 +59,33 @@ export const dict = {
   "settings.experimental.conversationPromptHistory.description":
     "Houd de promptgeschiedenis (ArrowUp/ArrowDown) gescheiden per gesprek in plaats van één geschiedenis te delen over alle gesprekken.",
   "settings.experimental.claudeMigration.title": "Claude Code Migration (Experimental)",
-  "settings.experimental.claudeMigration.description": "On the next backend start, import supported global CLAUDE.md instructions, simple skills, and disabled MCP definitions. This runs once with no automatic retry; global Claude instructions and skills are then handed off to Kilo. Claude files stay unchanged; keep them if you still use Claude Code.",
+  "settings.experimental.claudeMigration.description":
+    "On the next backend start, import supported global CLAUDE.md instructions, simple skills, and disabled MCP definitions. This runs once with no automatic retry; global Claude instructions and skills are then handed off to Kilo. Claude files stay unchanged; keep them if you still use Claude Code.",
   "settings.experimental.agentManagerSplash.title": "Agent Manager-welkomstscherm",
   "settings.experimental.agentManagerSplash.description":
     "Probeer de nieuwe Agent Manager-introductie met workflowvoorbeelden. Wordt direct toegepast.",
   "settings.agentBehaviour.pushFixes.title": "Push Pull Request Fixes",
-  "settings.agentBehaviour.pushFixes.description": "When you send pull request CI failures or review comments to the agent, or update a worktree from its base, ask it to commit and push so the pull request updates. Permission prompts still apply. Turn off to keep commits manual.",
+  "settings.agentBehaviour.pushFixes.description":
+    "When you send pull request CI failures or review comments to the agent, or update a worktree from its base, ask it to commit and push so the pull request updates. Permission prompts still apply. Turn off to keep commits manual.",
   "session.activity.waiting": "Wachten op een antwoord of goedkeuring.",
   "session.activity.scheduled": "Wacht op een geplande wekactie.",
   "session.tabs.switcher.scheduled": "Gepland",
   "session.tabs.pinHint": "Shift+klik om vast te maken of los te maken",
   "settings.display.presets.title": "Weergavepresets",
-  "settings.display.presets.description": "Wijzigt de weergaveopties hieronder, niet de machtigingen. Sla op om toe te passen.",
+  "settings.display.presets.description":
+    "Wijzigt de weergaveopties hieronder, niet de machtigingen. Sla op om toe te passen.",
   "settings.display.preview.title": "Voorbeeld",
   "settings.display.preview.model": "Voorbeeldmodel",
   "settings.display.preview.prompt": "Verwijder overtollige spaties uit de begroeting en controleer de tests.",
-  "settings.display.preview.reasoning": "**Controleer de begroeting.** De functie moet dezelfde begroeting opleveren voor een eenvoudige naam en een naam met overtollige spaties aan beide uiteinden. Ik behoud de bestaande functiesignatuur en het begroetingsformaat en wijzig alleen hoe de naam in de geretourneerde tekenreeks terechtkomt.\n\nBij een invoer zoals `  Ada  ` horen de ongewenste spaties bij de invoer, niet bij de begroetingssjabloon. Als je de voltooide begroeting zou trimmen, blijven er spaties naast de naam staan. De trim-bewerking moet dus plaatsvinden voordat de naam wordt ingevoegd.\n\nIk controleer de documentatie over tekenreeksen om te bevestigen dat `trim()` witruimte aan beide uiteinden verwijdert en een nieuwe tekenreeks retourneert. De oorspronkelijke invoer moet ongewijzigd blijven. Voor deze wijziging is geen reguliere expressie, extra afhankelijkheid of aparte hulpfunctie nodig.\n\nSpaties binnen een naam moeten intact blijven. Een naam zoals `Ada Lovelace` mag niet `AdaLovelace` worden, en de letterkast mag niet veranderen. Een lege invoer of invoer met alleen witruimte vereist geen nieuwe standaardbegroeting als onderdeel van deze gerichte correctie.\n\nDe wijziging kan in de return-expressie blijven door `name.trim()` te gebruiken waar de sjabloon nu `name` gebruikt. Ik behoud de omliggende leestekens en de bewuste spatie na de begroeting. Zo blijft de diff klein en is het gedrag makkelijk te controleren.\n\nTen slotte voer ik `bun test greeting.test.ts` uit en controleer beide resultaten. Het geval met de opgevulde naam moet bevestigen dat overtollige spaties worden verwijderd, terwijl het geval met de eenvoudige naam de bestaande uitvoer beschermt. Ik meld de wijziging en de testresultaten pas nadat de opdracht is voltooid.",
+  "settings.display.preview.reasoning":
+    "**Controleer de begroeting.** De functie moet dezelfde begroeting opleveren voor een eenvoudige naam en een naam met overtollige spaties aan beide uiteinden. Ik behoud de bestaande functiesignatuur en het begroetingsformaat en wijzig alleen hoe de naam in de geretourneerde tekenreeks terechtkomt.\n\nBij een invoer zoals `  Ada  ` horen de ongewenste spaties bij de invoer, niet bij de begroetingssjabloon. Als je de voltooide begroeting zou trimmen, blijven er spaties naast de naam staan. De trim-bewerking moet dus plaatsvinden voordat de naam wordt ingevoegd.\n\nIk controleer de documentatie over tekenreeksen om te bevestigen dat `trim()` witruimte aan beide uiteinden verwijdert en een nieuwe tekenreeks retourneert. De oorspronkelijke invoer moet ongewijzigd blijven. Voor deze wijziging is geen reguliere expressie, extra afhankelijkheid of aparte hulpfunctie nodig.\n\nSpaties binnen een naam moeten intact blijven. Een naam zoals `Ada Lovelace` mag niet `AdaLovelace` worden, en de letterkast mag niet veranderen. Een lege invoer of invoer met alleen witruimte vereist geen nieuwe standaardbegroeting als onderdeel van deze gerichte correctie.\n\nDe wijziging kan in de return-expressie blijven door `name.trim()` te gebruiken waar de sjabloon nu `name` gebruikt. Ik behoud de omliggende leestekens en de bewuste spatie na de begroeting. Zo blijft de diff klein en is het gedrag makkelijk te controleren.\n\nTen slotte voer ik `bun test greeting.test.ts` uit en controleer beide resultaten. Het geval met de opgevulde naam moet bevestigen dat overtollige spaties worden verwijderd, terwijl het geval met de eenvoudige naam de bestaande uitvoer beschermt. Ik meld de wijziging en de testresultaten pas nadat de opdracht is voltooid.",
   "settings.display.preview.shell": "Controleer de begroetingstest",
-  "settings.display.preview.shellOutput": "bun test greeting.test.ts\n\n[pass] verwijdert overtollige spaties\n[pass] behoudt een eenvoudige naam\n\n2 tests geslaagd",
+  "settings.display.preview.shellOutput":
+    "bun test greeting.test.ts\n\n[pass] verwijdert overtollige spaties\n[pass] behoudt een eenvoudige naam\n\n2 tests geslaagd",
   "settings.display.preview.query": "Tekenreeksen trimmen",
   "settings.display.preview.result": "trim() verwijdert spaties aan beide uiteinden van een tekenreeks.",
-  "settings.display.preview.answer": "De begroeting is bijgewerkt om overtollige spaties te verwijderen. Beide tests slagen.",
+  "settings.display.preview.answer":
+    "De begroeting is bijgewerkt om overtollige spaties te verwijderen. Beide tests slagen.",
   "settings.display.reasoningDisplay.expanded": "Uitgeklapt",
   "settings.display.reasoningDisplay.headline": "Kop",
   "settings.display.reasoningDisplay.preview": "Voorbeeld",
@@ -283,6 +288,7 @@ export const dict = {
   "ui.permission.rule.removeFromAllowed": "Verwijderen van toegestane lijst",
   "ui.permission.rule.addToDenied": "Toevoegen aan geweigerde lijst",
   "ui.permission.rule.removeFromDenied": "Verwijderen van geweigerde lijst",
+  "ui.permission.rule.fromConfig": "Beheerd door een configuratiebestand",
   "ui.permission.toolLabel.read": "Lezen",
   "ui.permission.toolLabel.edit": "Bewerken",
   "ui.permission.toolLabel.write": "Schrijven",
@@ -744,21 +750,26 @@ export const dict = {
 
   "settings.network.title": "Netwerk",
   "settings.network.proxy.title": "Proxy",
-  "settings.network.proxy.none": "Er is geen proxy geconfigureerd (http.proxy is leeg of proxy-ondersteuning is uitgeschakeld).",
+  "settings.network.proxy.none":
+    "Er is geen proxy geconfigureerd (http.proxy is leeg of proxy-ondersteuning is uitgeschakeld).",
   "settings.network.inlineCredentials": "Ingesloten inloggegevens",
-  "settings.network.inlineCredentials.description": "De http.proxy-waarde bevat inloggegevens die voorrang hebben op de inloggegevens die hier worden beheerd.",
+  "settings.network.inlineCredentials.description":
+    "De http.proxy-waarde bevat inloggegevens die voorrang hebben op de inloggegevens die hier worden beheerd.",
   "settings.network.credentials.title": "Inloggegevens",
-  "settings.network.credentials.description": "Host, mechanisme en gebruikersnaam van de inloggegevens in gebruik; het wachtwoord wordt nooit getoond.",
+  "settings.network.credentials.description":
+    "Host, mechanisme en gebruikersnaam van de inloggegevens in gebruik; het wachtwoord wordt nooit getoond.",
   "settings.network.credentials.none": "Er zijn geen inloggegevens geconfigureerd.",
   "settings.network.credentials.anonymous": "anoniem",
   "settings.network.credentials.user": "gebruiker: {{user}}",
   "settings.network.credentials.session": "alleen sessie",
   "settings.network.credentials.stored": "opgeslagen in de OS-sleutelbundel",
   "settings.network.remember.title": "Inloggegevens onthouden",
-  "settings.network.remember.description": "Bewaart de proxy-inloggegevens veilig in de OS-sleutelbundel. Ongevinkt houdt ze alleen voor deze sessie.",
+  "settings.network.remember.description":
+    "Bewaart de proxy-inloggegevens veilig in de OS-sleutelbundel. Ongevinkt houdt ze alleen voor deze sessie.",
   "settings.network.set": "Instellen",
   "settings.network.clear": "Wissen",
-  "settings.network.note": "Alleen Basic-authenticatie. Digest-, NTLM- en Kerberos-proxies worden nog niet ondersteund — start een externe lokale forwarder en wijs http.proxy daarop.",
+  "settings.network.note":
+    "Alleen Basic-authenticatie. Digest-, NTLM- en Kerberos-proxies worden nog niet ondersteund — start een externe lokale forwarder en wijs http.proxy daarop.",
 
   "common.add": "Toevoegen",
 
@@ -925,7 +936,8 @@ export const dict = {
     "Mapinhoud weergeven. Staat het bekijken van bestanden en mappen binnen een map toe.",
   "settings.autoApprove.tool.task":
     "Sub-agents starten. Staat het starten van gespecialiseerde sub-agents toe voor specifieke taken.",
-  "settings.autoApprove.tool.skill": "Skills laden. Staat het laden van vooraf gedefinieerde skills op naam toe.",  "settings.autoApprove.tool.todoreadwrite":
+  "settings.autoApprove.tool.skill": "Skills laden. Staat het laden van vooraf gedefinieerde skills op naam toe.",
+  "settings.autoApprove.tool.todoreadwrite":
     "Takenlijst beheren. Staat het lezen en bijwerken van de interne takenlijst toe.",
   "settings.autoApprove.tool.webfetch": "Een URL ophalen. Staat het ophalen van inhoud van een specifieke URL toe.",
   "settings.autoApprove.tool.doom_loop":
@@ -1053,7 +1065,8 @@ export const dict = {
   "settings.providers.subagentModel.description":
     "Standaardmodel en redeneerinspanning voor task-tool subagenten. Laat leeg om het model van de aanroepende agent over te nemen.",
   "settings.models.hidePromptTraining.title": "Modellen die prompts voor training gebruiken verbergen",
-  "settings.models.hidePromptTraining.description": "Verberg modellen waarvan providers je prompts mogelijk voor training gebruiken.",
+  "settings.models.hidePromptTraining.description":
+    "Verberg modellen waarvan providers je prompts mogelijk voor training gebruiken.",
   "settings.providers.modeModels": "Model per Modus",
   "settings.providers.modeModels.description":
     "Overschrijf het standaard model voor specifieke modi. Indien niet ingesteld, wordt het globale standaard model gebruikt.",
@@ -1289,29 +1302,39 @@ export const dict = {
   "migration.roo.empty": "No Roo Code sessions found.",
   "prompt.paste.expand": "Click to expand pasted text",
   "prompt.action.autoApprove.sandboxExcluded": "Sandbox escalation prompts are always excluded.",
-  "prompt.action.sandbox.description.escalation": "Permission rules and auto-approve apply inside the sandbox. Commands that must leave it always ask.",
+  "prompt.action.sandbox.description.escalation":
+    "Permission rules and auto-approve apply inside the sandbox. Commands that must leave it always ask.",
   "settings.agentBehaviour.sharedAgentBoard.title": "Kilo Swarm",
-  "settings.agentBehaviour.sharedAgentBoard.description": "Share a board between a main session and its task subagents, including nested subagents. Use it for parallel solution attempts or complementary work, not every task.",
-  "settings.models.speechToText.disabledDescription": "No transcription source is configured. Enter an OpenAI-compatible transcription base URL and API key above to use voice input.",
-  "settings.models.speechToText.remoteDescription": "Voice input is unavailable in remote windows. Open Kilo in a local window to use the microphone.",
+  "settings.agentBehaviour.sharedAgentBoard.description":
+    "Share a board between a main session and its task subagents, including nested subagents. Use it for parallel solution attempts or complementary work, not every task.",
+  "settings.models.speechToText.disabledDescription":
+    "No transcription source is configured. Enter an OpenAI-compatible transcription base URL and API key above to use voice input.",
+  "settings.models.speechToText.remoteDescription":
+    "Voice input is unavailable in remote windows. Open Kilo in a local window to use the microphone.",
   "settings.models.speechToTextModel.title": "Speech to Text Model",
-  "settings.models.speechToTextModel.description": "Transcription model used by the local Kilo backend. Leave empty to use the default model.",
-  "settings.models.speechToTextModel.customDescription": "Model ID sent to your custom transcription endpoint, for example whisper-1. Voice input is unavailable until you set one.",
+  "settings.models.speechToTextModel.description":
+    "Transcription model used by the local Kilo backend. Leave empty to use the default model.",
+  "settings.models.speechToTextModel.customDescription":
+    "Model ID sent to your custom transcription endpoint, for example whisper-1. Voice input is unavailable until you set one.",
   "settings.models.speechToTextModel.customPlaceholder": "whisper-1",
   "settings.models.speechToTextBaseUrl.title": "Speech to Text Base URL",
-  "settings.models.speechToTextBaseUrl.description": "Use an OpenAI-compatible transcription API instead of the local backend. Models are read from /models and audio is sent to /audio/transcriptions. Leave empty to use the local backend.",
+  "settings.models.speechToTextBaseUrl.description":
+    "Use an OpenAI-compatible transcription API instead of the local backend. Models are read from /models and audio is sent to /audio/transcriptions. Leave empty to use the local backend.",
   "settings.models.speechToTextBaseUrl.placeholder": "https://api.openai.com/v1",
   "settings.models.speechToTextApiKey.title": "Speech to Text API Key",
-  "settings.models.speechToTextApiKey.description": "Bearer token sent to the custom transcription base URL. Stored in your Kilo config file.",
+  "settings.models.speechToTextApiKey.description":
+    "Bearer token sent to the custom transcription base URL. Stored in your Kilo config file.",
   "settings.models.speechToTextApiKey.placeholder": "sk-...",
   "settings.experimental.browserAutomation.title": "Integrated Browser",
   "settings.experimental.browserAutomation.description":
     "Toon voorbeelden van lokale applicaties in Agent Manager en stel de tool browser_open beschikbaar aan Agent Manager-sessies.",
   "settings.experimental.browserAutomation.systemChrome.title": "Use System Chrome",
-  "settings.experimental.browserAutomation.systemChrome.description": "Use installed Google Chrome for the Integrated Browser. Disable only when a compatible Playwright Chromium browser is already installed.",
+  "settings.experimental.browserAutomation.systemChrome.description":
+    "Use installed Google Chrome for the Integrated Browser. Disable only when a compatible Playwright Chromium browser is already installed.",
   "settings.context.compactionModel.hint": "To choose which model is used for compaction, see the Models settings.",
   "settings.display.reasoningDisplay.title": "Reasoning Blocks",
-  "settings.display.reasoningDisplay.description": "Choose how reasoning blocks start. Expanded shows the full text, Preview caps it to a short scrolling preview, and Headline shows only the title and streaming indicator until you open it.",
+  "settings.display.reasoningDisplay.description":
+    "Choose how reasoning blocks start. Expanded shows the full text, Preview caps it to a short scrolling preview, and Headline shows only the title and streaming indicator until you open it.",
   "settings.providers.action.changeApiKey": "Change API key",
   "ui.permission.feedbackHint": "Enter to reject, Esc to cancel",
   "ui.permission.feedbackPlaceholder": "Tell Kilo what to do differently",
@@ -1322,9 +1345,11 @@ export const dict = {
   "diffViewer.comment.sendToGithub": "Send to GitHub #{{number}}",
   "diffViewer.comment.sendToKilo": "Send to Kilo",
   "diffViewer.comment.unavailable": "This line is not available in the current pull request snapshot.",
-  "notification.permission.descriptionSandboxEscalation": "This runs the whole command with filesystem and network restrictions removed, for this command only. Git must write to .git, which is read-only in the sandbox and outside the worktree in a linked worktree. Bash allow rules and auto-approve never approve this prompt automatically.",
+  "notification.permission.descriptionSandboxEscalation":
+    "This runs the whole command with filesystem and network restrictions removed, for this command only. Git must write to .git, which is read-only in the sandbox and outside the worktree in a linked worktree. Bash allow rules and auto-approve never approve this prompt automatically.",
   "settings.experimental.codeMode.title": "Programmatic Tool Calling",
-  "settings.experimental.codeMode.description": "Route MCP tool calls through a confined JavaScript runtime with on-demand tool discovery instead of exposing every MCP tool directly. Saves context when many MCP tools are connected.",
+  "settings.experimental.codeMode.description":
+    "Route MCP tool calls through a confined JavaScript runtime with on-demand tool discovery instead of exposing every MCP tool directly. Saves context when many MCP tools are connected.",
   "prompt.issues.title": "Sessieproblemen",
   "prompt.mcp.openSettings": "Openen in Instellingen",
   "prompt.mcp.provider": "{{name}} MCP",
@@ -1333,24 +1358,29 @@ export const dict = {
   "settings.agentBehaviour.editMcp.oauth.callbackPort": "Callback-poort",
   "settings.agentBehaviour.editMcp.oauth.clientId": "Client-ID",
   "settings.agentBehaviour.editMcp.oauth.clientSecret": "Clientgeheim",
-  "settings.agentBehaviour.editMcp.oauth.help": "Laat op Automatisch staan, behalve als de server een vooraf geregistreerde client vereist. Een clientgeheim wordt opgeslagen in je Kilo-configuratiebestand.",
+  "settings.agentBehaviour.editMcp.oauth.help":
+    "Laat op Automatisch staan, behalve als de server een vooraf geregistreerde client vereist. Een clientgeheim wordt opgeslagen in je Kilo-configuratiebestand.",
   "settings.agentBehaviour.editMcp.oauth.mode": "Modus",
   "settings.agentBehaviour.editMcp.oauth.mode.automatic": "Automatisch",
   "settings.agentBehaviour.editMcp.oauth.mode.custom": "Aangepaste client",
   "settings.agentBehaviour.editMcp.oauth.mode.disabled": "Uitgeschakeld",
   "settings.agentBehaviour.editMcp.oauth.port.invalid": "Voer een poort tussen 1 en 65535 in.",
   "settings.agentBehaviour.editMcp.oauth.redirectUri": "Omleidings-URI",
-  "settings.agentBehaviour.editMcp.oauth.redirectUri.help": "Standaard http://127.0.0.1:19876/mcp/oauth/callback en overschrijft de callback-poort.",
+  "settings.agentBehaviour.editMcp.oauth.redirectUri.help":
+    "Standaard http://127.0.0.1:19876/mcp/oauth/callback en overschrijft de callback-poort.",
   "settings.agentBehaviour.editMcp.oauth.redirectUri.invalid": "Voer een geldige omleidings-URI in.",
   "settings.agentBehaviour.editMcp.oauth.scope": "Bereik",
   "settings.agentBehaviour.editMcp.oauth.secret.invalid": "Een clientgeheim vereist een client-ID.",
   "settings.agentBehaviour.mcpRemoving": "Verwijderen…",
   "settings.agentBehaviour.mcpResetAuth": "Aanmelding resetten",
-  "settings.agentBehaviour.mcpResetAuth.confirm": "De opgeslagen aanmelding voor \"{{name}}\" wissen? Je moet opnieuw inloggen.",
+  "settings.agentBehaviour.mcpResetAuth.confirm":
+    'De opgeslagen aanmelding voor "{{name}}" wissen? Je moet opnieuw inloggen.',
   "settings.agentBehaviour.mcpResetAuth.title": "MCP-aanmelding resetten",
   "settings.agentBehaviour.mcpSignIn.cancel": "Aanmelden annuleren",
-  "settings.agentBehaviour.removeMcp.bundleConfirm": "MCP-server \"{{name}}\" en bijbehorende skills verwijderen? Dit verwijdert zowel de server als elke skill die bij deze Marketplace-installatie hoort.",
-  "settings.agentBehaviour.removeSkill.bundleConfirm": "Skill \"{{name}}\" verwijderen? Dit verwijdert ook de {{mcp}} MCP-server en elke bijbehorende skill uit dezelfde Marketplace-installatie.",
+  "settings.agentBehaviour.removeMcp.bundleConfirm":
+    'MCP-server "{{name}}" en bijbehorende skills verwijderen? Dit verwijdert zowel de server als elke skill die bij deze Marketplace-installatie hoort.',
+  "settings.agentBehaviour.removeSkill.bundleConfirm":
+    'Skill "{{name}}" verwijderen? Dit verwijdert ook de {{mcp}} MCP-server en elke bijbehorende skill uit dezelfde Marketplace-installatie.',
   "task.todos.done": "Alles klaar",
   "task.todos.title": "To-do's",
   "settings.experimental.browserLinks.title": "Links openen in",

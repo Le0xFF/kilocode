@@ -1,4 +1,3 @@
-
 export const anacondaDesktopDict = {
   "provider.anaconda.title.connect": "เชื่อมต่อ Anaconda Desktop",
   "provider.anaconda.title.manage": "จัดการ Anaconda Desktop",
@@ -57,12 +56,14 @@ export const dict = {
   "settings.experimental.conversationPromptHistory.description":
     "แยกประวัติพรอมต์ (ArrowUp/ArrowDown) ตามแต่ละการสนทนา แทนการใช้ประวัติเดียวร่วมกันในทุกการสนทนา",
   "settings.experimental.claudeMigration.title": "Claude Code Migration (Experimental)",
-  "settings.experimental.claudeMigration.description": "On the next backend start, import supported global CLAUDE.md instructions, simple skills, and disabled MCP definitions. This runs once with no automatic retry; global Claude instructions and skills are then handed off to Kilo. Claude files stay unchanged; keep them if you still use Claude Code.",
+  "settings.experimental.claudeMigration.description":
+    "On the next backend start, import supported global CLAUDE.md instructions, simple skills, and disabled MCP definitions. This runs once with no automatic retry; global Claude instructions and skills are then handed off to Kilo. Claude files stay unchanged; keep them if you still use Claude Code.",
   "settings.experimental.agentManagerSplash.title": "หน้าต้อนรับ Agent Manager",
   "settings.experimental.agentManagerSplash.description":
     "ลองหน้าบทนำใหม่ของ Agent Manager พร้อมตัวอย่างเวิร์กโฟลว์ มีผลทันที",
   "settings.agentBehaviour.pushFixes.title": "Push Pull Request Fixes",
-  "settings.agentBehaviour.pushFixes.description": "When you send pull request CI failures or review comments to the agent, or update a worktree from its base, ask it to commit and push so the pull request updates. Permission prompts still apply. Turn off to keep commits manual.",
+  "settings.agentBehaviour.pushFixes.description":
+    "When you send pull request CI failures or review comments to the agent, or update a worktree from its base, ask it to commit and push so the pull request updates. Permission prompts still apply. Turn off to keep commits manual.",
   "session.activity.waiting": "กำลังรอคำตอบหรือการอนุมัติ",
   "session.activity.scheduled": "กำลังรอการปลุกตามกำหนดเวลา",
   "session.tabs.switcher.scheduled": "ตั้งเวลาไว้",
@@ -72,9 +73,11 @@ export const dict = {
   "settings.display.preview.title": "ตัวอย่าง",
   "settings.display.preview.model": "โมเดลตัวอย่าง",
   "settings.display.preview.prompt": "ลบช่องว่างส่วนเกินออกจากคำทักทายและตรวจสอบการทดสอบ",
-  "settings.display.preview.reasoning": "**ตรวจสอบคำทักทาย** ฟังก์ชันควรสร้างคำทักทายเดียวกันสำหรับชื่อธรรมดาและชื่อที่มีช่องว่างส่วนเกินที่ปลายทั้งสองข้าง ฉันจะคงลายเซ็นฟังก์ชันและรูปแบบคำทักทายเดิมไว้ และเปลี่ยนเฉพาะวิธีที่ชื่อเข้าสู่สตริงที่ส่งคืน\n\nสำหรับอินพุตอย่าง `  Ada  ` ช่องว่างที่ไม่ต้องการเป็นของอินพุต ไม่ใช่ของเทมเพลตคำทักทาย การตัดคำทักทายที่เสร็จแล้วจะเหลือช่องว่างข้างชื่อ ดังนั้นการตัดต้องเกิดขึ้นก่อนที่จะแทรกชื่อ\n\nฉันจะตรวจสอบเอกสารเกี่ยวกับสตริงเพื่อยืนยันว่า `trim()` ลบช่องว่างจากปลายทั้งสองข้างและส่งคืนสตริงใหม่ มันควรทิ้งอินพุตเดิมไว้ไม่เปลี่ยนแปลง ไม่จำเป็นต้องใช้ regular expression, dependency เพิ่มเติม หรือฟังก์ชันช่วยเหลือแยกต่างหากสำหรับการเปลี่ยนแปลงนี้\n\nช่องว่างภายในชื่อต้องคงอยู่ ชื่ออย่าง `Ada Lovelace` ไม่ควรกลายเป็น `AdaLovelace` และตัวพิมพ์เล็กใหญ่ไม่ควรเปลี่ยน อินพุตว่างหรือมีแต่ช่องว่างไม่จำเป็นต้องมีคำทักทายสำรองใหม่เป็นส่วนหนึ่งของการแก้ไขแบบเจาะจงนี้\n\nการแก้ไขสามารถอยู่ในนิพจน์ return ได้โดยใช้ `name.trim()` ในตำแหน่งที่เทมเพลตใช้ `name` อยู่ ฉันจะรักษาเครื่องหมายวรรคตอนรอบข้างและช่องว่างที่ตั้งใจไว้หลังคำทักทาย ซึ่งช่วยให้ diff เล็กและตรวจสอบพฤติกรรมได้ง่าย\n\nสุดท้าย ฉันจะรัน `bun test greeting.test.ts` และตรวจสอบผลลัพธ์ทั้งสอง กรณีชื่อที่มีช่องว่างควรยืนยันว่าช่องว่างส่วนเกินถูกนำออก ส่วนกรณีชื่อธรรมดาช่วยปกป้องผลลัพธ์เดิม ฉันจะรายงานการเปลี่ยนแปลงและผลการทดสอบหลังจากคำสั่งเสร็จสิ้นเท่านั้น",
+  "settings.display.preview.reasoning":
+    "**ตรวจสอบคำทักทาย** ฟังก์ชันควรสร้างคำทักทายเดียวกันสำหรับชื่อธรรมดาและชื่อที่มีช่องว่างส่วนเกินที่ปลายทั้งสองข้าง ฉันจะคงลายเซ็นฟังก์ชันและรูปแบบคำทักทายเดิมไว้ และเปลี่ยนเฉพาะวิธีที่ชื่อเข้าสู่สตริงที่ส่งคืน\n\nสำหรับอินพุตอย่าง `  Ada  ` ช่องว่างที่ไม่ต้องการเป็นของอินพุต ไม่ใช่ของเทมเพลตคำทักทาย การตัดคำทักทายที่เสร็จแล้วจะเหลือช่องว่างข้างชื่อ ดังนั้นการตัดต้องเกิดขึ้นก่อนที่จะแทรกชื่อ\n\nฉันจะตรวจสอบเอกสารเกี่ยวกับสตริงเพื่อยืนยันว่า `trim()` ลบช่องว่างจากปลายทั้งสองข้างและส่งคืนสตริงใหม่ มันควรทิ้งอินพุตเดิมไว้ไม่เปลี่ยนแปลง ไม่จำเป็นต้องใช้ regular expression, dependency เพิ่มเติม หรือฟังก์ชันช่วยเหลือแยกต่างหากสำหรับการเปลี่ยนแปลงนี้\n\nช่องว่างภายในชื่อต้องคงอยู่ ชื่ออย่าง `Ada Lovelace` ไม่ควรกลายเป็น `AdaLovelace` และตัวพิมพ์เล็กใหญ่ไม่ควรเปลี่ยน อินพุตว่างหรือมีแต่ช่องว่างไม่จำเป็นต้องมีคำทักทายสำรองใหม่เป็นส่วนหนึ่งของการแก้ไขแบบเจาะจงนี้\n\nการแก้ไขสามารถอยู่ในนิพจน์ return ได้โดยใช้ `name.trim()` ในตำแหน่งที่เทมเพลตใช้ `name` อยู่ ฉันจะรักษาเครื่องหมายวรรคตอนรอบข้างและช่องว่างที่ตั้งใจไว้หลังคำทักทาย ซึ่งช่วยให้ diff เล็กและตรวจสอบพฤติกรรมได้ง่าย\n\nสุดท้าย ฉันจะรัน `bun test greeting.test.ts` และตรวจสอบผลลัพธ์ทั้งสอง กรณีชื่อที่มีช่องว่างควรยืนยันว่าช่องว่างส่วนเกินถูกนำออก ส่วนกรณีชื่อธรรมดาช่วยปกป้องผลลัพธ์เดิม ฉันจะรายงานการเปลี่ยนแปลงและผลการทดสอบหลังจากคำสั่งเสร็จสิ้นเท่านั้น",
   "settings.display.preview.shell": "ตรวจสอบการทดสอบคำทักทาย",
-  "settings.display.preview.shellOutput": "bun test greeting.test.ts\n\n[pass] ลบช่องว่างส่วนเกิน\n[pass] รักษาชื่อธรรมดาไว้\n\nผ่าน 2 การทดสอบ",
+  "settings.display.preview.shellOutput":
+    "bun test greeting.test.ts\n\n[pass] ลบช่องว่างส่วนเกิน\n[pass] รักษาชื่อธรรมดาไว้\n\nผ่าน 2 การทดสอบ",
   "settings.display.preview.query": "การตัดสตริง",
   "settings.display.preview.result": "trim() ลบช่องว่างจากปลายทั้งสองข้างของสตริง",
   "settings.display.preview.answer": "อัปเดตคำทักทายเพื่อลบช่องว่างส่วนเกินแล้ว การทดสอบทั้งสองผ่าน",
@@ -276,6 +279,7 @@ export const dict = {
   "ui.permission.rule.removeFromAllowed": "นำออกจากรายการที่อนุญาต",
   "ui.permission.rule.addToDenied": "เพิ่มไปยังรายการที่ถูกปฏิเสธ",
   "ui.permission.rule.removeFromDenied": "นำออกจากรายการที่ถูกปฏิเสธ",
+  "ui.permission.rule.fromConfig": "จัดการโดยไฟล์การตั้งค่า",
   "ui.permission.toolLabel.read": "อ่าน",
   "ui.permission.toolLabel.edit": "แก้ไข",
   "ui.permission.toolLabel.write": "เขียน",
@@ -736,7 +740,8 @@ export const dict = {
   "settings.network.proxy.title": "พร็อกซี",
   "settings.network.proxy.none": "ไม่ได้ตั้งค่าพร็อกซี (http.proxy ว่างหรือการรองรับพร็อกซีถูกปิด)",
   "settings.network.inlineCredentials": "ข้อมูลรับรองแบบฝัง",
-  "settings.network.inlineCredentials.description": "ค่า http.proxy มีข้อมูลรับรองฝังอยู่ซึ่งมีลำดับความสำคัญมากกว่าข้อมูลรับรองที่จัดการที่นี่",
+  "settings.network.inlineCredentials.description":
+    "ค่า http.proxy มีข้อมูลรับรองฝังอยู่ซึ่งมีลำดับความสำคัญมากกว่าข้อมูลรับรองที่จัดการที่นี่",
   "settings.network.credentials.title": "ข้อมูลรับรอง",
   "settings.network.credentials.description": "โฮสต์ กลไก และชื่อผู้ใช้ของข้อมูลรับรองที่ใช้; ไม่แสดงรหัสผ่าน",
   "settings.network.credentials.none": "ไม่ได้ตั้งค่าข้อมูลรับรอง",
@@ -745,10 +750,12 @@ export const dict = {
   "settings.network.credentials.session": "เฉพาะเซสชันนี้",
   "settings.network.credentials.stored": "จัดเก็บใน keychain ของระบบปฏิบัติการ",
   "settings.network.remember.title": "จำข้อมูลรับรอง",
-  "settings.network.remember.description": "จัดเก็บข้อมูลรับรองของพร็อกซีอย่างปลอดภัยใน keychain ของระบบปฏิบัติการ หากไม่ติ๊กจะเก็บเฉพาะเซสชันนี้เท่านั้น",
+  "settings.network.remember.description":
+    "จัดเก็บข้อมูลรับรองของพร็อกซีอย่างปลอดภัยใน keychain ของระบบปฏิบัติการ หากไม่ติ๊กจะเก็บเฉพาะเซสชันนี้เท่านั้น",
   "settings.network.set": "ตั้งค่า",
   "settings.network.clear": "ล้าง",
-  "settings.network.note": "รองรับเฉพาะการยืนยันตัวตนแบบ Basic พร็อกซี Digest, NTLM และ Kerberos ยังไม่ได้รับการสนับสนุน — รัน local forwarder ภายนอกและชี้ http.proxy ไปยังมัน",
+  "settings.network.note":
+    "รองรับเฉพาะการยืนยันตัวตนแบบ Basic พร็อกซี Digest, NTLM และ Kerberos ยังไม่ได้รับการสนับสนุน — รัน local forwarder ภายนอกและชี้ http.proxy ไปยังมัน",
 
   "common.add": "เพิ่ม",
 
@@ -935,7 +942,8 @@ export const dict = {
   "settings.autoApprove.tool.list": "แสดงเนื้อหาในไดเรกทอรี อนุญาตให้ดูไฟล์และโฟลเดอร์ภายในไดเรกทอรี",
   "settings.autoApprove.tool.bash": "เรียกใช้คำสั่งเทอร์มินัล อนุญาตให้ดำเนินการคำสั่งเชลล์ (เช่น git status)",
   "settings.autoApprove.tool.task": "เปิดใช้งานตัวแทนย่อย อนุญาตให้เริ่มต้นตัวแทนย่อยเฉพาะทางสำหรับงานเฉพาะ",
-  "settings.autoApprove.tool.skill": "โหลดทักษะ อนุญาตให้โหลดทักษะที่กำหนดไว้ล่วงหน้าตามชื่อ",  "settings.autoApprove.tool.todoreadwrite": "จัดการรายการงาน อนุญาตให้อ่านและอัปเดตรายการงานภายใน",
+  "settings.autoApprove.tool.skill": "โหลดทักษะ อนุญาตให้โหลดทักษะที่กำหนดไว้ล่วงหน้าตามชื่อ",
+  "settings.autoApprove.tool.todoreadwrite": "จัดการรายการงาน อนุญาตให้อ่านและอัปเดตรายการงานภายใน",
   "settings.autoApprove.tool.webfetch": "ดึงข้อมูลจาก URL อนุญาตให้ดึงเนื้อหาจาก URL ที่ระบุ",
   "settings.autoApprove.tool.external_directory":
     "เข้าถึงไฟล์นอกพื้นที่ทำงาน (Workspace) ถูกเรียกเมื่อเข้าถึงไฟล์ภายนอกไดเรกทอรีโปรเจ็กต์ปัจจุบัน",
@@ -1240,29 +1248,39 @@ export const dict = {
   "migration.roo.empty": "No Roo Code sessions found.",
   "prompt.paste.expand": "Click to expand pasted text",
   "prompt.action.autoApprove.sandboxExcluded": "Sandbox escalation prompts are always excluded.",
-  "prompt.action.sandbox.description.escalation": "Permission rules and auto-approve apply inside the sandbox. Commands that must leave it always ask.",
+  "prompt.action.sandbox.description.escalation":
+    "Permission rules and auto-approve apply inside the sandbox. Commands that must leave it always ask.",
   "settings.agentBehaviour.sharedAgentBoard.title": "Kilo Swarm",
-  "settings.agentBehaviour.sharedAgentBoard.description": "Share a board between a main session and its task subagents, including nested subagents. Use it for parallel solution attempts or complementary work, not every task.",
-  "settings.models.speechToText.disabledDescription": "No transcription source is configured. Enter an OpenAI-compatible transcription base URL and API key above to use voice input.",
-  "settings.models.speechToText.remoteDescription": "Voice input is unavailable in remote windows. Open Kilo in a local window to use the microphone.",
+  "settings.agentBehaviour.sharedAgentBoard.description":
+    "Share a board between a main session and its task subagents, including nested subagents. Use it for parallel solution attempts or complementary work, not every task.",
+  "settings.models.speechToText.disabledDescription":
+    "No transcription source is configured. Enter an OpenAI-compatible transcription base URL and API key above to use voice input.",
+  "settings.models.speechToText.remoteDescription":
+    "Voice input is unavailable in remote windows. Open Kilo in a local window to use the microphone.",
   "settings.models.speechToTextModel.title": "Speech to Text Model",
-  "settings.models.speechToTextModel.description": "Transcription model used by the local Kilo backend. Leave empty to use the default model.",
-  "settings.models.speechToTextModel.customDescription": "Model ID sent to your custom transcription endpoint, for example whisper-1. Voice input is unavailable until you set one.",
+  "settings.models.speechToTextModel.description":
+    "Transcription model used by the local Kilo backend. Leave empty to use the default model.",
+  "settings.models.speechToTextModel.customDescription":
+    "Model ID sent to your custom transcription endpoint, for example whisper-1. Voice input is unavailable until you set one.",
   "settings.models.speechToTextModel.customPlaceholder": "whisper-1",
   "settings.models.speechToTextBaseUrl.title": "Speech to Text Base URL",
-  "settings.models.speechToTextBaseUrl.description": "Use an OpenAI-compatible transcription API instead of the local backend. Models are read from /models and audio is sent to /audio/transcriptions. Leave empty to use the local backend.",
+  "settings.models.speechToTextBaseUrl.description":
+    "Use an OpenAI-compatible transcription API instead of the local backend. Models are read from /models and audio is sent to /audio/transcriptions. Leave empty to use the local backend.",
   "settings.models.speechToTextBaseUrl.placeholder": "https://api.openai.com/v1",
   "settings.models.speechToTextApiKey.title": "Speech to Text API Key",
-  "settings.models.speechToTextApiKey.description": "Bearer token sent to the custom transcription base URL. Stored in your Kilo config file.",
+  "settings.models.speechToTextApiKey.description":
+    "Bearer token sent to the custom transcription base URL. Stored in your Kilo config file.",
   "settings.models.speechToTextApiKey.placeholder": "sk-...",
   "settings.experimental.browserAutomation.title": "Integrated Browser",
   "settings.experimental.browserAutomation.description":
     "แสดงตัวอย่างแอปพลิเคชันในเครื่องใน Agent Manager และเปิดเผยเครื่องมือ browser_open ให้กับเซสชัน Agent Manager",
   "settings.experimental.browserAutomation.systemChrome.title": "Use System Chrome",
-  "settings.experimental.browserAutomation.systemChrome.description": "Use installed Google Chrome for the Integrated Browser. Disable only when a compatible Playwright Chromium browser is already installed.",
+  "settings.experimental.browserAutomation.systemChrome.description":
+    "Use installed Google Chrome for the Integrated Browser. Disable only when a compatible Playwright Chromium browser is already installed.",
   "settings.context.compactionModel.hint": "To choose which model is used for compaction, see the Models settings.",
   "settings.display.reasoningDisplay.title": "Reasoning Blocks",
-  "settings.display.reasoningDisplay.description": "Choose how reasoning blocks start. Expanded shows the full text, Preview caps it to a short scrolling preview, and Headline shows only the title and streaming indicator until you open it.",
+  "settings.display.reasoningDisplay.description":
+    "Choose how reasoning blocks start. Expanded shows the full text, Preview caps it to a short scrolling preview, and Headline shows only the title and streaming indicator until you open it.",
   "settings.providers.action.changeApiKey": "Change API key",
   "ui.permission.feedbackHint": "Enter to reject, Esc to cancel",
   "ui.permission.feedbackPlaceholder": "Tell Kilo what to do differently",
@@ -1273,9 +1291,11 @@ export const dict = {
   "diffViewer.comment.sendToGithub": "Send to GitHub #{{number}}",
   "diffViewer.comment.sendToKilo": "Send to Kilo",
   "diffViewer.comment.unavailable": "This line is not available in the current pull request snapshot.",
-  "notification.permission.descriptionSandboxEscalation": "This runs the whole command with filesystem and network restrictions removed, for this command only. Git must write to .git, which is read-only in the sandbox and outside the worktree in a linked worktree. Bash allow rules and auto-approve never approve this prompt automatically.",
+  "notification.permission.descriptionSandboxEscalation":
+    "This runs the whole command with filesystem and network restrictions removed, for this command only. Git must write to .git, which is read-only in the sandbox and outside the worktree in a linked worktree. Bash allow rules and auto-approve never approve this prompt automatically.",
   "settings.experimental.codeMode.title": "Programmatic Tool Calling",
-  "settings.experimental.codeMode.description": "Route MCP tool calls through a confined JavaScript runtime with on-demand tool discovery instead of exposing every MCP tool directly. Saves context when many MCP tools are connected.",
+  "settings.experimental.codeMode.description":
+    "Route MCP tool calls through a confined JavaScript runtime with on-demand tool discovery instead of exposing every MCP tool directly. Saves context when many MCP tools are connected.",
   "prompt.issues.title": "ปัญหาของเซสชัน",
   "prompt.mcp.openSettings": "เปิดในการตั้งค่า",
   "prompt.mcp.provider": "MCP {{name}}",
@@ -1284,24 +1304,29 @@ export const dict = {
   "settings.agentBehaviour.editMcp.oauth.callbackPort": "พอร์ตคอลแบ็ก",
   "settings.agentBehaviour.editMcp.oauth.clientId": "ไคลเอ็นต์ไอดี",
   "settings.agentBehaviour.editMcp.oauth.clientSecret": "ไคลเอ็นต์ซีเคร็ต",
-  "settings.agentBehaviour.editMcp.oauth.help": "ปล่อยไว้ที่อัตโนมัติ เว้นแต่เซิร์ฟเวอร์ต้องการไคลเอ็นต์ที่ลงทะเบียนไว้ล่วงหน้า ไคลเอ็นต์ซีเคร็ตจะถูกจัดเก็บไว้ในไฟล์การกำหนดค่า Kilo ของคุณ",
+  "settings.agentBehaviour.editMcp.oauth.help":
+    "ปล่อยไว้ที่อัตโนมัติ เว้นแต่เซิร์ฟเวอร์ต้องการไคลเอ็นต์ที่ลงทะเบียนไว้ล่วงหน้า ไคลเอ็นต์ซีเคร็ตจะถูกจัดเก็บไว้ในไฟล์การกำหนดค่า Kilo ของคุณ",
   "settings.agentBehaviour.editMcp.oauth.mode": "โหมด",
   "settings.agentBehaviour.editMcp.oauth.mode.automatic": "อัตโนมัติ",
   "settings.agentBehaviour.editMcp.oauth.mode.custom": "ไคลเอ็นต์กำหนดเอง",
   "settings.agentBehaviour.editMcp.oauth.mode.disabled": "ปิดใช้งาน",
   "settings.agentBehaviour.editMcp.oauth.port.invalid": "ป้อนพอร์ตระหว่าง 1 ถึง 65535",
   "settings.agentBehaviour.editMcp.oauth.redirectUri": "URI การเปลี่ยนเส้นทาง",
-  "settings.agentBehaviour.editMcp.oauth.redirectUri.help": "ค่าเริ่มต้นคือ http://127.0.0.1:19876/mcp/oauth/callback และจะแทนที่พอร์ตคอลแบ็ก",
+  "settings.agentBehaviour.editMcp.oauth.redirectUri.help":
+    "ค่าเริ่มต้นคือ http://127.0.0.1:19876/mcp/oauth/callback และจะแทนที่พอร์ตคอลแบ็ก",
   "settings.agentBehaviour.editMcp.oauth.redirectUri.invalid": "ป้อน URI การเปลี่ยนเส้นทางที่ถูกต้อง",
   "settings.agentBehaviour.editMcp.oauth.scope": "สโคป",
   "settings.agentBehaviour.editMcp.oauth.secret.invalid": "ไคลเอ็นต์ซีเคร็ตต้องมีไคลเอ็นต์ไอดี",
   "settings.agentBehaviour.mcpRemoving": "กำลังนำออก…",
   "settings.agentBehaviour.mcpResetAuth": "รีเซ็ตการเข้าสู่ระบบ",
-  "settings.agentBehaviour.mcpResetAuth.confirm": "ล้างข้อมูลการเข้าสู่ระบบที่บันทึกไว้สำหรับ \"{{name}}\" หรือไม่? คุณจะต้องเข้าสู่ระบบอีกครั้ง",
+  "settings.agentBehaviour.mcpResetAuth.confirm":
+    'ล้างข้อมูลการเข้าสู่ระบบที่บันทึกไว้สำหรับ "{{name}}" หรือไม่? คุณจะต้องเข้าสู่ระบบอีกครั้ง',
   "settings.agentBehaviour.mcpResetAuth.title": "รีเซ็ตการเข้าสู่ระบบ MCP",
   "settings.agentBehaviour.mcpSignIn.cancel": "ยกเลิกการเข้าสู่ระบบ",
-  "settings.agentBehaviour.removeMcp.bundleConfirm": "ลบเซิร์ฟเวอร์ MCP \"{{name}}\" และทักษะคู่กันหรือไม่? การดำเนินการนี้จะลบทั้งเซิร์ฟเวอร์และทักษะทั้งหมดที่เป็นของการติดตั้ง Marketplace นี้",
-  "settings.agentBehaviour.removeSkill.bundleConfirm": "ลบทักษะ \"{{name}}\" หรือไม่? การดำเนินการนี้จะถอนการติดตั้งเซิร์ฟเวอร์ MCP {{mcp}} และทักษะคู่กันทั้งหมดจากการติดตั้ง Marketplace เดียวกันด้วย",
+  "settings.agentBehaviour.removeMcp.bundleConfirm":
+    'ลบเซิร์ฟเวอร์ MCP "{{name}}" และทักษะคู่กันหรือไม่? การดำเนินการนี้จะลบทั้งเซิร์ฟเวอร์และทักษะทั้งหมดที่เป็นของการติดตั้ง Marketplace นี้',
+  "settings.agentBehaviour.removeSkill.bundleConfirm":
+    'ลบทักษะ "{{name}}" หรือไม่? การดำเนินการนี้จะถอนการติดตั้งเซิร์ฟเวอร์ MCP {{mcp}} และทักษะคู่กันทั้งหมดจากการติดตั้ง Marketplace เดียวกันด้วย',
   "task.todos.done": "เสร็จทั้งหมด",
   "task.todos.title": "รายการงาน",
   "settings.experimental.browserLinks.title": "เปิดลิงก์ใน",

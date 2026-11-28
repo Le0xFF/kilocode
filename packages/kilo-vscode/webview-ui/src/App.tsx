@@ -37,10 +37,8 @@ import { cycleAgent as cycle } from "./context/session-agent"
 import { routeChatInput } from "./utils/chat-input-route"
 import "./styles/chat.css"
 
-
 type ViewType = "newTask" | "history" | "profile" | "settings" | "subAgentViewer"
 const VALID_VIEWS = new Set<string>(["newTask", "history", "profile", "settings", "subAgentViewer"])
-
 
 /**
  * Bridge our session store to the DataProvider's expected Data shape.
@@ -125,7 +123,7 @@ export const DataBridge: Component<{ children: any }> = (props) => {
   }
 
   const respond = (input: { sessionID: string; permissionID: string; response: "once" | "always" | "reject" }) => {
-    session.respondToPermission(input.permissionID, input.response, [], [])
+    session.respondToPermission(input.permissionID, input.response, [], [], [])
   }
 
   const reply = (input: { requestID: string; answers: string[][] }) => {
@@ -455,7 +453,10 @@ const AppContent: Component = () => {
   return (
     <div class="container">
       <Show when={showTopBar}>
-        <SidebarTopBar onNewTask={() => handleViewAction("plusButtonClicked")} onHistory={() => handleViewAction("historyButtonClicked")} />
+        <SidebarTopBar
+          onNewTask={() => handleViewAction("plusButtonClicked")}
+          onHistory={() => handleViewAction("historyButtonClicked")}
+        />
       </Show>
       <Show
         when={migration()}

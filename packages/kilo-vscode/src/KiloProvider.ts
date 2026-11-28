@@ -1,4 +1,5 @@
 import * as path from "path"
+import { homedir } from "node:os"
 import { existsSync, readFileSync } from "fs"
 import * as vscode from "vscode"
 import { TRANSIENT as MEMORY_TRANSIENT } from "@kilocode/kilo-memory/schema"
@@ -252,6 +253,32 @@ type SandboxSupportClient = {
 type ConfigSnapshot = {
   effective: Config
   targets: { global: ConfigTarget; project: ConfigTarget }
+  /** Merged global scope: every global config file combined. */
+  mergedGlobal?: Config
+  /** Merged workspace scope: every project config file combined. */
+  project?: Config
+  /** Home directory of the machine that runs the rules. */
+  homeDir?: string
+}
+
+/**
+ * The overlay write response names the merged global scope `global` and the merged
+ * workspace scope `project`. Read both, so a settings save publishes the same view a
+ * refresh does.
+ */
+function fromOverlay(data: {
+  effective: Config
+  global: Config
+  project: Config
+  targets: { global: ConfigTarget; project: ConfigTarget }
+}): ConfigSnapshot {
+  return {
+    effective: data.effective,
+    targets: data.targets,
+    mergedGlobal: data.global,
+    project: data.project,
+    homeDir: homedir(),
+  }
 }
 
 function sandboxClient(client: KiloClient | null) {
@@ -845,7 +872,6 @@ export class KiloProvider implements vscode.WebviewViewProvider {
 
       void this.seedSessionStatusMap()
       void this.seedSessionWakeups()
-
     }
   }
 
@@ -1215,7 +1241,7 @@ export class KiloProvider implements vscode.WebviewViewProvider {
             this.activity = state
             this.updateTitle()
           },
-speechToTextModels: () => this.fetchAndSendSpeechToTextModels(),
+          speechToTextModels: () => this.fetchAndSendSpeechToTextModels(),
           speechToTextSource: () => this.speechToTextSource(),
           modelUsage: (msg) => handleModelUsageMessage(msg, this.extensionContext, (value) => this.postMessage(value)),
           backgroundJobs: (sessionID, requestID) => this.fetchAndSendBackgroundJobs(sessionID, requestID),
@@ -1330,6 +1356,7 @@ speechToTextModels: () => this.fetchAndSendSpeechToTextModels(),
             message.response,
             message.approvedAlways,
             message.deniedAlways,
+            message.removedAlways,
             message.feedback,
           )
           break
@@ -1624,7 +1651,6 @@ speechToTextModels: () => this.fetchAndSendSpeechToTextModels(),
     this.webviewMessageDisposable = watchFontSizeConfig((msg) => this.postMessage(msg), this.webviewMessageDisposable)
     this.webviewMessageDisposable = watchWorkStyleConfig((msg) => this.postMessage(msg), this.webviewMessageDisposable)
   }
-
 
   private async sendWebviewMessage(message: SendWebviewMessage): Promise<void> {
     const feedback = feedbackMessage(message)
@@ -1955,7 +1981,6 @@ speechToTextModels: () => this.fetchAndSendSpeechToTextModels(),
         this.postConnectionState(error)
 
         if (state === "connected") {
-
           const target = this.indexingScope
           this.fetchAndSendIndexingStatus(target.directory, target.projectId)
           this.flushPendingKiloModel()
@@ -2656,10 +2681,9 @@ speechToTextModels: () => this.fetchAndSendSpeechToTextModels(),
     }
   }
 
-
   private async fetchAndSendProviderUsage(force = false): Promise<void> {
     const generation = ++this.providerUsageGeneration
-const client = this.client
+    const client = this.client
     if (!client) {
       this.postMessage(
         this.cachedProviderUsageMessage ?? {
@@ -2743,10 +2767,7 @@ const client = this.client
           const dir = this.settingsDirectory()
           // The offline fork's fetchProviderData returns only the local-surface fields (no
           // organizationId/ready); keep the upstream settingsDirectory() directory binding (#16452).
-          const { response, authMethods, authStates, storedKeys, unavailable } = await fetchProviderData(
-            client,
-            dir,
-          )
+          const { response, authMethods, authStates, storedKeys, unavailable } = await fetchProviderData(client, dir)
           if (generation !== this.providersGeneration || client !== this.client) {
             if (!this.providersQueued) return
             generation = this.providersGeneration
@@ -3179,10 +3200,13 @@ const client = this.client
     if (proxy === null) {
       vscode.window.showInformationMessage("Set the `http.proxy` setting first")
     } else if (hasEmbeddedCredentials(proxy)) {
-      vscode.window.showInformationMessage("Inline credentials in `http.proxy` are in use; stored credentials are ignored")
+      vscode.window.showInformationMessage(
+        "Inline credentials in `http.proxy` are in use; stored credentials are ignored",
+      )
     } else {
       const cred = await promptProxyCredentials()
-      if (cred) await applyProxyAuth(state, this.connectionService, { user: cred.user, password: cred.password, remember })
+      if (cred)
+        await applyProxyAuth(state, this.connectionService, { user: cred.user, password: cred.password, remember })
     }
     await this.sendProxyAuthStatus()
   }
@@ -3965,7 +3989,7 @@ const client = this.client
           },
           { throwOnError: true },
         )
-        snapshot = result.data as ConfigSnapshot
+        snapshot = fromOverlay(result.data)
         completed.push("global")
       }
       if (hasProject) {
@@ -3982,7 +4006,7 @@ const client = this.client
           },
           { throwOnError: true },
         )
-        snapshot = result.data as ConfigSnapshot
+        snapshot = fromOverlay(result.data)
         completed.push("project")
       }
     } catch (error) {
@@ -4004,6 +4028,13 @@ const client = this.client
       const bindings = this.bindingsFor(dir, snapshot.targets)
       const global = snapshot.targets.global.raw as Config
       const projectConfig = bindings.project ? (snapshot.targets.project.raw as Config) : undefined
+      // The overlay response carries the merged workspace scope as `project`; the
+      // config snapshot names the same data `workspaceConfig`.
+      const workspaceConfig = snapshot.project as Config | undefined
+      // The merged global scope is every global config file combined, which differs
+      // from the single file the delete targets.
+      const mergedGlobalConfig = (snapshot.mergedGlobal ?? global) as Config
+      const homeDir = snapshot.homeDir
       // Capture the previous source before cachedGlobalConfig moves, so a source
       // change still triggers a catalog refresh.
       const previousSpeech = this.speechToTextSource()
@@ -4012,7 +4043,10 @@ const client = this.client
         type: "configLoaded",
         config: snapshot.effective,
         globalConfig: global,
+        mergedGlobalConfig,
+        ...(homeDir !== undefined ? { homeDir } : {}),
         projectConfig,
+        workspaceConfig,
         bindings,
         settings: this.configSettings(),
         features,
@@ -4022,7 +4056,10 @@ const client = this.client
         type: "configUpdated",
         config: snapshot.effective,
         globalConfig: global,
+        mergedGlobalConfig,
+        ...(homeDir !== undefined ? { homeDir } : {}),
         projectConfig,
+        workspaceConfig,
         bindings,
         settings: this.configSettings(),
         features,
@@ -4051,11 +4088,17 @@ const client = this.client
     const projectConfig = bindings.project ? (snapshot.targets?.project.raw as Config) : undefined
     const previousSpeech = this.speechToTextSource()
     this.cachedGlobalConfig = globalConfig ?? null
+    const mergedGlobalConfig = (snapshot.mergedGlobal ?? snapshot.globalConfig ?? globalConfig) as Config
+    const workspaceConfig = snapshot.workspaceConfig
+    const homeDir = snapshot.homeDir
     this.cachedConfigMessage = {
       type: "configLoaded",
       config: snapshot.config,
       globalConfig,
+      mergedGlobalConfig,
+      ...(homeDir !== undefined ? { homeDir } : {}),
       projectConfig,
+      workspaceConfig,
       bindings,
       collections: snapshot.collections,
       settings: snapshot.settings,
@@ -4066,7 +4109,10 @@ const client = this.client
       type,
       config: snapshot.config,
       globalConfig,
+      mergedGlobalConfig,
+      ...(homeDir !== undefined ? { homeDir } : {}),
       projectConfig,
+      workspaceConfig,
       bindings,
       collections: snapshot.collections,
       settings: snapshot.settings,
@@ -4095,6 +4141,8 @@ const client = this.client
       completedScopes: completed,
       config: snapshot?.effective,
       globalConfig: snapshot?.targets.global.raw,
+      mergedGlobalConfig: snapshot?.mergedGlobal ?? snapshot?.targets.global.raw,
+      ...(snapshot?.homeDir !== undefined ? { homeDir: snapshot.homeDir } : {}),
       projectConfig: bindings?.project ? snapshot?.targets.project.raw : undefined,
       bindings,
     })
@@ -4983,7 +5031,6 @@ const client = this.client
     }
   }
 
-
   private invalidateProviderUsage(): void {
     this.providerUsageGeneration++
     this.cachedProviderUsageMessage = null
@@ -5074,7 +5121,6 @@ const client = this.client
     this.postMessage({ type: "variantsLoaded", variants: {} })
     this.postMessage({ type: "recentsLoaded", recents: [] })
     this.postMessage({ type: "modelUsageLoaded", usage: {} })
-
 
     vscode.window.showInformationMessage("Kilo Code settings have been reset to defaults.")
   }
@@ -5286,7 +5332,6 @@ const client = this.client
       this.postMessage(message)
       return
     }
-
 
     if (event.type === "memory.status" || event.type === "memory.updated" || event.type === "memory.error") {
       const props = event.properties as { sessionID?: unknown; detail?: unknown; reason?: unknown }

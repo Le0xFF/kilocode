@@ -58,11 +58,13 @@ export const dict = {
   "settings.experimental.conversationPromptHistory.description":
     "为每个对话单独保存提示历史(ArrowUp/ArrowDown),而不是在所有对话间共享同一份。",
   "settings.experimental.claudeMigration.title": "Claude Code Migration (Experimental)",
-  "settings.experimental.claudeMigration.description": "On the next backend start, import supported global CLAUDE.md instructions, simple skills, and disabled MCP definitions. This runs once with no automatic retry; global Claude instructions and skills are then handed off to Kilo. Claude files stay unchanged; keep them if you still use Claude Code.",
+  "settings.experimental.claudeMigration.description":
+    "On the next backend start, import supported global CLAUDE.md instructions, simple skills, and disabled MCP definitions. This runs once with no automatic retry; global Claude instructions and skills are then handed off to Kilo. Claude files stay unchanged; keep them if you still use Claude Code.",
   "settings.experimental.agentManagerSplash.title": "Agent Manager 欢迎页",
   "settings.experimental.agentManagerSplash.description": "试用带有工作流示例的新版 Agent Manager 介绍页。立即生效。",
   "settings.agentBehaviour.pushFixes.title": "Push Pull Request Fixes",
-  "settings.agentBehaviour.pushFixes.description": "When you send pull request CI failures or review comments to the agent, or update a worktree from its base, ask it to commit and push so the pull request updates. Permission prompts still apply. Turn off to keep commits manual.",
+  "settings.agentBehaviour.pushFixes.description":
+    "When you send pull request CI failures or review comments to the agent, or update a worktree from its base, ask it to commit and push so the pull request updates. Permission prompts still apply. Turn off to keep commits manual.",
   "session.activity.waiting": "正在等待回复或批准。",
   "session.activity.scheduled": "正在等待计划好的唤醒。",
   "session.tabs.switcher.scheduled": "已计划",
@@ -72,9 +74,11 @@ export const dict = {
   "settings.display.preview.title": "预览",
   "settings.display.preview.model": "示例模型",
   "settings.display.preview.prompt": "去除问候语中的多余空格，并检查测试。",
-  "settings.display.preview.reasoning": "**检查问候语。** 该函数应为普通姓名和两端带多余空格的姓名生成相同的问候语。我会保留现有的函数签名和问候语格式，只更改姓名进入所返回字符串的方式。\n\n对于 `  Ada  ` 这样的输入，不需要的空格属于输入，而不属于问候语模板。如果对完整的问候语执行 trim，空格会留在姓名旁边。因此，trim 操作需要在插入姓名之前进行。\n\n我会查阅字符串文档，确认 `trim()` 会移除两端的空白并返回新字符串。它应保持原输入不变。此更改不需要正则表达式、额外的依赖或单独的辅助函数。\n\n姓名内部的空格必须保持不变。像 `Ada Lovelace` 这样的姓名不应变成 `AdaLovelace`，其字母大小写也不应改变。空输入或仅含空白的输入不需要在本次针对性修复中新增回退问候语。\n\n可以使用 `name.trim()` 替换模板当前使用的 `name`，从而将更改保留在 return 表达式中。我会保留周围的标点以及问候语后面有意保留的空格。这样 diff 保持较小，行为也易于审查。\n\n最后，我会运行 `bun test greeting.test.ts` 并检查两项结果。带空格的姓名用例应确认多余空格已被移除，而普通姓名用例可保护现有输出。我会在命令完成后才报告更改和测试结果。",
+  "settings.display.preview.reasoning":
+    "**检查问候语。** 该函数应为普通姓名和两端带多余空格的姓名生成相同的问候语。我会保留现有的函数签名和问候语格式，只更改姓名进入所返回字符串的方式。\n\n对于 `  Ada  ` 这样的输入，不需要的空格属于输入，而不属于问候语模板。如果对完整的问候语执行 trim，空格会留在姓名旁边。因此，trim 操作需要在插入姓名之前进行。\n\n我会查阅字符串文档，确认 `trim()` 会移除两端的空白并返回新字符串。它应保持原输入不变。此更改不需要正则表达式、额外的依赖或单独的辅助函数。\n\n姓名内部的空格必须保持不变。像 `Ada Lovelace` 这样的姓名不应变成 `AdaLovelace`，其字母大小写也不应改变。空输入或仅含空白的输入不需要在本次针对性修复中新增回退问候语。\n\n可以使用 `name.trim()` 替换模板当前使用的 `name`，从而将更改保留在 return 表达式中。我会保留周围的标点以及问候语后面有意保留的空格。这样 diff 保持较小，行为也易于审查。\n\n最后，我会运行 `bun test greeting.test.ts` 并检查两项结果。带空格的姓名用例应确认多余空格已被移除，而普通姓名用例可保护现有输出。我会在命令完成后才报告更改和测试结果。",
   "settings.display.preview.shell": "检查问候语测试",
-  "settings.display.preview.shellOutput": "bun test greeting.test.ts\n\n[pass] 去除多余空格\n[pass] 保留普通姓名\n\n2 项测试通过",
+  "settings.display.preview.shellOutput":
+    "bun test greeting.test.ts\n\n[pass] 去除多余空格\n[pass] 保留普通姓名\n\n2 项测试通过",
   "settings.display.preview.query": "字符串 trim",
   "settings.display.preview.result": "trim() 会移除字符串两端的空格。",
   "settings.display.preview.answer": "已更新问候语以去除多余空格。两项测试均通过。",
@@ -266,6 +270,7 @@ export const dict = {
   "ui.permission.rule.removeFromAllowed": "从允许列表移除",
   "ui.permission.rule.addToDenied": "添加到拒绝列表",
   "ui.permission.rule.removeFromDenied": "从拒绝列表移除",
+  "ui.permission.rule.fromConfig": "由配置文件管理",
   "ui.permission.toolLabel.read": "读取",
   "ui.permission.toolLabel.edit": "编辑",
   "ui.permission.toolLabel.write": "写入",
@@ -728,7 +733,8 @@ export const dict = {
   "settings.network.remember.description": "将代理凭据安全地存储在操作系统钥匙串中。取消勾选则仅在当前会话中保留。",
   "settings.network.set": "设置",
   "settings.network.clear": "清除",
-  "settings.network.note": "仅支持 Basic 认证。暂不支持 Digest、NTLM 和 Kerberos 代理——请运行外部本地转发器并将 http.proxy 指向它。",
+  "settings.network.note":
+    "仅支持 Basic 认证。暂不支持 Digest、NTLM 和 Kerberos 代理——请运行外部本地转发器并将 http.proxy 指向它。",
 
   "common.add": "添加",
 
@@ -1196,29 +1202,39 @@ export const dict = {
   "migration.roo.empty": "No Roo Code sessions found.",
   "prompt.paste.expand": "Click to expand pasted text",
   "prompt.action.autoApprove.sandboxExcluded": "Sandbox escalation prompts are always excluded.",
-  "prompt.action.sandbox.description.escalation": "Permission rules and auto-approve apply inside the sandbox. Commands that must leave it always ask.",
+  "prompt.action.sandbox.description.escalation":
+    "Permission rules and auto-approve apply inside the sandbox. Commands that must leave it always ask.",
   "settings.agentBehaviour.sharedAgentBoard.title": "Kilo Swarm",
-  "settings.agentBehaviour.sharedAgentBoard.description": "Share a board between a main session and its task subagents, including nested subagents. Use it for parallel solution attempts or complementary work, not every task.",
-  "settings.models.speechToText.disabledDescription": "No transcription source is configured. Enter an OpenAI-compatible transcription base URL and API key above to use voice input.",
-  "settings.models.speechToText.remoteDescription": "Voice input is unavailable in remote windows. Open Kilo in a local window to use the microphone.",
+  "settings.agentBehaviour.sharedAgentBoard.description":
+    "Share a board between a main session and its task subagents, including nested subagents. Use it for parallel solution attempts or complementary work, not every task.",
+  "settings.models.speechToText.disabledDescription":
+    "No transcription source is configured. Enter an OpenAI-compatible transcription base URL and API key above to use voice input.",
+  "settings.models.speechToText.remoteDescription":
+    "Voice input is unavailable in remote windows. Open Kilo in a local window to use the microphone.",
   "settings.models.speechToTextModel.title": "Speech to Text Model",
-  "settings.models.speechToTextModel.description": "Transcription model used by the local Kilo backend. Leave empty to use the default model.",
-  "settings.models.speechToTextModel.customDescription": "Model ID sent to your custom transcription endpoint, for example whisper-1. Voice input is unavailable until you set one.",
+  "settings.models.speechToTextModel.description":
+    "Transcription model used by the local Kilo backend. Leave empty to use the default model.",
+  "settings.models.speechToTextModel.customDescription":
+    "Model ID sent to your custom transcription endpoint, for example whisper-1. Voice input is unavailable until you set one.",
   "settings.models.speechToTextModel.customPlaceholder": "whisper-1",
   "settings.models.speechToTextBaseUrl.title": "Speech to Text Base URL",
-  "settings.models.speechToTextBaseUrl.description": "Use an OpenAI-compatible transcription API instead of the local backend. Models are read from /models and audio is sent to /audio/transcriptions. Leave empty to use the local backend.",
+  "settings.models.speechToTextBaseUrl.description":
+    "Use an OpenAI-compatible transcription API instead of the local backend. Models are read from /models and audio is sent to /audio/transcriptions. Leave empty to use the local backend.",
   "settings.models.speechToTextBaseUrl.placeholder": "https://api.openai.com/v1",
   "settings.models.speechToTextApiKey.title": "Speech to Text API Key",
-  "settings.models.speechToTextApiKey.description": "Bearer token sent to the custom transcription base URL. Stored in your Kilo config file.",
+  "settings.models.speechToTextApiKey.description":
+    "Bearer token sent to the custom transcription base URL. Stored in your Kilo config file.",
   "settings.models.speechToTextApiKey.placeholder": "sk-...",
   "settings.experimental.browserAutomation.title": "Integrated Browser",
   "settings.experimental.browserAutomation.description":
     "在 Agent Manager 中显示本地应用预览，并向 Agent Manager 会话公开 browser_open 工具。",
   "settings.experimental.browserAutomation.systemChrome.title": "Use System Chrome",
-  "settings.experimental.browserAutomation.systemChrome.description": "Use installed Google Chrome for the Integrated Browser. Disable only when a compatible Playwright Chromium browser is already installed.",
+  "settings.experimental.browserAutomation.systemChrome.description":
+    "Use installed Google Chrome for the Integrated Browser. Disable only when a compatible Playwright Chromium browser is already installed.",
   "settings.context.compactionModel.hint": "To choose which model is used for compaction, see the Models settings.",
   "settings.display.reasoningDisplay.title": "Reasoning Blocks",
-  "settings.display.reasoningDisplay.description": "Choose how reasoning blocks start. Expanded shows the full text, Preview caps it to a short scrolling preview, and Headline shows only the title and streaming indicator until you open it.",
+  "settings.display.reasoningDisplay.description":
+    "Choose how reasoning blocks start. Expanded shows the full text, Preview caps it to a short scrolling preview, and Headline shows only the title and streaming indicator until you open it.",
   "settings.providers.action.changeApiKey": "Change API key",
   "ui.permission.feedbackHint": "Enter to reject, Esc to cancel",
   "ui.permission.feedbackPlaceholder": "Tell Kilo what to do differently",
@@ -1229,9 +1245,11 @@ export const dict = {
   "diffViewer.comment.sendToGithub": "Send to GitHub #{{number}}",
   "diffViewer.comment.sendToKilo": "Send to Kilo",
   "diffViewer.comment.unavailable": "This line is not available in the current pull request snapshot.",
-  "notification.permission.descriptionSandboxEscalation": "This runs the whole command with filesystem and network restrictions removed, for this command only. Git must write to .git, which is read-only in the sandbox and outside the worktree in a linked worktree. Bash allow rules and auto-approve never approve this prompt automatically.",
+  "notification.permission.descriptionSandboxEscalation":
+    "This runs the whole command with filesystem and network restrictions removed, for this command only. Git must write to .git, which is read-only in the sandbox and outside the worktree in a linked worktree. Bash allow rules and auto-approve never approve this prompt automatically.",
   "settings.experimental.codeMode.title": "Programmatic Tool Calling",
-  "settings.experimental.codeMode.description": "Route MCP tool calls through a confined JavaScript runtime with on-demand tool discovery instead of exposing every MCP tool directly. Saves context when many MCP tools are connected.",
+  "settings.experimental.codeMode.description":
+    "Route MCP tool calls through a confined JavaScript runtime with on-demand tool discovery instead of exposing every MCP tool directly. Saves context when many MCP tools are connected.",
   "prompt.issues.title": "会话问题",
   "prompt.mcp.openSettings": "在设置中打开",
   "prompt.mcp.provider": "{{name}} MCP",
@@ -1240,24 +1258,28 @@ export const dict = {
   "settings.agentBehaviour.editMcp.oauth.callbackPort": "回调端口",
   "settings.agentBehaviour.editMcp.oauth.clientId": "客户端 ID",
   "settings.agentBehaviour.editMcp.oauth.clientSecret": "客户端密钥",
-  "settings.agentBehaviour.editMcp.oauth.help": "除非服务器需要预先注册的客户端，否则请保留为自动。客户端密钥会存储在您的 Kilo 配置文件中。",
+  "settings.agentBehaviour.editMcp.oauth.help":
+    "除非服务器需要预先注册的客户端，否则请保留为自动。客户端密钥会存储在您的 Kilo 配置文件中。",
   "settings.agentBehaviour.editMcp.oauth.mode": "模式",
   "settings.agentBehaviour.editMcp.oauth.mode.automatic": "自动",
   "settings.agentBehaviour.editMcp.oauth.mode.custom": "自定义客户端",
   "settings.agentBehaviour.editMcp.oauth.mode.disabled": "已禁用",
   "settings.agentBehaviour.editMcp.oauth.port.invalid": "请输入 1 到 65535 之间的端口。",
   "settings.agentBehaviour.editMcp.oauth.redirectUri": "重定向 URI",
-  "settings.agentBehaviour.editMcp.oauth.redirectUri.help": "默认值为 http://127.0.0.1:19876/mcp/oauth/callback，并会覆盖回调端口。",
+  "settings.agentBehaviour.editMcp.oauth.redirectUri.help":
+    "默认值为 http://127.0.0.1:19876/mcp/oauth/callback，并会覆盖回调端口。",
   "settings.agentBehaviour.editMcp.oauth.redirectUri.invalid": "请输入有效的重定向 URI。",
   "settings.agentBehaviour.editMcp.oauth.scope": "范围",
   "settings.agentBehaviour.editMcp.oauth.secret.invalid": "客户端密钥需要客户端 ID。",
   "settings.agentBehaviour.mcpRemoving": "正在移除…",
   "settings.agentBehaviour.mcpResetAuth": "重置登录",
-  "settings.agentBehaviour.mcpResetAuth.confirm": "清除 \"{{name}}\" 的已保存登录信息吗？您需要重新登录。",
+  "settings.agentBehaviour.mcpResetAuth.confirm": '清除 "{{name}}" 的已保存登录信息吗？您需要重新登录。',
   "settings.agentBehaviour.mcpResetAuth.title": "重置 MCP 登录",
   "settings.agentBehaviour.mcpSignIn.cancel": "取消登录",
-  "settings.agentBehaviour.removeMcp.bundleConfirm": "移除 MCP 服务器 \"{{name}}\" 及其配套技能吗？这将同时移除该服务器以及属于此 Marketplace 安装的所有技能。",
-  "settings.agentBehaviour.removeSkill.bundleConfirm": "移除技能 \"{{name}}\" 吗？这还会卸载 {{mcp}} MCP 服务器以及来自同一 Marketplace 安装的所有配套技能。",
+  "settings.agentBehaviour.removeMcp.bundleConfirm":
+    '移除 MCP 服务器 "{{name}}" 及其配套技能吗？这将同时移除该服务器以及属于此 Marketplace 安装的所有技能。',
+  "settings.agentBehaviour.removeSkill.bundleConfirm":
+    '移除技能 "{{name}}" 吗？这还会卸载 {{mcp}} MCP 服务器以及来自同一 Marketplace 安装的所有配套技能。',
   "task.todos.done": "全部完成",
   "task.todos.title": "待办",
   "settings.experimental.browserLinks.title": "在以下位置打开链接",

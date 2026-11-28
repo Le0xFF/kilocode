@@ -1,4 +1,3 @@
-
 export const anacondaDesktopDict = {
   "provider.anaconda.title.connect": "Połącz Anaconda Desktop",
   "provider.anaconda.title.manage": "Zarządzaj Anaconda Desktop",
@@ -59,24 +58,29 @@ export const dict = {
   "settings.experimental.conversationPromptHistory.description":
     "Przechowuj historię promptów (ArrowUp/ArrowDown) osobno dla każdej rozmowy zamiast współdzielić jedną historię we wszystkich rozmowach.",
   "settings.experimental.claudeMigration.title": "Claude Code Migration (Experimental)",
-  "settings.experimental.claudeMigration.description": "On the next backend start, import supported global CLAUDE.md instructions, simple skills, and disabled MCP definitions. This runs once with no automatic retry; global Claude instructions and skills are then handed off to Kilo. Claude files stay unchanged; keep them if you still use Claude Code.",
+  "settings.experimental.claudeMigration.description":
+    "On the next backend start, import supported global CLAUDE.md instructions, simple skills, and disabled MCP definitions. This runs once with no automatic retry; global Claude instructions and skills are then handed off to Kilo. Claude files stay unchanged; keep them if you still use Claude Code.",
   "settings.experimental.agentManagerSplash.title": "Ekran powitalny Agent Manager",
   "settings.experimental.agentManagerSplash.description":
     "Wypróbuj nowe wprowadzenie do Agent Manager z przykładami przepływów pracy. Zmiany są stosowane natychmiast.",
   "settings.agentBehaviour.pushFixes.title": "Push Pull Request Fixes",
-  "settings.agentBehaviour.pushFixes.description": "When you send pull request CI failures or review comments to the agent, or update a worktree from its base, ask it to commit and push so the pull request updates. Permission prompts still apply. Turn off to keep commits manual.",
+  "settings.agentBehaviour.pushFixes.description":
+    "When you send pull request CI failures or review comments to the agent, or update a worktree from its base, ask it to commit and push so the pull request updates. Permission prompts still apply. Turn off to keep commits manual.",
   "session.activity.waiting": "Oczekiwanie na odpowiedź lub zatwierdzenie.",
   "session.activity.scheduled": "Oczekiwanie na zaplanowane przebudzenie.",
   "session.tabs.switcher.scheduled": "Zaplanowano",
   "session.tabs.pinHint": "Shift+kliknij, aby przypiąć lub odpiąć",
   "settings.display.presets.title": "Presety wyświetlania",
-  "settings.display.presets.description": "Zmienia poniższe opcje wyświetlania, a nie uprawnienia. Zapisz, aby zastosować.",
+  "settings.display.presets.description":
+    "Zmienia poniższe opcje wyświetlania, a nie uprawnienia. Zapisz, aby zastosować.",
   "settings.display.preview.title": "Podgląd",
   "settings.display.preview.model": "Model przykładowy",
   "settings.display.preview.prompt": "Usuń nadmiarowe spacje z powitania i sprawdź testy.",
-  "settings.display.preview.reasoning": "**Sprawdź powitanie.** Funkcja powinna zwracać to samo powitanie dla zwykłej nazwy i nazwy z nadmiarowymi spacjami na obu końcach. Zachowam istniejącą sygnaturę funkcji i format powitania, a zmienię tylko sposób, w jaki nazwa trafia do zwracanego ciągu.\n\nW przypadku danych wejściowych takich jak `  Ada  ` niechciane spacje należą do danych wejściowych, a nie do szablonu powitania. Przycięcie gotowego powitania pozostawiłoby spacje obok nazwy. Operacja przycinania musi więc nastąpić przed wstawieniem nazwy.\n\nSprawdzę dokumentację ciągów, aby potwierdzić, że `trim()` usuwa białe znaki z obu końców i zwraca nowy ciąg. Powinna pozostawić oryginalne dane wejściowe bez zmian. Do tej zmiany nie jest potrzebne wyrażenie regularne, dodatkowa zależność ani osobna funkcja pomocnicza.\n\nSpacje wewnątrz nazwy muszą pozostać nienaruszone. Nazwa taka jak `Ada Lovelace` nie powinna stać się `AdaLovelace`, a wielkość liter nie powinna się zmieniać. Puste dane wejściowe lub dane zawierające tylko spacje nie wymagają nowego powitania zastępczego w ramach tej ukierunkowanej poprawki.\n\nZmiana może pozostać w wyrażeniu zwracającym dzięki użyciu `name.trim()` tam, gdzie szablon obecnie używa `name`. Zachowam otaczającą interpunkcję i celową spację po powitaniu. Dzięki temu diff pozostaje mały, a zachowanie łatwe do sprawdzenia.\n\nNa koniec uruchomię `bun test greeting.test.ts` i sprawdzę oba wyniki. Przypadek z uzupełnioną nazwą powinien potwierdzić, że nadmiarowe spacje są usuwane, a przypadek ze zwykłą nazwą chroni istniejące dane wyjściowe. Zmianę i wyniki testów zgłoszę dopiero po zakończeniu polecenia.",
+  "settings.display.preview.reasoning":
+    "**Sprawdź powitanie.** Funkcja powinna zwracać to samo powitanie dla zwykłej nazwy i nazwy z nadmiarowymi spacjami na obu końcach. Zachowam istniejącą sygnaturę funkcji i format powitania, a zmienię tylko sposób, w jaki nazwa trafia do zwracanego ciągu.\n\nW przypadku danych wejściowych takich jak `  Ada  ` niechciane spacje należą do danych wejściowych, a nie do szablonu powitania. Przycięcie gotowego powitania pozostawiłoby spacje obok nazwy. Operacja przycinania musi więc nastąpić przed wstawieniem nazwy.\n\nSprawdzę dokumentację ciągów, aby potwierdzić, że `trim()` usuwa białe znaki z obu końców i zwraca nowy ciąg. Powinna pozostawić oryginalne dane wejściowe bez zmian. Do tej zmiany nie jest potrzebne wyrażenie regularne, dodatkowa zależność ani osobna funkcja pomocnicza.\n\nSpacje wewnątrz nazwy muszą pozostać nienaruszone. Nazwa taka jak `Ada Lovelace` nie powinna stać się `AdaLovelace`, a wielkość liter nie powinna się zmieniać. Puste dane wejściowe lub dane zawierające tylko spacje nie wymagają nowego powitania zastępczego w ramach tej ukierunkowanej poprawki.\n\nZmiana może pozostać w wyrażeniu zwracającym dzięki użyciu `name.trim()` tam, gdzie szablon obecnie używa `name`. Zachowam otaczającą interpunkcję i celową spację po powitaniu. Dzięki temu diff pozostaje mały, a zachowanie łatwe do sprawdzenia.\n\nNa koniec uruchomię `bun test greeting.test.ts` i sprawdzę oba wyniki. Przypadek z uzupełnioną nazwą powinien potwierdzić, że nadmiarowe spacje są usuwane, a przypadek ze zwykłą nazwą chroni istniejące dane wyjściowe. Zmianę i wyniki testów zgłoszę dopiero po zakończeniu polecenia.",
   "settings.display.preview.shell": "Sprawdź test powitania",
-  "settings.display.preview.shellOutput": "bun test greeting.test.ts\n\n[pass] usuwa nadmiarowe spacje\n[pass] zachowuje zwykłą nazwę\n\n2 testy zaliczone",
+  "settings.display.preview.shellOutput":
+    "bun test greeting.test.ts\n\n[pass] usuwa nadmiarowe spacje\n[pass] zachowuje zwykłą nazwę\n\n2 testy zaliczone",
   "settings.display.preview.query": "Przycinanie ciągów",
   "settings.display.preview.result": "trim() usuwa spacje z obu końców ciągu.",
   "settings.display.preview.answer": "Zaktualizowano powitanie, aby usuwało nadmiarowe spacje. Oba testy przechodzą.",
@@ -281,6 +285,7 @@ export const dict = {
   "ui.permission.rule.removeFromAllowed": "Usuń z listy dozwolonych",
   "ui.permission.rule.addToDenied": "Dodaj do listy zablokowanych",
   "ui.permission.rule.removeFromDenied": "Usuń z listy zablokowanych",
+  "ui.permission.rule.fromConfig": "Zarządzana przez plik konfiguracji",
   "ui.permission.toolLabel.read": "Czytaj",
   "ui.permission.toolLabel.edit": "Edytuj",
   "ui.permission.toolLabel.write": "Zapisz",
@@ -419,7 +424,8 @@ export const dict = {
   "settings.providers.subagentModel.description":
     "Domyślny model i wysiłek wnioskowania dla podagentów task-tool. Pozostaw puste, aby odziedziczyć model agenta wywołującego.",
   "settings.models.hidePromptTraining.title": "Ukryj modele trenujące na promptach",
-  "settings.models.hidePromptTraining.description": "Ukryj modele, których dostawcy mogą używać Twoich promptów do trenowania.",
+  "settings.models.hidePromptTraining.description":
+    "Ukryj modele, których dostawcy mogą używać Twoich promptów do trenowania.",
   "settings.providers.modeModels": "Model na tryb",
   "settings.providers.modeModels.description":
     "Zastąp domyślny model dla określonych trybów. Jeśli nie ustawiono, używany jest globalny domyślny model.",
@@ -711,19 +717,23 @@ export const dict = {
   "settings.network.proxy.title": "Proxy",
   "settings.network.proxy.none": "Nie skonfigurowano proxy (http.proxy jest puste lub obsługa proxy jest wyłączona).",
   "settings.network.inlineCredentials": "Poświadczenia inline",
-  "settings.network.inlineCredentials.description": "Wartość http.proxy zawiera osadzone poświadczenia, które mają pierwszeństwo przed poświadczeniami zarządzanymi tutaj.",
+  "settings.network.inlineCredentials.description":
+    "Wartość http.proxy zawiera osadzone poświadczenia, które mają pierwszeństwo przed poświadczeniami zarządzanymi tutaj.",
   "settings.network.credentials.title": "Poświadczenia",
-  "settings.network.credentials.description": "Host, mechanizm i nazwa użytkownika używanych poświadczeń; hasło nigdy nie jest wyświetlane.",
+  "settings.network.credentials.description":
+    "Host, mechanizm i nazwa użytkownika używanych poświadczeń; hasło nigdy nie jest wyświetlane.",
   "settings.network.credentials.none": "Nie skonfigurowano poświadczeń.",
   "settings.network.credentials.anonymous": "anonimowy",
   "settings.network.credentials.user": "użytkownik: {{user}}",
   "settings.network.credentials.session": "tylko sesja",
   "settings.network.credentials.stored": "zapisane w kluczniku systemu operacyjnego",
   "settings.network.remember.title": "Zapamiętaj poświadczenia",
-  "settings.network.remember.description": "Przechowuje poświadczenia proxy bezpiecznie w kluczniku systemu operacyjnego. Niezaznaczenie zatrzymuje je tylko dla tej sesji.",
+  "settings.network.remember.description":
+    "Przechowuje poświadczenia proxy bezpiecznie w kluczniku systemu operacyjnego. Niezaznaczenie zatrzymuje je tylko dla tej sesji.",
   "settings.network.set": "Ustaw",
   "settings.network.clear": "Wyczyść",
-  "settings.network.note": "Tylko uwierzytelnianie Basic. Proxy Digest, NTLM i Kerberos nie są jeszcze obsługiwane — uruchom zewnętrzny lokalny forwarder i wskaż http.proxy na niego.",
+  "settings.network.note":
+    "Tylko uwierzytelnianie Basic. Proxy Digest, NTLM i Kerberos nie są jeszcze obsługiwane — uruchom zewnętrzny lokalny forwarder i wskaż http.proxy na niego.",
 
   "common.add": "Dodaj",
 
@@ -957,7 +967,8 @@ export const dict = {
   "settings.autoApprove.tool.task":
     "Uruchamianie podagentów. Pozwala na uruchamianie wyspecjalizowanych podagentów do określonych zadań.",
   "settings.autoApprove.tool.skill":
-    "Ładowanie umiejętności. Pozwala na ładowanie predefiniowanych umiejętności po nazwie.",  "settings.autoApprove.tool.todoreadwrite":
+    "Ładowanie umiejętności. Pozwala na ładowanie predefiniowanych umiejętności po nazwie.",
+  "settings.autoApprove.tool.todoreadwrite":
     "Zarządzaj listą zadań. Pozwala na odczytywanie i aktualizowanie wewnętrznej listy zadań.",
   "settings.autoApprove.tool.webfetch": "Pobieranie URL. Pozwala na pobieranie zawartości z określonego adresu URL.",
   "settings.autoApprove.tool.external_directory":
@@ -1269,29 +1280,39 @@ export const dict = {
   "migration.roo.empty": "No Roo Code sessions found.",
   "prompt.paste.expand": "Click to expand pasted text",
   "prompt.action.autoApprove.sandboxExcluded": "Sandbox escalation prompts are always excluded.",
-  "prompt.action.sandbox.description.escalation": "Permission rules and auto-approve apply inside the sandbox. Commands that must leave it always ask.",
+  "prompt.action.sandbox.description.escalation":
+    "Permission rules and auto-approve apply inside the sandbox. Commands that must leave it always ask.",
   "settings.agentBehaviour.sharedAgentBoard.title": "Kilo Swarm",
-  "settings.agentBehaviour.sharedAgentBoard.description": "Share a board between a main session and its task subagents, including nested subagents. Use it for parallel solution attempts or complementary work, not every task.",
-  "settings.models.speechToText.disabledDescription": "No transcription source is configured. Enter an OpenAI-compatible transcription base URL and API key above to use voice input.",
-  "settings.models.speechToText.remoteDescription": "Voice input is unavailable in remote windows. Open Kilo in a local window to use the microphone.",
+  "settings.agentBehaviour.sharedAgentBoard.description":
+    "Share a board between a main session and its task subagents, including nested subagents. Use it for parallel solution attempts or complementary work, not every task.",
+  "settings.models.speechToText.disabledDescription":
+    "No transcription source is configured. Enter an OpenAI-compatible transcription base URL and API key above to use voice input.",
+  "settings.models.speechToText.remoteDescription":
+    "Voice input is unavailable in remote windows. Open Kilo in a local window to use the microphone.",
   "settings.models.speechToTextModel.title": "Speech to Text Model",
-  "settings.models.speechToTextModel.description": "Transcription model used by the local Kilo backend. Leave empty to use the default model.",
-  "settings.models.speechToTextModel.customDescription": "Model ID sent to your custom transcription endpoint, for example whisper-1. Voice input is unavailable until you set one.",
+  "settings.models.speechToTextModel.description":
+    "Transcription model used by the local Kilo backend. Leave empty to use the default model.",
+  "settings.models.speechToTextModel.customDescription":
+    "Model ID sent to your custom transcription endpoint, for example whisper-1. Voice input is unavailable until you set one.",
   "settings.models.speechToTextModel.customPlaceholder": "whisper-1",
   "settings.models.speechToTextBaseUrl.title": "Speech to Text Base URL",
-  "settings.models.speechToTextBaseUrl.description": "Use an OpenAI-compatible transcription API instead of the local backend. Models are read from /models and audio is sent to /audio/transcriptions. Leave empty to use the local backend.",
+  "settings.models.speechToTextBaseUrl.description":
+    "Use an OpenAI-compatible transcription API instead of the local backend. Models are read from /models and audio is sent to /audio/transcriptions. Leave empty to use the local backend.",
   "settings.models.speechToTextBaseUrl.placeholder": "https://api.openai.com/v1",
   "settings.models.speechToTextApiKey.title": "Speech to Text API Key",
-  "settings.models.speechToTextApiKey.description": "Bearer token sent to the custom transcription base URL. Stored in your Kilo config file.",
+  "settings.models.speechToTextApiKey.description":
+    "Bearer token sent to the custom transcription base URL. Stored in your Kilo config file.",
   "settings.models.speechToTextApiKey.placeholder": "sk-...",
   "settings.experimental.browserAutomation.title": "Integrated Browser",
   "settings.experimental.browserAutomation.description":
     "Wyświetlaj podglądy lokalnych aplikacji w Agent Manager i udostępniaj narzędzie browser_open sesjom Agent Manager.",
   "settings.experimental.browserAutomation.systemChrome.title": "Use System Chrome",
-  "settings.experimental.browserAutomation.systemChrome.description": "Use installed Google Chrome for the Integrated Browser. Disable only when a compatible Playwright Chromium browser is already installed.",
+  "settings.experimental.browserAutomation.systemChrome.description":
+    "Use installed Google Chrome for the Integrated Browser. Disable only when a compatible Playwright Chromium browser is already installed.",
   "settings.context.compactionModel.hint": "To choose which model is used for compaction, see the Models settings.",
   "settings.display.reasoningDisplay.title": "Reasoning Blocks",
-  "settings.display.reasoningDisplay.description": "Choose how reasoning blocks start. Expanded shows the full text, Preview caps it to a short scrolling preview, and Headline shows only the title and streaming indicator until you open it.",
+  "settings.display.reasoningDisplay.description":
+    "Choose how reasoning blocks start. Expanded shows the full text, Preview caps it to a short scrolling preview, and Headline shows only the title and streaming indicator until you open it.",
   "settings.providers.action.changeApiKey": "Change API key",
   "ui.permission.feedbackHint": "Enter to reject, Esc to cancel",
   "ui.permission.feedbackPlaceholder": "Tell Kilo what to do differently",
@@ -1302,9 +1323,11 @@ export const dict = {
   "diffViewer.comment.sendToGithub": "Send to GitHub #{{number}}",
   "diffViewer.comment.sendToKilo": "Send to Kilo",
   "diffViewer.comment.unavailable": "This line is not available in the current pull request snapshot.",
-  "notification.permission.descriptionSandboxEscalation": "This runs the whole command with filesystem and network restrictions removed, for this command only. Git must write to .git, which is read-only in the sandbox and outside the worktree in a linked worktree. Bash allow rules and auto-approve never approve this prompt automatically.",
+  "notification.permission.descriptionSandboxEscalation":
+    "This runs the whole command with filesystem and network restrictions removed, for this command only. Git must write to .git, which is read-only in the sandbox and outside the worktree in a linked worktree. Bash allow rules and auto-approve never approve this prompt automatically.",
   "settings.experimental.codeMode.title": "Programmatic Tool Calling",
-  "settings.experimental.codeMode.description": "Route MCP tool calls through a confined JavaScript runtime with on-demand tool discovery instead of exposing every MCP tool directly. Saves context when many MCP tools are connected.",
+  "settings.experimental.codeMode.description":
+    "Route MCP tool calls through a confined JavaScript runtime with on-demand tool discovery instead of exposing every MCP tool directly. Saves context when many MCP tools are connected.",
   "prompt.issues.title": "Problemy sesji",
   "prompt.mcp.openSettings": "Otwórz w Ustawieniach",
   "prompt.mcp.provider": "MCP {{name}}",
@@ -1313,24 +1336,29 @@ export const dict = {
   "settings.agentBehaviour.editMcp.oauth.callbackPort": "Port zwrotny",
   "settings.agentBehaviour.editMcp.oauth.clientId": "ID klienta",
   "settings.agentBehaviour.editMcp.oauth.clientSecret": "Sekret klienta",
-  "settings.agentBehaviour.editMcp.oauth.help": "Pozostaw na Automatycznie, jeśli serwer nie wymaga wcześniej zarejestrowanego klienta. Sekret klienta jest przechowywany w pliku konfiguracyjnym Kilo.",
+  "settings.agentBehaviour.editMcp.oauth.help":
+    "Pozostaw na Automatycznie, jeśli serwer nie wymaga wcześniej zarejestrowanego klienta. Sekret klienta jest przechowywany w pliku konfiguracyjnym Kilo.",
   "settings.agentBehaviour.editMcp.oauth.mode": "Tryb",
   "settings.agentBehaviour.editMcp.oauth.mode.automatic": "Automatyczny",
   "settings.agentBehaviour.editMcp.oauth.mode.custom": "Klient niestandardowy",
   "settings.agentBehaviour.editMcp.oauth.mode.disabled": "Wyłączony",
   "settings.agentBehaviour.editMcp.oauth.port.invalid": "Wprowadź port z zakresu od 1 do 65535.",
   "settings.agentBehaviour.editMcp.oauth.redirectUri": "URI przekierowania",
-  "settings.agentBehaviour.editMcp.oauth.redirectUri.help": "Domyślnie http://127.0.0.1:19876/mcp/oauth/callback i zastępuje port zwrotny.",
+  "settings.agentBehaviour.editMcp.oauth.redirectUri.help":
+    "Domyślnie http://127.0.0.1:19876/mcp/oauth/callback i zastępuje port zwrotny.",
   "settings.agentBehaviour.editMcp.oauth.redirectUri.invalid": "Wprowadź prawidłowy URI przekierowania.",
   "settings.agentBehaviour.editMcp.oauth.scope": "Zakres",
   "settings.agentBehaviour.editMcp.oauth.secret.invalid": "Sekret klienta wymaga ID klienta.",
   "settings.agentBehaviour.mcpRemoving": "Usuwanie…",
   "settings.agentBehaviour.mcpResetAuth": "Zresetuj logowanie",
-  "settings.agentBehaviour.mcpResetAuth.confirm": "Wyczyścić zapisane logowanie dla \"{{name}}\"? Będziesz musiał zalogować się ponownie.",
+  "settings.agentBehaviour.mcpResetAuth.confirm":
+    'Wyczyścić zapisane logowanie dla "{{name}}"? Będziesz musiał zalogować się ponownie.',
   "settings.agentBehaviour.mcpResetAuth.title": "Zresetuj logowanie MCP",
   "settings.agentBehaviour.mcpSignIn.cancel": "Anuluj logowanie",
-  "settings.agentBehaviour.removeMcp.bundleConfirm": "Usunąć serwer MCP \"{{name}}\" i powiązane z nim umiejętności? Spowoduje to usunięcie serwera oraz każdej umiejętności należącej do tej instalacji Marketplace.",
-  "settings.agentBehaviour.removeSkill.bundleConfirm": "Usunąć umiejętność \"{{name}}\"? Spowoduje to również odinstalowanie serwera MCP {{mcp}} i każdej powiązanej umiejętności z tej samej instalacji Marketplace.",
+  "settings.agentBehaviour.removeMcp.bundleConfirm":
+    'Usunąć serwer MCP "{{name}}" i powiązane z nim umiejętności? Spowoduje to usunięcie serwera oraz każdej umiejętności należącej do tej instalacji Marketplace.',
+  "settings.agentBehaviour.removeSkill.bundleConfirm":
+    'Usunąć umiejętność "{{name}}"? Spowoduje to również odinstalowanie serwera MCP {{mcp}} i każdej powiązanej umiejętności z tej samej instalacji Marketplace.',
   "task.todos.done": "Wszystko gotowe",
   "task.todos.title": "Zadania",
   "settings.experimental.browserLinks.title": "Otwieraj linki w",

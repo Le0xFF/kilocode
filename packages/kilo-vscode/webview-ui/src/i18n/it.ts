@@ -1,4 +1,3 @@
-
 export const anacondaDesktopDict = {
   "provider.anaconda.title.connect": "Connetti Anaconda Desktop",
   "provider.anaconda.title.manage": "Gestisci Anaconda Desktop",
@@ -59,27 +58,33 @@ export const dict = {
   "settings.experimental.conversationPromptHistory.description":
     "Mantieni la cronologia dei prompt (ArrowUp/ArrowDown) separata per ogni conversazione invece di condividerne una sola tra tutte le conversazioni.",
   "settings.experimental.claudeMigration.title": "Claude Code Migration (Experimental)",
-  "settings.experimental.claudeMigration.description": "On the next backend start, import supported global CLAUDE.md instructions, simple skills, and disabled MCP definitions. This runs once with no automatic retry; global Claude instructions and skills are then handed off to Kilo. Claude files stay unchanged; keep them if you still use Claude Code.",
+  "settings.experimental.claudeMigration.description":
+    "On the next backend start, import supported global CLAUDE.md instructions, simple skills, and disabled MCP definitions. This runs once with no automatic retry; global Claude instructions and skills are then handed off to Kilo. Claude files stay unchanged; keep them if you still use Claude Code.",
   "settings.experimental.agentManagerSplash.title": "Schermata iniziale di Agent Manager",
   "settings.experimental.agentManagerSplash.description":
     "Prova la nuova introduzione di Agent Manager con esempi di flussi di lavoro. Si applica immediatamente.",
   "settings.agentBehaviour.pushFixes.title": "Push Pull Request Fixes",
-  "settings.agentBehaviour.pushFixes.description": "When you send pull request CI failures or review comments to the agent, or update a worktree from its base, ask it to commit and push so the pull request updates. Permission prompts still apply. Turn off to keep commits manual.",
+  "settings.agentBehaviour.pushFixes.description":
+    "When you send pull request CI failures or review comments to the agent, or update a worktree from its base, ask it to commit and push so the pull request updates. Permission prompts still apply. Turn off to keep commits manual.",
   "session.activity.waiting": "In attesa di una risposta o approvazione.",
   "session.activity.scheduled": "In attesa di una riattivazione programmata.",
   "session.tabs.switcher.scheduled": "Programmato",
   "session.tabs.pinHint": "Shift+clic per fissare o sbloccare",
   "settings.display.presets.title": "Preset di visualizzazione",
-  "settings.display.presets.description": "Modifica le opzioni di visualizzazione seguenti, non le autorizzazioni. Salva per applicare.",
+  "settings.display.presets.description":
+    "Modifica le opzioni di visualizzazione seguenti, non le autorizzazioni. Salva per applicare.",
   "settings.display.preview.title": "Anteprima",
   "settings.display.preview.model": "Modello di esempio",
   "settings.display.preview.prompt": "Rimuovi gli spazi superflui dal saluto e controlla i test.",
-  "settings.display.preview.reasoning": "**Controlla il saluto.** La funzione dovrebbe produrre lo stesso saluto per un nome semplice e per un nome con spazi superflui a entrambe le estremità. Mantengo la firma della funzione e il formato del saluto esistenti e cambio solo il modo in cui il nome entra nella stringa restituita.\n\nPer un input come `  Ada  `, gli spazi indesiderati appartengono all'input, non al modello del saluto. Tagliare il saluto completo lascerebbe spazi accanto al nome. L'operazione di taglio deve quindi avvenire prima dell'inserimento del nome.\n\nControllerò la documentazione sulle stringhe per confermare che `trim()` rimuove gli spazi bianchi da entrambe le estremità e restituisce una nuova stringa. Dovrebbe lasciare invariato l'input originale. Per questa modifica non servono un'espressione regolare, un'altra dipendenza o una funzione di supporto separata.\n\nGli spazi all'interno di un nome devono rimanere intatti. Un nome come `Ada Lovelace` non deve diventare `AdaLovelace` e la sua combinazione di maiuscole e minuscole non deve cambiare. Un input vuoto o composto solo da spazi non richiede un nuovo saluto di ripiego nell'ambito di questa correzione mirata.\n\nLa modifica può restare nell'espressione di ritorno usando `name.trim()` dove il modello attualmente usa `name`. Preserverò la punteggiatura circostante e lo spazio intenzionale dopo il saluto. Così il diff resta piccolo e il comportamento facile da verificare.\n\nInfine eseguirò `bun test greeting.test.ts` e controllerò entrambi i risultati. Il caso con il nome riempito di spazi dovrebbe confermare che gli spazi superflui vengono rimossi, mentre il caso con il nome semplice protegge l'output esistente. Riporterò la modifica e i risultati dei test solo dopo il completamento del comando.",
+  "settings.display.preview.reasoning":
+    "**Controlla il saluto.** La funzione dovrebbe produrre lo stesso saluto per un nome semplice e per un nome con spazi superflui a entrambe le estremità. Mantengo la firma della funzione e il formato del saluto esistenti e cambio solo il modo in cui il nome entra nella stringa restituita.\n\nPer un input come `  Ada  `, gli spazi indesiderati appartengono all'input, non al modello del saluto. Tagliare il saluto completo lascerebbe spazi accanto al nome. L'operazione di taglio deve quindi avvenire prima dell'inserimento del nome.\n\nControllerò la documentazione sulle stringhe per confermare che `trim()` rimuove gli spazi bianchi da entrambe le estremità e restituisce una nuova stringa. Dovrebbe lasciare invariato l'input originale. Per questa modifica non servono un'espressione regolare, un'altra dipendenza o una funzione di supporto separata.\n\nGli spazi all'interno di un nome devono rimanere intatti. Un nome come `Ada Lovelace` non deve diventare `AdaLovelace` e la sua combinazione di maiuscole e minuscole non deve cambiare. Un input vuoto o composto solo da spazi non richiede un nuovo saluto di ripiego nell'ambito di questa correzione mirata.\n\nLa modifica può restare nell'espressione di ritorno usando `name.trim()` dove il modello attualmente usa `name`. Preserverò la punteggiatura circostante e lo spazio intenzionale dopo il saluto. Così il diff resta piccolo e il comportamento facile da verificare.\n\nInfine eseguirò `bun test greeting.test.ts` e controllerò entrambi i risultati. Il caso con il nome riempito di spazi dovrebbe confermare che gli spazi superflui vengono rimossi, mentre il caso con il nome semplice protegge l'output esistente. Riporterò la modifica e i risultati dei test solo dopo il completamento del comando.",
   "settings.display.preview.shell": "Controlla il test del saluto",
-  "settings.display.preview.shellOutput": "bun test greeting.test.ts\n\n[pass] rimuove gli spazi superflui\n[pass] preserva un nome semplice\n\n2 test superati",
+  "settings.display.preview.shellOutput":
+    "bun test greeting.test.ts\n\n[pass] rimuove gli spazi superflui\n[pass] preserva un nome semplice\n\n2 test superati",
   "settings.display.preview.query": "Taglio delle stringhe",
   "settings.display.preview.result": "trim() rimuove gli spazi da entrambe le estremità di una stringa.",
-  "settings.display.preview.answer": "Saluto aggiornato per rimuovere gli spazi superflui. Entrambi i test vengono superati.",
+  "settings.display.preview.answer":
+    "Saluto aggiornato per rimuovere gli spazi superflui. Entrambi i test vengono superati.",
   "settings.display.reasoningDisplay.expanded": "Espansi",
   "settings.display.reasoningDisplay.headline": "Intestazione",
   "settings.display.reasoningDisplay.preview": "Anteprima",
@@ -228,6 +233,7 @@ export const dict = {
   "ui.permission.rule.removeFromAllowed": "Rimuovi dalla lista consentiti",
   "ui.permission.rule.addToDenied": "Aggiungi alla lista negati",
   "ui.permission.rule.removeFromDenied": "Rimuovi dalla lista negati",
+  "ui.permission.rule.fromConfig": "Gestita da un file di configurazione",
   "ui.permission.toolLabel.read": "Lettura",
   "ui.permission.toolLabel.edit": "Modifica",
   "ui.permission.toolLabel.write": "Scrittura",
@@ -641,19 +647,23 @@ export const dict = {
   "settings.network.proxy.title": "Proxy",
   "settings.network.proxy.none": "Nessun proxy configurato (http.proxy è vuoto o il supporto proxy è disattivo).",
   "settings.network.inlineCredentials": "Credenziali incorporate",
-  "settings.network.inlineCredentials.description": "Il valore di http.proxy incorpora credenziali che hanno la priorità su quelle gestite qui.",
+  "settings.network.inlineCredentials.description":
+    "Il valore di http.proxy incorpora credenziali che hanno la priorità su quelle gestite qui.",
   "settings.network.credentials.title": "Credenziali",
-  "settings.network.credentials.description": "Host, meccanismo e nome utente della credenziale in uso; la password non viene mai mostrata.",
+  "settings.network.credentials.description":
+    "Host, meccanismo e nome utente della credenziale in uso; la password non viene mai mostrata.",
   "settings.network.credentials.none": "Nessuna credenziale configurata.",
   "settings.network.credentials.anonymous": "anonimo",
   "settings.network.credentials.user": "utente: {{user}}",
   "settings.network.credentials.session": "solo sessione",
   "settings.network.credentials.stored": "archiviato nel keychain del SO",
   "settings.network.remember.title": "Ricorda le credenziali",
-  "settings.network.remember.description": "Salva le credenziali del proxy in sicurezza nel keychain del SO. Non spuntato, le mantiene solo per questa sessione.",
+  "settings.network.remember.description":
+    "Salva le credenziali del proxy in sicurezza nel keychain del SO. Non spuntato, le mantiene solo per questa sessione.",
   "settings.network.set": "Imposta",
   "settings.network.clear": "Cancella",
-  "settings.network.note": "Solo autenticazione Basic. I proxy Digest, NTLM e Kerberos non sono ancora supportati: esegui un relay locale esterno e punta http.proxy su di esso.",
+  "settings.network.note":
+    "Solo autenticazione Basic. I proxy Digest, NTLM e Kerberos non sono ancora supportati: esegui un relay locale esterno e punta http.proxy su di esso.",
   "common.add": "Aggiungi",
   "settings.notifications.sounds": "Suoni",
   "settings.notifications.enable.title": "Abilita le notifiche sonore",
@@ -1140,7 +1150,8 @@ export const dict = {
   "settings.providers.subagentModel.description":
     "Modello e sforzo di ragionamento predefiniti per i sub-agent del tool task. Lascia non impostato per ereditare il modello dell'agente chiamante.",
   "settings.models.hidePromptTraining.title": "Nascondi i modelli che usano i prompt per l'addestramento",
-  "settings.models.hidePromptTraining.description": "Nascondi i modelli i cui provider potrebbero usare i tuoi prompt per l'addestramento.",
+  "settings.models.hidePromptTraining.description":
+    "Nascondi i modelli i cui provider potrebbero usare i tuoi prompt per l'addestramento.",
 
   // Autocomplete hint
 
@@ -1251,29 +1262,39 @@ export const dict = {
   "migration.roo.empty": "No Roo Code sessions found.",
   "prompt.paste.expand": "Click to expand pasted text",
   "prompt.action.autoApprove.sandboxExcluded": "Sandbox escalation prompts are always excluded.",
-  "prompt.action.sandbox.description.escalation": "Permission rules and auto-approve apply inside the sandbox. Commands that must leave it always ask.",
+  "prompt.action.sandbox.description.escalation":
+    "Permission rules and auto-approve apply inside the sandbox. Commands that must leave it always ask.",
   "settings.agentBehaviour.sharedAgentBoard.title": "Kilo Swarm",
-  "settings.agentBehaviour.sharedAgentBoard.description": "Share a board between a main session and its task subagents, including nested subagents. Use it for parallel solution attempts or complementary work, not every task.",
-  "settings.models.speechToText.disabledDescription": "No transcription source is configured. Enter an OpenAI-compatible transcription base URL and API key above to use voice input.",
-  "settings.models.speechToText.remoteDescription": "Voice input is unavailable in remote windows. Open Kilo in a local window to use the microphone.",
+  "settings.agentBehaviour.sharedAgentBoard.description":
+    "Share a board between a main session and its task subagents, including nested subagents. Use it for parallel solution attempts or complementary work, not every task.",
+  "settings.models.speechToText.disabledDescription":
+    "No transcription source is configured. Enter an OpenAI-compatible transcription base URL and API key above to use voice input.",
+  "settings.models.speechToText.remoteDescription":
+    "Voice input is unavailable in remote windows. Open Kilo in a local window to use the microphone.",
   "settings.models.speechToTextModel.title": "Speech to Text Model",
-  "settings.models.speechToTextModel.description": "Transcription model used by the local Kilo backend. Leave empty to use the default model.",
-  "settings.models.speechToTextModel.customDescription": "Model ID sent to your custom transcription endpoint, for example whisper-1. Voice input is unavailable until you set one.",
+  "settings.models.speechToTextModel.description":
+    "Transcription model used by the local Kilo backend. Leave empty to use the default model.",
+  "settings.models.speechToTextModel.customDescription":
+    "Model ID sent to your custom transcription endpoint, for example whisper-1. Voice input is unavailable until you set one.",
   "settings.models.speechToTextModel.customPlaceholder": "whisper-1",
   "settings.models.speechToTextBaseUrl.title": "Speech to Text Base URL",
-  "settings.models.speechToTextBaseUrl.description": "Use an OpenAI-compatible transcription API instead of the local backend. Models are read from /models and audio is sent to /audio/transcriptions. Leave empty to use the local backend.",
+  "settings.models.speechToTextBaseUrl.description":
+    "Use an OpenAI-compatible transcription API instead of the local backend. Models are read from /models and audio is sent to /audio/transcriptions. Leave empty to use the local backend.",
   "settings.models.speechToTextBaseUrl.placeholder": "https://api.openai.com/v1",
   "settings.models.speechToTextApiKey.title": "Speech to Text API Key",
-  "settings.models.speechToTextApiKey.description": "Bearer token sent to the custom transcription base URL. Stored in your Kilo config file.",
+  "settings.models.speechToTextApiKey.description":
+    "Bearer token sent to the custom transcription base URL. Stored in your Kilo config file.",
   "settings.models.speechToTextApiKey.placeholder": "sk-...",
   "settings.experimental.browserAutomation.title": "Integrated Browser",
   "settings.experimental.browserAutomation.description":
     "Mostra le anteprime delle applicazioni locali in Agent Manager ed esponi lo strumento browser_open alle sessioni di Agent Manager.",
   "settings.experimental.browserAutomation.systemChrome.title": "Use System Chrome",
-  "settings.experimental.browserAutomation.systemChrome.description": "Use installed Google Chrome for the Integrated Browser. Disable only when a compatible Playwright Chromium browser is already installed.",
+  "settings.experimental.browserAutomation.systemChrome.description":
+    "Use installed Google Chrome for the Integrated Browser. Disable only when a compatible Playwright Chromium browser is already installed.",
   "settings.context.compactionModel.hint": "To choose which model is used for compaction, see the Models settings.",
   "settings.display.reasoningDisplay.title": "Reasoning Blocks",
-  "settings.display.reasoningDisplay.description": "Choose how reasoning blocks start. Expanded shows the full text, Preview caps it to a short scrolling preview, and Headline shows only the title and streaming indicator until you open it.",
+  "settings.display.reasoningDisplay.description":
+    "Choose how reasoning blocks start. Expanded shows the full text, Preview caps it to a short scrolling preview, and Headline shows only the title and streaming indicator until you open it.",
   "settings.providers.action.changeApiKey": "Change API key",
   "ui.permission.feedbackHint": "Enter to reject, Esc to cancel",
   "ui.permission.feedbackPlaceholder": "Tell Kilo what to do differently",
@@ -1284,9 +1305,11 @@ export const dict = {
   "diffViewer.comment.sendToGithub": "Send to GitHub #{{number}}",
   "diffViewer.comment.sendToKilo": "Send to Kilo",
   "diffViewer.comment.unavailable": "This line is not available in the current pull request snapshot.",
-  "notification.permission.descriptionSandboxEscalation": "This runs the whole command with filesystem and network restrictions removed, for this command only. Git must write to .git, which is read-only in the sandbox and outside the worktree in a linked worktree. Bash allow rules and auto-approve never approve this prompt automatically.",
+  "notification.permission.descriptionSandboxEscalation":
+    "This runs the whole command with filesystem and network restrictions removed, for this command only. Git must write to .git, which is read-only in the sandbox and outside the worktree in a linked worktree. Bash allow rules and auto-approve never approve this prompt automatically.",
   "settings.experimental.codeMode.title": "Programmatic Tool Calling",
-  "settings.experimental.codeMode.description": "Route MCP tool calls through a confined JavaScript runtime with on-demand tool discovery instead of exposing every MCP tool directly. Saves context when many MCP tools are connected.",
+  "settings.experimental.codeMode.description":
+    "Route MCP tool calls through a confined JavaScript runtime with on-demand tool discovery instead of exposing every MCP tool directly. Saves context when many MCP tools are connected.",
   "prompt.issues.title": "Problemi della sessione",
   "prompt.mcp.openSettings": "Apri nelle Impostazioni",
   "prompt.mcp.provider": "MCP {{name}}",
@@ -1295,24 +1318,29 @@ export const dict = {
   "settings.agentBehaviour.editMcp.oauth.callbackPort": "Porta di callback",
   "settings.agentBehaviour.editMcp.oauth.clientId": "ID client",
   "settings.agentBehaviour.editMcp.oauth.clientSecret": "Client secret",
-  "settings.agentBehaviour.editMcp.oauth.help": "Lasciare su Automatico a meno che il server non richieda un client pre-registrato. Un client secret viene memorizzato nel file di configurazione di Kilo.",
+  "settings.agentBehaviour.editMcp.oauth.help":
+    "Lasciare su Automatico a meno che il server non richieda un client pre-registrato. Un client secret viene memorizzato nel file di configurazione di Kilo.",
   "settings.agentBehaviour.editMcp.oauth.mode": "Modalità",
   "settings.agentBehaviour.editMcp.oauth.mode.automatic": "Automatica",
   "settings.agentBehaviour.editMcp.oauth.mode.custom": "Client personalizzato",
   "settings.agentBehaviour.editMcp.oauth.mode.disabled": "Disabilitata",
   "settings.agentBehaviour.editMcp.oauth.port.invalid": "Inserisci una porta tra 1 e 65535.",
   "settings.agentBehaviour.editMcp.oauth.redirectUri": "URI di reindirizzamento",
-  "settings.agentBehaviour.editMcp.oauth.redirectUri.help": "Il valore predefinito è http://127.0.0.1:19876/mcp/oauth/callback e sovrascrive la porta di callback.",
+  "settings.agentBehaviour.editMcp.oauth.redirectUri.help":
+    "Il valore predefinito è http://127.0.0.1:19876/mcp/oauth/callback e sovrascrive la porta di callback.",
   "settings.agentBehaviour.editMcp.oauth.redirectUri.invalid": "Inserisci un URI di reindirizzamento valido.",
   "settings.agentBehaviour.editMcp.oauth.scope": "Ambito",
   "settings.agentBehaviour.editMcp.oauth.secret.invalid": "Un client secret richiede un ID client.",
   "settings.agentBehaviour.mcpRemoving": "Rimozione…",
   "settings.agentBehaviour.mcpResetAuth": "Reimposta accesso",
-  "settings.agentBehaviour.mcpResetAuth.confirm": "Eliminare l'accesso salvato per \"{{name}}\"? Dovrai accedere di nuovo.",
+  "settings.agentBehaviour.mcpResetAuth.confirm":
+    'Eliminare l\'accesso salvato per "{{name}}"? Dovrai accedere di nuovo.',
   "settings.agentBehaviour.mcpResetAuth.title": "Reimposta accesso MCP",
   "settings.agentBehaviour.mcpSignIn.cancel": "Annulla accesso",
-  "settings.agentBehaviour.removeMcp.bundleConfirm": "Rimuovere il server MCP \"{{name}}\" e le sue skill correlate? Questo rimuove sia il server che ogni skill appartenente a questa installazione dal Marketplace.",
-  "settings.agentBehaviour.removeSkill.bundleConfirm": "Rimuovere la skill \"{{name}}\"? Questo disinstallerà anche il server MCP {{mcp}} e ogni skill correlata della stessa installazione dal Marketplace.",
+  "settings.agentBehaviour.removeMcp.bundleConfirm":
+    'Rimuovere il server MCP "{{name}}" e le sue skill correlate? Questo rimuove sia il server che ogni skill appartenente a questa installazione dal Marketplace.',
+  "settings.agentBehaviour.removeSkill.bundleConfirm":
+    'Rimuovere la skill "{{name}}"? Questo disinstallerà anche il server MCP {{mcp}} e ogni skill correlata della stessa installazione dal Marketplace.',
   "task.todos.done": "Tutto fatto",
   "task.todos.title": "To-do",
   "settings.experimental.browserLinks.title": "Apri i link in",

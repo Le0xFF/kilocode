@@ -1,4 +1,3 @@
-
 export const anacondaDesktopDict = {
   "provider.anaconda.title.connect": "Підключити Anaconda Desktop",
   "provider.anaconda.title.manage": "Керувати Anaconda Desktop",
@@ -59,24 +58,29 @@ export const dict = {
   "settings.experimental.conversationPromptHistory.description":
     "Зберігати історію промптів (ArrowUp/ArrowDown) окремо для кожної розмови замість однієї спільної історії для всіх.",
   "settings.experimental.claudeMigration.title": "Claude Code Migration (Experimental)",
-  "settings.experimental.claudeMigration.description": "On the next backend start, import supported global CLAUDE.md instructions, simple skills, and disabled MCP definitions. This runs once with no automatic retry; global Claude instructions and skills are then handed off to Kilo. Claude files stay unchanged; keep them if you still use Claude Code.",
+  "settings.experimental.claudeMigration.description":
+    "On the next backend start, import supported global CLAUDE.md instructions, simple skills, and disabled MCP definitions. This runs once with no automatic retry; global Claude instructions and skills are then handed off to Kilo. Claude files stay unchanged; keep them if you still use Claude Code.",
   "settings.experimental.agentManagerSplash.title": "Екран привітання Agent Manager",
   "settings.experimental.agentManagerSplash.description":
     "Спробуйте нове знайомство з Agent Manager із прикладами робочих процесів. Застосовується відразу.",
   "settings.agentBehaviour.pushFixes.title": "Push Pull Request Fixes",
-  "settings.agentBehaviour.pushFixes.description": "When you send pull request CI failures or review comments to the agent, or update a worktree from its base, ask it to commit and push so the pull request updates. Permission prompts still apply. Turn off to keep commits manual.",
+  "settings.agentBehaviour.pushFixes.description":
+    "When you send pull request CI failures or review comments to the agent, or update a worktree from its base, ask it to commit and push so the pull request updates. Permission prompts still apply. Turn off to keep commits manual.",
   "session.activity.waiting": "Очікується відповідь або підтвердження.",
   "session.activity.scheduled": "Очікування запланованого пробудження.",
   "session.tabs.switcher.scheduled": "Заплановано",
   "session.tabs.pinHint": "Shift+клік, щоб закріпити або відкріпити",
   "settings.display.presets.title": "Пресети відображення",
-  "settings.display.presets.description": "Змінює параметри відображення нижче, а не дозволи. Збережіть, щоб застосувати.",
+  "settings.display.presets.description":
+    "Змінює параметри відображення нижче, а не дозволи. Збережіть, щоб застосувати.",
   "settings.display.preview.title": "Попередній перегляд",
   "settings.display.preview.model": "Приклад моделі",
   "settings.display.preview.prompt": "Приберіть зайві пробіли з привітання та перевірте тести.",
-  "settings.display.preview.reasoning": "**Перевірте привітання.** Функція має видавати однакове привітання для звичайного імені та імені із зайвими пробілами з обох боків. Я збережу наявну сигнатуру функції та формат привітання і зміню лише те, як ім'я потрапляє у повернений рядок.\n\nДля вхідних даних на кшталт `  Ada  ` небажані пробіли належать вхідним даним, а не шаблону привітання. Обрізання готового привітання залишило б пробіли поряд з іменем. Тому операцію обрізання потрібно виконати до підстановки імені.\n\nЯ перевірю документацію щодо рядків, щоб підтвердити, що `trim()` видаляє пробільні символи з обох боків і повертає новий рядок. Вона має залишити початкові вхідні дані без змін. Для цієї зміни не потрібні регулярний вираз, додаткова залежність чи окрема допоміжна функція.\n\nПробіли всередині імені мають залишитися незмінними. Ім'я на кшталт `Ada Lovelace` не повинно стати `AdaLovelace`, і регістр літер не повинен змінюватися. Порожні вхідні дані або дані лише з пробілів не потребують нового привітання за замовчуванням у межах цього точкового виправлення.\n\nЗміна може залишитися у виразі повернення, якщо використати `name.trim()` там, де шаблон зараз використовує `name`. Я збережу навколишню пунктуацію та навмисний пробіл після привітання. Так diff залишиться малим, а поведінку буде легко перевірити.\n\nНарешті я виконаю `bun test greeting.test.ts` і перевірю обидва результати. Випадок із доповненим іменем має підтвердити, що зайві пробіли видаляються, а випадок зі звичайним іменем захищає наявний вивід. Я повідомлю про зміну та результати тестів лише після завершення команди.",
+  "settings.display.preview.reasoning":
+    "**Перевірте привітання.** Функція має видавати однакове привітання для звичайного імені та імені із зайвими пробілами з обох боків. Я збережу наявну сигнатуру функції та формат привітання і зміню лише те, як ім'я потрапляє у повернений рядок.\n\nДля вхідних даних на кшталт `  Ada  ` небажані пробіли належать вхідним даним, а не шаблону привітання. Обрізання готового привітання залишило б пробіли поряд з іменем. Тому операцію обрізання потрібно виконати до підстановки імені.\n\nЯ перевірю документацію щодо рядків, щоб підтвердити, що `trim()` видаляє пробільні символи з обох боків і повертає новий рядок. Вона має залишити початкові вхідні дані без змін. Для цієї зміни не потрібні регулярний вираз, додаткова залежність чи окрема допоміжна функція.\n\nПробіли всередині імені мають залишитися незмінними. Ім'я на кшталт `Ada Lovelace` не повинно стати `AdaLovelace`, і регістр літер не повинен змінюватися. Порожні вхідні дані або дані лише з пробілів не потребують нового привітання за замовчуванням у межах цього точкового виправлення.\n\nЗміна може залишитися у виразі повернення, якщо використати `name.trim()` там, де шаблон зараз використовує `name`. Я збережу навколишню пунктуацію та навмисний пробіл після привітання. Так diff залишиться малим, а поведінку буде легко перевірити.\n\nНарешті я виконаю `bun test greeting.test.ts` і перевірю обидва результати. Випадок із доповненим іменем має підтвердити, що зайві пробіли видаляються, а випадок зі звичайним іменем захищає наявний вивід. Я повідомлю про зміну та результати тестів лише після завершення команди.",
   "settings.display.preview.shell": "Перевірте тест привітання",
-  "settings.display.preview.shellOutput": "bun test greeting.test.ts\n\n[pass] видаляє зайві пробіли\n[pass] зберігає звичайне ім'я\n\n2 тести пройдено",
+  "settings.display.preview.shellOutput":
+    "bun test greeting.test.ts\n\n[pass] видаляє зайві пробіли\n[pass] зберігає звичайне ім'я\n\n2 тести пройдено",
   "settings.display.preview.query": "Обрізання рядків",
   "settings.display.preview.result": "trim() видаляє пробіли з обох боків рядка.",
   "settings.display.preview.answer": "Привітання оновлено, щоб прибирати зайві пробіли. Обидва тести проходять.",
@@ -282,6 +286,7 @@ export const dict = {
   "ui.permission.rule.removeFromAllowed": "Видалити з дозволених",
   "ui.permission.rule.addToDenied": "Додати до заблокованих",
   "ui.permission.rule.removeFromDenied": "Видалити із заблокованих",
+  "ui.permission.rule.fromConfig": "Керується файлом конфігурації",
   "ui.permission.toolLabel.read": "Читати",
   "ui.permission.toolLabel.edit": "Редагувати",
   "ui.permission.toolLabel.write": "Записати",
@@ -742,19 +747,23 @@ export const dict = {
   "settings.network.proxy.title": "Проксі",
   "settings.network.proxy.none": "Проксі не налаштовано (http.proxy порожнє або підтримка проксі вимкнена).",
   "settings.network.inlineCredentials": "Вбудовані облікові дані",
-  "settings.network.inlineCredentials.description": "Значення http.proxy містить облікові дані, які мають пріоритет над обліковими даними, що керуються тут.",
+  "settings.network.inlineCredentials.description":
+    "Значення http.proxy містить облікові дані, які мають пріоритет над обліковими даними, що керуються тут.",
   "settings.network.credentials.title": "Облікові дані",
-  "settings.network.credentials.description": "Хост, механізм і ім'я користувача використаних облікових даних; пароль ніколи не показується.",
+  "settings.network.credentials.description":
+    "Хост, механізм і ім'я користувача використаних облікових даних; пароль ніколи не показується.",
   "settings.network.credentials.none": "Облікові дані не налаштовано.",
   "settings.network.credentials.anonymous": "анонімний",
   "settings.network.credentials.user": "користувач: {{user}}",
   "settings.network.credentials.session": "лише сесія",
   "settings.network.credentials.stored": "збережено в keychain ОС",
   "settings.network.remember.title": "Запам'ятати облікові дані",
-  "settings.network.remember.description": "Надійно зберігає облікові дані проксі в keychain ОС. Без позначки вони зберігаються лише для цієї сесії.",
+  "settings.network.remember.description":
+    "Надійно зберігає облікові дані проксі в keychain ОС. Без позначки вони зберігаються лише для цієї сесії.",
   "settings.network.set": "Встановити",
   "settings.network.clear": "Очистити",
-  "settings.network.note": "Підтримується лише Basic-автентифікація. Проксі Digest, NTLM і Kerberos поки не підтримуються — запустіть зовнішній локальний forwarder і вкажіть на нього http.proxy.",
+  "settings.network.note":
+    "Підтримується лише Basic-автентифікація. Проксі Digest, NTLM і Kerberos поки не підтримуються — запустіть зовнішній локальний forwarder і вкажіть на нього http.proxy.",
 
   "common.add": "Додати",
 
@@ -1045,7 +1054,8 @@ export const dict = {
   "settings.providers.subagentModel.description":
     "Модель за замовчуванням та рівень міркування для субагентів task-tool. Залиште порожнім, щоб успадкувати модель агента, що викликає.",
   "settings.models.hidePromptTraining.title": "Приховувати моделі, що навчаються на запитах",
-  "settings.models.hidePromptTraining.description": "Приховувати моделі, постачальники яких можуть використовувати ваші запити для навчання.",
+  "settings.models.hidePromptTraining.description":
+    "Приховувати моделі, постачальники яких можуть використовувати ваші запити для навчання.",
   "settings.providers.modeModels": "Модель для кожного режиму",
   "settings.providers.modeModels.description":
     "Перевизначити стандартну модель для певних режимів. Якщо не встановлено, використовується загальна стандартна модель.",
@@ -1282,29 +1292,39 @@ export const dict = {
   "migration.roo.empty": "No Roo Code sessions found.",
   "prompt.paste.expand": "Click to expand pasted text",
   "prompt.action.autoApprove.sandboxExcluded": "Sandbox escalation prompts are always excluded.",
-  "prompt.action.sandbox.description.escalation": "Permission rules and auto-approve apply inside the sandbox. Commands that must leave it always ask.",
+  "prompt.action.sandbox.description.escalation":
+    "Permission rules and auto-approve apply inside the sandbox. Commands that must leave it always ask.",
   "settings.agentBehaviour.sharedAgentBoard.title": "Kilo Swarm",
-  "settings.agentBehaviour.sharedAgentBoard.description": "Share a board between a main session and its task subagents, including nested subagents. Use it for parallel solution attempts or complementary work, not every task.",
-  "settings.models.speechToText.disabledDescription": "No transcription source is configured. Enter an OpenAI-compatible transcription base URL and API key above to use voice input.",
-  "settings.models.speechToText.remoteDescription": "Voice input is unavailable in remote windows. Open Kilo in a local window to use the microphone.",
+  "settings.agentBehaviour.sharedAgentBoard.description":
+    "Share a board between a main session and its task subagents, including nested subagents. Use it for parallel solution attempts or complementary work, not every task.",
+  "settings.models.speechToText.disabledDescription":
+    "No transcription source is configured. Enter an OpenAI-compatible transcription base URL and API key above to use voice input.",
+  "settings.models.speechToText.remoteDescription":
+    "Voice input is unavailable in remote windows. Open Kilo in a local window to use the microphone.",
   "settings.models.speechToTextModel.title": "Speech to Text Model",
-  "settings.models.speechToTextModel.description": "Transcription model used by the local Kilo backend. Leave empty to use the default model.",
-  "settings.models.speechToTextModel.customDescription": "Model ID sent to your custom transcription endpoint, for example whisper-1. Voice input is unavailable until you set one.",
+  "settings.models.speechToTextModel.description":
+    "Transcription model used by the local Kilo backend. Leave empty to use the default model.",
+  "settings.models.speechToTextModel.customDescription":
+    "Model ID sent to your custom transcription endpoint, for example whisper-1. Voice input is unavailable until you set one.",
   "settings.models.speechToTextModel.customPlaceholder": "whisper-1",
   "settings.models.speechToTextBaseUrl.title": "Speech to Text Base URL",
-  "settings.models.speechToTextBaseUrl.description": "Use an OpenAI-compatible transcription API instead of the local backend. Models are read from /models and audio is sent to /audio/transcriptions. Leave empty to use the local backend.",
+  "settings.models.speechToTextBaseUrl.description":
+    "Use an OpenAI-compatible transcription API instead of the local backend. Models are read from /models and audio is sent to /audio/transcriptions. Leave empty to use the local backend.",
   "settings.models.speechToTextBaseUrl.placeholder": "https://api.openai.com/v1",
   "settings.models.speechToTextApiKey.title": "Speech to Text API Key",
-  "settings.models.speechToTextApiKey.description": "Bearer token sent to the custom transcription base URL. Stored in your Kilo config file.",
+  "settings.models.speechToTextApiKey.description":
+    "Bearer token sent to the custom transcription base URL. Stored in your Kilo config file.",
   "settings.models.speechToTextApiKey.placeholder": "sk-...",
   "settings.experimental.browserAutomation.title": "Integrated Browser",
   "settings.experimental.browserAutomation.description":
     "Показуйте попередній перегляд локальних застосунків в Agent Manager і надавайте інструмент browser_open сесіям Agent Manager.",
   "settings.experimental.browserAutomation.systemChrome.title": "Use System Chrome",
-  "settings.experimental.browserAutomation.systemChrome.description": "Use installed Google Chrome for the Integrated Browser. Disable only when a compatible Playwright Chromium browser is already installed.",
+  "settings.experimental.browserAutomation.systemChrome.description":
+    "Use installed Google Chrome for the Integrated Browser. Disable only when a compatible Playwright Chromium browser is already installed.",
   "settings.context.compactionModel.hint": "To choose which model is used for compaction, see the Models settings.",
   "settings.display.reasoningDisplay.title": "Reasoning Blocks",
-  "settings.display.reasoningDisplay.description": "Choose how reasoning blocks start. Expanded shows the full text, Preview caps it to a short scrolling preview, and Headline shows only the title and streaming indicator until you open it.",
+  "settings.display.reasoningDisplay.description":
+    "Choose how reasoning blocks start. Expanded shows the full text, Preview caps it to a short scrolling preview, and Headline shows only the title and streaming indicator until you open it.",
   "settings.providers.action.changeApiKey": "Change API key",
   "ui.permission.feedbackHint": "Enter to reject, Esc to cancel",
   "ui.permission.feedbackPlaceholder": "Tell Kilo what to do differently",
@@ -1315,9 +1335,11 @@ export const dict = {
   "diffViewer.comment.sendToGithub": "Send to GitHub #{{number}}",
   "diffViewer.comment.sendToKilo": "Send to Kilo",
   "diffViewer.comment.unavailable": "This line is not available in the current pull request snapshot.",
-  "notification.permission.descriptionSandboxEscalation": "This runs the whole command with filesystem and network restrictions removed, for this command only. Git must write to .git, which is read-only in the sandbox and outside the worktree in a linked worktree. Bash allow rules and auto-approve never approve this prompt automatically.",
+  "notification.permission.descriptionSandboxEscalation":
+    "This runs the whole command with filesystem and network restrictions removed, for this command only. Git must write to .git, which is read-only in the sandbox and outside the worktree in a linked worktree. Bash allow rules and auto-approve never approve this prompt automatically.",
   "settings.experimental.codeMode.title": "Programmatic Tool Calling",
-  "settings.experimental.codeMode.description": "Route MCP tool calls through a confined JavaScript runtime with on-demand tool discovery instead of exposing every MCP tool directly. Saves context when many MCP tools are connected.",
+  "settings.experimental.codeMode.description":
+    "Route MCP tool calls through a confined JavaScript runtime with on-demand tool discovery instead of exposing every MCP tool directly. Saves context when many MCP tools are connected.",
   "prompt.issues.title": "Проблеми сесії",
   "prompt.mcp.openSettings": "Відкрити в налаштуваннях",
   "prompt.mcp.provider": "MCP {{name}}",
@@ -1326,24 +1348,29 @@ export const dict = {
   "settings.agentBehaviour.editMcp.oauth.callbackPort": "Порт зворотного виклику",
   "settings.agentBehaviour.editMcp.oauth.clientId": "ID клієнта",
   "settings.agentBehaviour.editMcp.oauth.clientSecret": "Секрет клієнта",
-  "settings.agentBehaviour.editMcp.oauth.help": "Залишіть на Автоматично, якщо сервер не вимагає попередньо зареєстрованого клієнта. Секрет клієнта зберігається у вашому файлі конфігурації Kilo.",
+  "settings.agentBehaviour.editMcp.oauth.help":
+    "Залишіть на Автоматично, якщо сервер не вимагає попередньо зареєстрованого клієнта. Секрет клієнта зберігається у вашому файлі конфігурації Kilo.",
   "settings.agentBehaviour.editMcp.oauth.mode": "Режим",
   "settings.agentBehaviour.editMcp.oauth.mode.automatic": "Автоматично",
   "settings.agentBehaviour.editMcp.oauth.mode.custom": "Власний клієнт",
   "settings.agentBehaviour.editMcp.oauth.mode.disabled": "Вимкнено",
   "settings.agentBehaviour.editMcp.oauth.port.invalid": "Введіть порт від 1 до 65535.",
   "settings.agentBehaviour.editMcp.oauth.redirectUri": "URI перенаправлення",
-  "settings.agentBehaviour.editMcp.oauth.redirectUri.help": "За замовчуванням http://127.0.0.1:19876/mcp/oauth/callback, що перевизначає порт зворотного виклику.",
+  "settings.agentBehaviour.editMcp.oauth.redirectUri.help":
+    "За замовчуванням http://127.0.0.1:19876/mcp/oauth/callback, що перевизначає порт зворотного виклику.",
   "settings.agentBehaviour.editMcp.oauth.redirectUri.invalid": "Введіть дійсний URI перенаправлення.",
   "settings.agentBehaviour.editMcp.oauth.scope": "Область",
   "settings.agentBehaviour.editMcp.oauth.secret.invalid": "Для секрету клієнта потрібен ID клієнта.",
   "settings.agentBehaviour.mcpRemoving": "Видалення…",
   "settings.agentBehaviour.mcpResetAuth": "Скинути вхід",
-  "settings.agentBehaviour.mcpResetAuth.confirm": "Очистити збережений вхід для \"{{name}}\"? Вам потрібно буде увійти знову.",
+  "settings.agentBehaviour.mcpResetAuth.confirm":
+    'Очистити збережений вхід для "{{name}}"? Вам потрібно буде увійти знову.',
   "settings.agentBehaviour.mcpResetAuth.title": "Скинути вхід MCP",
   "settings.agentBehaviour.mcpSignIn.cancel": "Скасувати вхід",
-  "settings.agentBehaviour.removeMcp.bundleConfirm": "Видалити MCP-сервер \"{{name}}\" і його супутні навички? Це видалить як сервер, так і кожну навичку, що належить цьому встановленню Marketplace.",
-  "settings.agentBehaviour.removeSkill.bundleConfirm": "Видалити навичку \"{{name}}\"? Це також видалить сервер MCP {{mcp}} і кожну супутню навичку з того ж встановлення Marketplace.",
+  "settings.agentBehaviour.removeMcp.bundleConfirm":
+    'Видалити MCP-сервер "{{name}}" і його супутні навички? Це видалить як сервер, так і кожну навичку, що належить цьому встановленню Marketplace.',
+  "settings.agentBehaviour.removeSkill.bundleConfirm":
+    'Видалити навичку "{{name}}"? Це також видалить сервер MCP {{mcp}} і кожну супутню навичку з того ж встановлення Marketplace.',
   "task.todos.done": "Усе готово",
   "task.todos.title": "Завдання",
   "settings.experimental.browserLinks.title": "Відкривати посилання в",

@@ -1,4 +1,3 @@
-
 export const anacondaDesktopDict = {
   "provider.anaconda.title.connect": "Connect Anaconda Desktop",
   "provider.anaconda.title.manage": "Manage Anaconda Desktop",
@@ -60,9 +59,11 @@ export const dict = {
   "settings.display.preview.title": "Preview",
   "settings.display.preview.model": "Sample model",
   "settings.display.preview.prompt": "Trim extra spaces from the greeting and check the tests.",
-  "settings.display.preview.reasoning": "**Check the greeting.** The function should produce the same greeting for a plain name and a name with extra spaces at either end. I will keep the existing function signature and greeting format, and change only how the name enters the returned string.\n\nFor an input such as `  Ada  `, the unwanted spaces belong to the input, not to the greeting template. Trimming the completed greeting would leave spaces beside the name. The trim operation therefore needs to happen before the name is inserted.\n\nI will check the string documentation to confirm that `trim()` removes whitespace from both ends and returns a new string. It should leave the original input unchanged. There is no need for a regular expression, another dependency, or a separate helper for this change.\n\nSpaces inside a name must remain intact. A name such as `Ada Lovelace` should not become `AdaLovelace`, and its letter case should not change. An empty or whitespace-only input does not require a new fallback greeting as part of this focused fix.\n\nThe edit can stay in the return expression by using `name.trim()` where the template currently uses `name`. I will preserve the surrounding punctuation and the intentional space after the greeting. This keeps the diff small and makes the behavior easy to review.\n\nFinally, I will run `bun test greeting.test.ts` and check both results. The padded-name case should confirm that extra spaces are removed, while the plain-name case protects the existing output. I will report the change and test results only after the command completes.",
+  "settings.display.preview.reasoning":
+    "**Check the greeting.** The function should produce the same greeting for a plain name and a name with extra spaces at either end. I will keep the existing function signature and greeting format, and change only how the name enters the returned string.\n\nFor an input such as `  Ada  `, the unwanted spaces belong to the input, not to the greeting template. Trimming the completed greeting would leave spaces beside the name. The trim operation therefore needs to happen before the name is inserted.\n\nI will check the string documentation to confirm that `trim()` removes whitespace from both ends and returns a new string. It should leave the original input unchanged. There is no need for a regular expression, another dependency, or a separate helper for this change.\n\nSpaces inside a name must remain intact. A name such as `Ada Lovelace` should not become `AdaLovelace`, and its letter case should not change. An empty or whitespace-only input does not require a new fallback greeting as part of this focused fix.\n\nThe edit can stay in the return expression by using `name.trim()` where the template currently uses `name`. I will preserve the surrounding punctuation and the intentional space after the greeting. This keeps the diff small and makes the behavior easy to review.\n\nFinally, I will run `bun test greeting.test.ts` and check both results. The padded-name case should confirm that extra spaces are removed, while the plain-name case protects the existing output. I will report the change and test results only after the command completes.",
   "settings.display.preview.shell": "Check the greeting test",
-  "settings.display.preview.shellOutput": "bun test greeting.test.ts\n\n[pass] trims extra spaces\n[pass] preserves a plain name\n\n2 tests passed",
+  "settings.display.preview.shellOutput":
+    "bun test greeting.test.ts\n\n[pass] trims extra spaces\n[pass] preserves a plain name\n\n2 tests passed",
   "settings.display.preview.query": "String trimming",
   "settings.display.preview.result": "trim() removes spaces from both ends of a string.",
   "settings.display.preview.answer": "Updated the greeting to trim extra spaces. Both tests pass.",
@@ -265,6 +266,7 @@ export const dict = {
   "ui.permission.rule.removeFromAllowed": "Remove from allowed list",
   "ui.permission.rule.addToDenied": "Add to denied list",
   "ui.permission.rule.removeFromDenied": "Remove from denied list",
+  "ui.permission.rule.fromConfig": "Managed by a config file",
   "ui.permission.toolLabel.read": "Read",
   "ui.permission.toolLabel.edit": "Edit",
   "ui.permission.toolLabel.write": "Write",
@@ -716,7 +718,8 @@ export const dict = {
   "settings.network.inlineCredentials.description":
     "The http.proxy value embeds credentials, which take precedence over credentials managed here.",
   "settings.network.credentials.title": "Credentials",
-  "settings.network.credentials.description": "Host, mechanism, and username of the credential in use; the password is never shown.",
+  "settings.network.credentials.description":
+    "Host, mechanism, and username of the credential in use; the password is never shown.",
   "settings.network.credentials.none": "No credentials configured.",
   "settings.network.credentials.anonymous": "anonymous",
   "settings.network.credentials.user": "user: {{user}}",
@@ -941,7 +944,8 @@ export const dict = {
   "settings.autoApprove.tool.grep": "Search file contents. Allows regex-based search inside files.",
   "settings.autoApprove.tool.list": "List directory contents. Allows viewing files and folders within a directory.",
   "settings.autoApprove.tool.task": "Launch sub-agents. Allows starting specialized sub-agents for specific tasks.",
-  "settings.autoApprove.tool.skill": "Load skills. Allows loading predefined skills by name.",  "settings.autoApprove.tool.todoreadwrite": "Manage task list. Allows reading and updating the internal task list.",
+  "settings.autoApprove.tool.skill": "Load skills. Allows loading predefined skills by name.",
+  "settings.autoApprove.tool.todoreadwrite": "Manage task list. Allows reading and updating the internal task list.",
   "settings.autoApprove.tool.webfetch": "Fetch a URL. Allows retrieving content from a specific URL.",
   "settings.autoApprove.tool.doom_loop":
     "Prevent repeated identical actions. Triggered when the same tool call repeats with identical input.",
@@ -1261,29 +1265,39 @@ export const dict = {
   "migration.roo.empty": "No Roo Code sessions found.",
   "prompt.paste.expand": "Click to expand pasted text",
   "prompt.action.autoApprove.sandboxExcluded": "Sandbox escalation prompts are always excluded.",
-  "prompt.action.sandbox.description.escalation": "Permission rules and auto-approve apply inside the sandbox. Commands that must leave it always ask.",
+  "prompt.action.sandbox.description.escalation":
+    "Permission rules and auto-approve apply inside the sandbox. Commands that must leave it always ask.",
   "settings.agentBehaviour.sharedAgentBoard.title": "Kilo Swarm",
-  "settings.agentBehaviour.sharedAgentBoard.description": "Share a board between a main session and its task subagents, including nested subagents. Use it for parallel solution attempts or complementary work, not every task.",
-  "settings.models.speechToText.disabledDescription": "No transcription source is configured. Enter an OpenAI-compatible transcription base URL and API key above to use voice input.",
-  "settings.models.speechToText.remoteDescription": "Voice input is unavailable in remote windows. Open Kilo in a local window to use the microphone.",
+  "settings.agentBehaviour.sharedAgentBoard.description":
+    "Share a board between a main session and its task subagents, including nested subagents. Use it for parallel solution attempts or complementary work, not every task.",
+  "settings.models.speechToText.disabledDescription":
+    "No transcription source is configured. Enter an OpenAI-compatible transcription base URL and API key above to use voice input.",
+  "settings.models.speechToText.remoteDescription":
+    "Voice input is unavailable in remote windows. Open Kilo in a local window to use the microphone.",
   "settings.models.speechToTextModel.title": "Speech to Text Model",
-  "settings.models.speechToTextModel.description": "Transcription model used by the local Kilo backend. Leave empty to use the default model.",
-  "settings.models.speechToTextModel.customDescription": "Model ID sent to your custom transcription endpoint, for example whisper-1. Voice input is unavailable until you set one.",
+  "settings.models.speechToTextModel.description":
+    "Transcription model used by the local Kilo backend. Leave empty to use the default model.",
+  "settings.models.speechToTextModel.customDescription":
+    "Model ID sent to your custom transcription endpoint, for example whisper-1. Voice input is unavailable until you set one.",
   "settings.models.speechToTextModel.customPlaceholder": "whisper-1",
   "settings.models.speechToTextBaseUrl.title": "Speech to Text Base URL",
-  "settings.models.speechToTextBaseUrl.description": "Use an OpenAI-compatible transcription API instead of the local backend. Models are read from /models and audio is sent to /audio/transcriptions. Leave empty to use the local backend.",
+  "settings.models.speechToTextBaseUrl.description":
+    "Use an OpenAI-compatible transcription API instead of the local backend. Models are read from /models and audio is sent to /audio/transcriptions. Leave empty to use the local backend.",
   "settings.models.speechToTextBaseUrl.placeholder": "https://api.openai.com/v1",
   "settings.models.speechToTextApiKey.title": "Speech to Text API Key",
-  "settings.models.speechToTextApiKey.description": "Bearer token sent to the custom transcription base URL. Stored in your Kilo config file.",
+  "settings.models.speechToTextApiKey.description":
+    "Bearer token sent to the custom transcription base URL. Stored in your Kilo config file.",
   "settings.models.speechToTextApiKey.placeholder": "sk-...",
   "settings.experimental.browserAutomation.title": "Integrated Browser",
   "settings.experimental.browserAutomation.description":
     "Preview local applications and public HTTPS pages in Agent Manager and the Integrated Browser tab, and expose the browser_open tool to sessions.",
   "settings.experimental.browserAutomation.systemChrome.title": "Use System Chrome",
-  "settings.experimental.browserAutomation.systemChrome.description": "Use installed Google Chrome for the Integrated Browser. Disable only when a compatible Playwright Chromium browser is already installed.",
+  "settings.experimental.browserAutomation.systemChrome.description":
+    "Use installed Google Chrome for the Integrated Browser. Disable only when a compatible Playwright Chromium browser is already installed.",
   "settings.context.compactionModel.hint": "To choose which model is used for compaction, see the Models settings.",
   "settings.display.reasoningDisplay.title": "Reasoning Blocks",
-  "settings.display.reasoningDisplay.description": "Choose how reasoning blocks start. Expanded shows the full text, Preview caps it to a short scrolling preview, and Headline shows only the title and streaming indicator until you open it.",
+  "settings.display.reasoningDisplay.description":
+    "Choose how reasoning blocks start. Expanded shows the full text, Preview caps it to a short scrolling preview, and Headline shows only the title and streaming indicator until you open it.",
   "settings.providers.action.changeApiKey": "Change API key",
   "ui.permission.feedbackHint": "Enter to reject, Esc to cancel",
   "ui.permission.feedbackPlaceholder": "Tell Kilo what to do differently",
@@ -1294,9 +1308,11 @@ export const dict = {
   "diffViewer.comment.sendToGithub": "Send to GitHub #{{number}}",
   "diffViewer.comment.sendToKilo": "Send to Kilo",
   "diffViewer.comment.unavailable": "This line is not available in the current pull request snapshot.",
-  "notification.permission.descriptionSandboxEscalation": "This runs the whole command with filesystem and network restrictions removed, for this command only. Git must write to .git, which is read-only in the sandbox and outside the worktree in a linked worktree. Bash allow rules and auto-approve never approve this prompt automatically.",
+  "notification.permission.descriptionSandboxEscalation":
+    "This runs the whole command with filesystem and network restrictions removed, for this command only. Git must write to .git, which is read-only in the sandbox and outside the worktree in a linked worktree. Bash allow rules and auto-approve never approve this prompt automatically.",
   "settings.experimental.codeMode.title": "Programmatic Tool Calling",
-  "settings.experimental.codeMode.description": "Route MCP tool calls through a confined JavaScript runtime with on-demand tool discovery instead of exposing every MCP tool directly. Saves context when many MCP tools are connected.",
+  "settings.experimental.codeMode.description":
+    "Route MCP tool calls through a confined JavaScript runtime with on-demand tool discovery instead of exposing every MCP tool directly. Saves context when many MCP tools are connected.",
   "prompt.issues.title": "Session issues",
   "prompt.mcp.openSettings": "Open in Settings",
   "prompt.mcp.provider": "{{name}} MCP",
@@ -1305,24 +1321,29 @@ export const dict = {
   "settings.agentBehaviour.editMcp.oauth.callbackPort": "Callback port",
   "settings.agentBehaviour.editMcp.oauth.clientId": "Client ID",
   "settings.agentBehaviour.editMcp.oauth.clientSecret": "Client secret",
-  "settings.agentBehaviour.editMcp.oauth.help": "Leave on Automatic unless the server requires a pre-registered client. A client secret is stored in your Kilo config file.",
+  "settings.agentBehaviour.editMcp.oauth.help":
+    "Leave on Automatic unless the server requires a pre-registered client. A client secret is stored in your Kilo config file.",
   "settings.agentBehaviour.editMcp.oauth.mode": "Mode",
   "settings.agentBehaviour.editMcp.oauth.mode.automatic": "Automatic",
   "settings.agentBehaviour.editMcp.oauth.mode.custom": "Custom client",
   "settings.agentBehaviour.editMcp.oauth.mode.disabled": "Disabled",
   "settings.agentBehaviour.editMcp.oauth.port.invalid": "Enter a port between 1 and 65535.",
   "settings.agentBehaviour.editMcp.oauth.redirectUri": "Redirect URI",
-  "settings.agentBehaviour.editMcp.oauth.redirectUri.help": "Defaults to http://127.0.0.1:19876/mcp/oauth/callback and overrides the callback port.",
+  "settings.agentBehaviour.editMcp.oauth.redirectUri.help":
+    "Defaults to http://127.0.0.1:19876/mcp/oauth/callback and overrides the callback port.",
   "settings.agentBehaviour.editMcp.oauth.redirectUri.invalid": "Enter a valid redirect URI.",
   "settings.agentBehaviour.editMcp.oauth.scope": "Scope",
   "settings.agentBehaviour.editMcp.oauth.secret.invalid": "A client secret requires a client ID.",
   "settings.agentBehaviour.mcpRemoving": "Removing…",
   "settings.agentBehaviour.mcpResetAuth": "Reset sign-in",
-  "settings.agentBehaviour.mcpResetAuth.confirm": "Clear the stored sign-in for \"{{name}}\"? You will need to sign in again.",
+  "settings.agentBehaviour.mcpResetAuth.confirm":
+    'Clear the stored sign-in for "{{name}}"? You will need to sign in again.',
   "settings.agentBehaviour.mcpResetAuth.title": "Reset MCP sign-in",
   "settings.agentBehaviour.mcpSignIn.cancel": "Cancel sign-in",
-  "settings.agentBehaviour.removeMcp.bundleConfirm": "Remove MCP server \"{{name}}\" and its companion skills? This removes both the server and every skill owned by this Marketplace installation.",
-  "settings.agentBehaviour.removeSkill.bundleConfirm": "Remove skill \"{{name}}\"? This also uninstalls the {{mcp}} MCP server and every companion skill from the same Marketplace installation.",
+  "settings.agentBehaviour.removeMcp.bundleConfirm":
+    'Remove MCP server "{{name}}" and its companion skills? This removes both the server and every skill owned by this Marketplace installation.',
+  "settings.agentBehaviour.removeSkill.bundleConfirm":
+    'Remove skill "{{name}}"? This also uninstalls the {{mcp}} MCP server and every companion skill from the same Marketplace installation.',
   "task.todos.done": "All done",
   "task.todos.title": "To-dos",
   "ui.permission.toolLabel.browserOpen": "Integrated Browser",

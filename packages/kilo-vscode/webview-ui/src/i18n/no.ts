@@ -61,12 +61,14 @@ export const dict = {
   "settings.experimental.conversationPromptHistory.description":
     "Hold promptloggen (ArrowUp/ArrowDown) adskilt for hver samtale i stedet for å dele én logg på tvers av alle samtaler.",
   "settings.experimental.claudeMigration.title": "Claude Code Migration (Experimental)",
-  "settings.experimental.claudeMigration.description": "On the next backend start, import supported global CLAUDE.md instructions, simple skills, and disabled MCP definitions. This runs once with no automatic retry; global Claude instructions and skills are then handed off to Kilo. Claude files stay unchanged; keep them if you still use Claude Code.",
+  "settings.experimental.claudeMigration.description":
+    "On the next backend start, import supported global CLAUDE.md instructions, simple skills, and disabled MCP definitions. This runs once with no automatic retry; global Claude instructions and skills are then handed off to Kilo. Claude files stay unchanged; keep them if you still use Claude Code.",
   "settings.experimental.agentManagerSplash.title": "Agent Manager-velkomstskjerm",
   "settings.experimental.agentManagerSplash.description":
     "Prøv den nye introduksjonen til Agent Manager med eksempler på arbeidsflyter. Tas i bruk umiddelbart.",
   "settings.agentBehaviour.pushFixes.title": "Push Pull Request Fixes",
-  "settings.agentBehaviour.pushFixes.description": "When you send pull request CI failures or review comments to the agent, or update a worktree from its base, ask it to commit and push so the pull request updates. Permission prompts still apply. Turn off to keep commits manual.",
+  "settings.agentBehaviour.pushFixes.description":
+    "When you send pull request CI failures or review comments to the agent, or update a worktree from its base, ask it to commit and push so the pull request updates. Permission prompts still apply. Turn off to keep commits manual.",
   "session.activity.waiting": "Venter på et svar eller en godkjenning.",
   "session.activity.scheduled": "Venter på en planlagt vekking.",
   "session.tabs.switcher.scheduled": "Planlagt",
@@ -76,9 +78,11 @@ export const dict = {
   "settings.display.preview.title": "Forhåndsvisning",
   "settings.display.preview.model": "Eksempelmodell",
   "settings.display.preview.prompt": "Fjern overflødige mellomrom fra hilsenen, og kontroller testene.",
-  "settings.display.preview.reasoning": "**Kontroller hilsenen.** Funksjonen bør gi samme hilsen for et vanlig navn og et navn med overflødige mellomrom i begge ender. Jeg beholder den eksisterende funksjonssignaturen og hilsenformatet og endrer bare hvordan navnet kommer inn i den returnerte strengen.\n\nFor en inndata som `  Ada  ` tilhører de uønskede mellomrommene inndataene, ikke hilsenmalen. Hvis man trimmer den ferdige hilsenen, vil det stå mellomrom ved siden av navnet. Trim-operasjonen må derfor skje før navnet settes inn.\n\nJeg vil sjekke strengdokumentasjonen for å bekrefte at `trim()` fjerner mellomrom i begge ender og returnerer en ny streng. Den bør la den opprinnelige inndataene være uendret. Det er ikke behov for et regulært uttrykk, en ekstra avhengighet eller en egen hjelpefunksjon for denne endringen.\n\nMellomrom inne i et navn må forbli intakte. Et navn som `Ada Lovelace` bør ikke bli `AdaLovelace`, og store og små bokstaver bør ikke endres. En tom inndata eller inndata med bare mellomrom krever ikke en ny standardhilsen som en del av denne målrettede rettelsen.\n\nEndringen kan bli i returuttrykket ved å bruke `name.trim()` der malen for tiden bruker `name`. Jeg bevarer tegnsettingen rundt og det bevisste mellomrommet etter hilsenen. Det holder diffen liten og gjør oppførselen lett å gjennomgå.\n\nTil slutt kjører jeg `bun test greeting.test.ts` og kontrollerer begge resultatene. Tilfellet med det utfylte navnet bør bekrefte at overflødige mellomrom fjernes, mens tilfellet med det vanlige navnet beskytter den eksisterende utdataene. Jeg rapporterer først endringen og testresultatene når kommandoen er fullført.",
+  "settings.display.preview.reasoning":
+    "**Kontroller hilsenen.** Funksjonen bør gi samme hilsen for et vanlig navn og et navn med overflødige mellomrom i begge ender. Jeg beholder den eksisterende funksjonssignaturen og hilsenformatet og endrer bare hvordan navnet kommer inn i den returnerte strengen.\n\nFor en inndata som `  Ada  ` tilhører de uønskede mellomrommene inndataene, ikke hilsenmalen. Hvis man trimmer den ferdige hilsenen, vil det stå mellomrom ved siden av navnet. Trim-operasjonen må derfor skje før navnet settes inn.\n\nJeg vil sjekke strengdokumentasjonen for å bekrefte at `trim()` fjerner mellomrom i begge ender og returnerer en ny streng. Den bør la den opprinnelige inndataene være uendret. Det er ikke behov for et regulært uttrykk, en ekstra avhengighet eller en egen hjelpefunksjon for denne endringen.\n\nMellomrom inne i et navn må forbli intakte. Et navn som `Ada Lovelace` bør ikke bli `AdaLovelace`, og store og små bokstaver bør ikke endres. En tom inndata eller inndata med bare mellomrom krever ikke en ny standardhilsen som en del av denne målrettede rettelsen.\n\nEndringen kan bli i returuttrykket ved å bruke `name.trim()` der malen for tiden bruker `name`. Jeg bevarer tegnsettingen rundt og det bevisste mellomrommet etter hilsenen. Det holder diffen liten og gjør oppførselen lett å gjennomgå.\n\nTil slutt kjører jeg `bun test greeting.test.ts` og kontrollerer begge resultatene. Tilfellet med det utfylte navnet bør bekrefte at overflødige mellomrom fjernes, mens tilfellet med det vanlige navnet beskytter den eksisterende utdataene. Jeg rapporterer først endringen og testresultatene når kommandoen er fullført.",
   "settings.display.preview.shell": "Kontroller hilsentesten",
-  "settings.display.preview.shellOutput": "bun test greeting.test.ts\n\n[pass] fjerner overflødige mellomrom\n[pass] bevarer et vanlig navn\n\n2 tester bestått",
+  "settings.display.preview.shellOutput":
+    "bun test greeting.test.ts\n\n[pass] fjerner overflødige mellomrom\n[pass] bevarer et vanlig navn\n\n2 tester bestått",
   "settings.display.preview.query": "Trimming av strenger",
   "settings.display.preview.result": "trim() fjerner mellomrom i begge ender av en streng.",
   "settings.display.preview.answer": "Hilsenen er oppdatert for å fjerne overflødige mellomrom. Begge testene består.",
@@ -285,6 +289,7 @@ export const dict = {
   "ui.permission.rule.removeFromAllowed": "Fjern fra tillatt-listen",
   "ui.permission.rule.addToDenied": "Legg til i blokkert-listen",
   "ui.permission.rule.removeFromDenied": "Fjern fra blokkert-listen",
+  "ui.permission.rule.fromConfig": "Styrt av en konfigurasjonsfil",
   "ui.permission.toolLabel.read": "Les",
   "ui.permission.toolLabel.edit": "Rediger",
   "ui.permission.toolLabel.write": "Skriv",
@@ -423,7 +428,8 @@ export const dict = {
   "settings.providers.subagentModel.description":
     "Standardmodell og resonneringsinnsats for task-tool-underagenter. La stå tom for å arve den kallende agentens modell.",
   "settings.models.hidePromptTraining.title": "Skjul modeller som trener på ledetekster",
-  "settings.models.hidePromptTraining.description": "Skjul modeller der leverandørene kan bruke ledetekstene dine til trening.",
+  "settings.models.hidePromptTraining.description":
+    "Skjul modeller der leverandørene kan bruke ledetekstene dine til trening.",
   "settings.providers.modeModels": "Modell per modus",
   "settings.providers.modeModels.description":
     "Overstyr standardmodellen for bestemte moduser. Hvis ikke angitt, brukes den globale standardmodellen.",
@@ -712,19 +718,23 @@ export const dict = {
   "settings.network.proxy.title": "Proxy",
   "settings.network.proxy.none": "Ingen proxy er konfigurert (http.proxy er tom eller proxy-støtte er slått av).",
   "settings.network.inlineCredentials": "Innbyggede påloggingsopplysninger",
-  "settings.network.inlineCredentials.description": "http.proxy-verdien inneholder påloggingsopplysninger som har forrang for påloggingsopplysningene som administreres her.",
+  "settings.network.inlineCredentials.description":
+    "http.proxy-verdien inneholder påloggingsopplysninger som har forrang for påloggingsopplysningene som administreres her.",
   "settings.network.credentials.title": "Påloggingsopplysninger",
-  "settings.network.credentials.description": "Vert, mekanisme og brukernavn for påloggingen i bruk; passordet vises aldri.",
+  "settings.network.credentials.description":
+    "Vert, mekanisme og brukernavn for påloggingen i bruk; passordet vises aldri.",
   "settings.network.credentials.none": "Ingen påloggingsopplysninger er konfigurert.",
   "settings.network.credentials.anonymous": "anonym",
   "settings.network.credentials.user": "bruker: {{user}}",
   "settings.network.credentials.session": "kun økt",
   "settings.network.credentials.stored": "lagret i OS-nøklering",
   "settings.network.remember.title": "Husk påloggingsopplysninger",
-  "settings.network.remember.description": "Lagre proxy-påloggingsopplysningene sikkert i OS-nøkleringen. Avmerket holder dem bare for dette øktet.",
+  "settings.network.remember.description":
+    "Lagre proxy-påloggingsopplysningene sikkert i OS-nøkleringen. Avmerket holder dem bare for dette øktet.",
   "settings.network.set": "Angi",
   "settings.network.clear": "Rydd",
-  "settings.network.note": "Kun Basic-autentisering. Digest-, NTLM- og Kerberos-proxy støttes ennå ikke — kjør en ekstern lokal forwarder og pek http.proxy mot den.",
+  "settings.network.note":
+    "Kun Basic-autentisering. Digest-, NTLM- og Kerberos-proxy støttes ennå ikke — kjør en ekstern lokal forwarder og pek http.proxy mot den.",
 
   "common.add": "Legg til",
 
@@ -1260,29 +1270,39 @@ export const dict = {
   "migration.roo.empty": "No Roo Code sessions found.",
   "prompt.paste.expand": "Click to expand pasted text",
   "prompt.action.autoApprove.sandboxExcluded": "Sandbox escalation prompts are always excluded.",
-  "prompt.action.sandbox.description.escalation": "Permission rules and auto-approve apply inside the sandbox. Commands that must leave it always ask.",
+  "prompt.action.sandbox.description.escalation":
+    "Permission rules and auto-approve apply inside the sandbox. Commands that must leave it always ask.",
   "settings.agentBehaviour.sharedAgentBoard.title": "Kilo Swarm",
-  "settings.agentBehaviour.sharedAgentBoard.description": "Share a board between a main session and its task subagents, including nested subagents. Use it for parallel solution attempts or complementary work, not every task.",
-  "settings.models.speechToText.disabledDescription": "No transcription source is configured. Enter an OpenAI-compatible transcription base URL and API key above to use voice input.",
-  "settings.models.speechToText.remoteDescription": "Voice input is unavailable in remote windows. Open Kilo in a local window to use the microphone.",
+  "settings.agentBehaviour.sharedAgentBoard.description":
+    "Share a board between a main session and its task subagents, including nested subagents. Use it for parallel solution attempts or complementary work, not every task.",
+  "settings.models.speechToText.disabledDescription":
+    "No transcription source is configured. Enter an OpenAI-compatible transcription base URL and API key above to use voice input.",
+  "settings.models.speechToText.remoteDescription":
+    "Voice input is unavailable in remote windows. Open Kilo in a local window to use the microphone.",
   "settings.models.speechToTextModel.title": "Speech to Text Model",
-  "settings.models.speechToTextModel.description": "Transcription model used by the local Kilo backend. Leave empty to use the default model.",
-  "settings.models.speechToTextModel.customDescription": "Model ID sent to your custom transcription endpoint, for example whisper-1. Voice input is unavailable until you set one.",
+  "settings.models.speechToTextModel.description":
+    "Transcription model used by the local Kilo backend. Leave empty to use the default model.",
+  "settings.models.speechToTextModel.customDescription":
+    "Model ID sent to your custom transcription endpoint, for example whisper-1. Voice input is unavailable until you set one.",
   "settings.models.speechToTextModel.customPlaceholder": "whisper-1",
   "settings.models.speechToTextBaseUrl.title": "Speech to Text Base URL",
-  "settings.models.speechToTextBaseUrl.description": "Use an OpenAI-compatible transcription API instead of the local backend. Models are read from /models and audio is sent to /audio/transcriptions. Leave empty to use the local backend.",
+  "settings.models.speechToTextBaseUrl.description":
+    "Use an OpenAI-compatible transcription API instead of the local backend. Models are read from /models and audio is sent to /audio/transcriptions. Leave empty to use the local backend.",
   "settings.models.speechToTextBaseUrl.placeholder": "https://api.openai.com/v1",
   "settings.models.speechToTextApiKey.title": "Speech to Text API Key",
-  "settings.models.speechToTextApiKey.description": "Bearer token sent to the custom transcription base URL. Stored in your Kilo config file.",
+  "settings.models.speechToTextApiKey.description":
+    "Bearer token sent to the custom transcription base URL. Stored in your Kilo config file.",
   "settings.models.speechToTextApiKey.placeholder": "sk-...",
   "settings.experimental.browserAutomation.title": "Integrated Browser",
   "settings.experimental.browserAutomation.description":
     "Vis forhåndsvisninger av lokale applikasjoner i Agent Manager, og gjør verktøyet browser_open tilgjengelig for Agent Manager-økter.",
   "settings.experimental.browserAutomation.systemChrome.title": "Use System Chrome",
-  "settings.experimental.browserAutomation.systemChrome.description": "Use installed Google Chrome for the Integrated Browser. Disable only when a compatible Playwright Chromium browser is already installed.",
+  "settings.experimental.browserAutomation.systemChrome.description":
+    "Use installed Google Chrome for the Integrated Browser. Disable only when a compatible Playwright Chromium browser is already installed.",
   "settings.context.compactionModel.hint": "To choose which model is used for compaction, see the Models settings.",
   "settings.display.reasoningDisplay.title": "Reasoning Blocks",
-  "settings.display.reasoningDisplay.description": "Choose how reasoning blocks start. Expanded shows the full text, Preview caps it to a short scrolling preview, and Headline shows only the title and streaming indicator until you open it.",
+  "settings.display.reasoningDisplay.description":
+    "Choose how reasoning blocks start. Expanded shows the full text, Preview caps it to a short scrolling preview, and Headline shows only the title and streaming indicator until you open it.",
   "settings.providers.action.changeApiKey": "Change API key",
   "ui.permission.feedbackHint": "Enter to reject, Esc to cancel",
   "ui.permission.feedbackPlaceholder": "Tell Kilo what to do differently",
@@ -1293,9 +1313,11 @@ export const dict = {
   "diffViewer.comment.sendToGithub": "Send to GitHub #{{number}}",
   "diffViewer.comment.sendToKilo": "Send to Kilo",
   "diffViewer.comment.unavailable": "This line is not available in the current pull request snapshot.",
-  "notification.permission.descriptionSandboxEscalation": "This runs the whole command with filesystem and network restrictions removed, for this command only. Git must write to .git, which is read-only in the sandbox and outside the worktree in a linked worktree. Bash allow rules and auto-approve never approve this prompt automatically.",
+  "notification.permission.descriptionSandboxEscalation":
+    "This runs the whole command with filesystem and network restrictions removed, for this command only. Git must write to .git, which is read-only in the sandbox and outside the worktree in a linked worktree. Bash allow rules and auto-approve never approve this prompt automatically.",
   "settings.experimental.codeMode.title": "Programmatic Tool Calling",
-  "settings.experimental.codeMode.description": "Route MCP tool calls through a confined JavaScript runtime with on-demand tool discovery instead of exposing every MCP tool directly. Saves context when many MCP tools are connected.",
+  "settings.experimental.codeMode.description":
+    "Route MCP tool calls through a confined JavaScript runtime with on-demand tool discovery instead of exposing every MCP tool directly. Saves context when many MCP tools are connected.",
   "prompt.issues.title": "Sesjonsproblemer",
   "prompt.mcp.openSettings": "Åpne i Innstillinger",
   "prompt.mcp.provider": "{{name}} MCP",
@@ -1304,24 +1326,29 @@ export const dict = {
   "settings.agentBehaviour.editMcp.oauth.callbackPort": "Callback-port",
   "settings.agentBehaviour.editMcp.oauth.clientId": "Klient-ID",
   "settings.agentBehaviour.editMcp.oauth.clientSecret": "Klienthemmelighet",
-  "settings.agentBehaviour.editMcp.oauth.help": "La stå på Automatisk med mindre serveren krever en forhåndsregistrert klient. En klienthemmelighet lagres i Kilo-konfigurasjonsfilen din.",
+  "settings.agentBehaviour.editMcp.oauth.help":
+    "La stå på Automatisk med mindre serveren krever en forhåndsregistrert klient. En klienthemmelighet lagres i Kilo-konfigurasjonsfilen din.",
   "settings.agentBehaviour.editMcp.oauth.mode": "Modus",
   "settings.agentBehaviour.editMcp.oauth.mode.automatic": "Automatisk",
   "settings.agentBehaviour.editMcp.oauth.mode.custom": "Egendefinert klient",
   "settings.agentBehaviour.editMcp.oauth.mode.disabled": "Deaktivert",
   "settings.agentBehaviour.editMcp.oauth.port.invalid": "Angi en port mellom 1 og 65535.",
   "settings.agentBehaviour.editMcp.oauth.redirectUri": "Omdirigerings-URI",
-  "settings.agentBehaviour.editMcp.oauth.redirectUri.help": "Standard er http://127.0.0.1:19876/mcp/oauth/callback og overstyrer callback-porten.",
+  "settings.agentBehaviour.editMcp.oauth.redirectUri.help":
+    "Standard er http://127.0.0.1:19876/mcp/oauth/callback og overstyrer callback-porten.",
   "settings.agentBehaviour.editMcp.oauth.redirectUri.invalid": "Angi en gyldig omdirigerings-URI.",
   "settings.agentBehaviour.editMcp.oauth.scope": "Omfang",
   "settings.agentBehaviour.editMcp.oauth.secret.invalid": "En klienthemmelighet krever en klient-ID.",
   "settings.agentBehaviour.mcpRemoving": "Fjerner…",
   "settings.agentBehaviour.mcpResetAuth": "Nullstill innlogging",
-  "settings.agentBehaviour.mcpResetAuth.confirm": "Fjerne den lagrede innloggingen for \"{{name}}\"? Du må logge inn på nytt.",
+  "settings.agentBehaviour.mcpResetAuth.confirm":
+    'Fjerne den lagrede innloggingen for "{{name}}"? Du må logge inn på nytt.',
   "settings.agentBehaviour.mcpResetAuth.title": "Nullstill MCP-innlogging",
   "settings.agentBehaviour.mcpSignIn.cancel": "Avbryt innlogging",
-  "settings.agentBehaviour.removeMcp.bundleConfirm": "Fjerne MCP-serveren \"{{name}}\" og tilhørende ferdigheter? Dette fjerner både serveren og alle ferdigheter som eies av denne Marketplace-installasjonen.",
-  "settings.agentBehaviour.removeSkill.bundleConfirm": "Fjerne ferdigheten \"{{name}}\"? Dette avinstallerer også {{mcp}} MCP-serveren og alle tilhørende ferdigheter fra samme Marketplace-installasjon.",
+  "settings.agentBehaviour.removeMcp.bundleConfirm":
+    'Fjerne MCP-serveren "{{name}}" og tilhørende ferdigheter? Dette fjerner både serveren og alle ferdigheter som eies av denne Marketplace-installasjonen.',
+  "settings.agentBehaviour.removeSkill.bundleConfirm":
+    'Fjerne ferdigheten "{{name}}"? Dette avinstallerer også {{mcp}} MCP-serveren og alle tilhørende ferdigheter fra samme Marketplace-installasjon.',
   "task.todos.done": "Alt ferdig",
   "task.todos.title": "Oppgaver",
   "settings.experimental.browserLinks.title": "Åpne lenker i",

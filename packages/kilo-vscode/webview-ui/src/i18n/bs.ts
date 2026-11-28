@@ -1,4 +1,3 @@
-
 export const anacondaDesktopDict = {
   "provider.anaconda.title.connect": "Poveži Anaconda Desktop",
   "provider.anaconda.title.manage": "Upravljaj Anaconda Desktopom",
@@ -58,12 +57,14 @@ export const dict = {
   "settings.experimental.conversationPromptHistory.description":
     "Čuvajte historiju upita (ArrowUp/ArrowDown) zasebno za svaki razgovor umjesto da dijelite jednu historiju među svim razgovorima.",
   "settings.experimental.claudeMigration.title": "Claude Code Migration (Experimental)",
-  "settings.experimental.claudeMigration.description": "On the next backend start, import supported global CLAUDE.md instructions, simple skills, and disabled MCP definitions. This runs once with no automatic retry; global Claude instructions and skills are then handed off to Kilo. Claude files stay unchanged; keep them if you still use Claude Code.",
+  "settings.experimental.claudeMigration.description":
+    "On the next backend start, import supported global CLAUDE.md instructions, simple skills, and disabled MCP definitions. This runs once with no automatic retry; global Claude instructions and skills are then handed off to Kilo. Claude files stay unchanged; keep them if you still use Claude Code.",
   "settings.experimental.agentManagerSplash.title": "Početni ekran Agent Managera",
   "settings.experimental.agentManagerSplash.description":
     "Isprobajte novi uvod u Agent Manager s primjerima radnih tokova. Primjenjuje se odmah.",
   "settings.agentBehaviour.pushFixes.title": "Push Pull Request Fixes",
-  "settings.agentBehaviour.pushFixes.description": "When you send pull request CI failures or review comments to the agent, or update a worktree from its base, ask it to commit and push so the pull request updates. Permission prompts still apply. Turn off to keep commits manual.",
+  "settings.agentBehaviour.pushFixes.description":
+    "When you send pull request CI failures or review comments to the agent, or update a worktree from its base, ask it to commit and push so the pull request updates. Permission prompts still apply. Turn off to keep commits manual.",
   "session.activity.waiting": "Čeka se odgovor ili odobrenje.",
   "session.activity.scheduled": "Čeka se zakazano buđenje.",
   "session.tabs.switcher.scheduled": "Zakazano",
@@ -73,9 +74,11 @@ export const dict = {
   "settings.display.preview.title": "Pregled",
   "settings.display.preview.model": "Primjer modela",
   "settings.display.preview.prompt": "Uklonite dodatne razmake iz pozdrava i provjerite testove.",
-  "settings.display.preview.reasoning": "**Provjerite pozdrav.** Funkcija bi trebalo da proizvede isti pozdrav za obično ime i ime sa dodatnim razmacima na oba kraja. Zadržat ću postojeći potpis funkcije i format pozdrava, a promijeniti samo način na koji ime ulazi u vraćeni string.\n\nZa unos kao što je `  Ada  `, neželjeni razmaci pripadaju unosu, a ne predlošku pozdrava. Podrezivanje dovršenog pozdrava ostavilo bi razmake pored imena. Operacija podrezivanja zato mora da se dogodi prije nego što se ime umetne.\n\nProvjerit ću dokumentaciju o stringovima da potvrdim da `trim()` uklanja razmake sa oba kraja i vraća novi string. Trebalo bi da ostavi originalni unos nepromijenjenim. Za ovu promjenu nije potreban regularni izraz, dodatna zavisnost ni zasebna pomoćna funkcija.\n\nRazmaci unutar imena moraju ostati netaknuti. Ime kao što je `Ada Lovelace` ne bi trebalo da postane `AdaLovelace`, a velika i mala slova ne bi trebalo da se mijenjaju. Prazan unos ili unos koji sadrži samo razmake ne zahtijeva novi zadani pozdrav u okviru ove ciljane ispravke.\n\nPromjena može ostati u izrazu za vraćanje korištenjem `name.trim()` tamo gdje predložak trenutno koristi `name`. Zadržat ću okolnu interpunkciju i namjerni razmak nakon pozdrava. To čuva mali diff i olakšava provjeru ponašanja.\n\nNa kraju ću pokrenuti `bun test greeting.test.ts` i provjeriti oba rezultata. Slučaj sa dopunjenim imenom trebalo bi da potvrdi da se dodatni razmaci uklanjaju, dok slučaj sa običnim imenom štiti postojeći izlaz. Promjenu i rezultate testova prijavit ću tek nakon što se naredba završi.",
+  "settings.display.preview.reasoning":
+    "**Provjerite pozdrav.** Funkcija bi trebalo da proizvede isti pozdrav za obično ime i ime sa dodatnim razmacima na oba kraja. Zadržat ću postojeći potpis funkcije i format pozdrava, a promijeniti samo način na koji ime ulazi u vraćeni string.\n\nZa unos kao što je `  Ada  `, neželjeni razmaci pripadaju unosu, a ne predlošku pozdrava. Podrezivanje dovršenog pozdrava ostavilo bi razmake pored imena. Operacija podrezivanja zato mora da se dogodi prije nego što se ime umetne.\n\nProvjerit ću dokumentaciju o stringovima da potvrdim da `trim()` uklanja razmake sa oba kraja i vraća novi string. Trebalo bi da ostavi originalni unos nepromijenjenim. Za ovu promjenu nije potreban regularni izraz, dodatna zavisnost ni zasebna pomoćna funkcija.\n\nRazmaci unutar imena moraju ostati netaknuti. Ime kao što je `Ada Lovelace` ne bi trebalo da postane `AdaLovelace`, a velika i mala slova ne bi trebalo da se mijenjaju. Prazan unos ili unos koji sadrži samo razmake ne zahtijeva novi zadani pozdrav u okviru ove ciljane ispravke.\n\nPromjena može ostati u izrazu za vraćanje korištenjem `name.trim()` tamo gdje predložak trenutno koristi `name`. Zadržat ću okolnu interpunkciju i namjerni razmak nakon pozdrava. To čuva mali diff i olakšava provjeru ponašanja.\n\nNa kraju ću pokrenuti `bun test greeting.test.ts` i provjeriti oba rezultata. Slučaj sa dopunjenim imenom trebalo bi da potvrdi da se dodatni razmaci uklanjaju, dok slučaj sa običnim imenom štiti postojeći izlaz. Promjenu i rezultate testova prijavit ću tek nakon što se naredba završi.",
   "settings.display.preview.shell": "Provjerite test pozdrava",
-  "settings.display.preview.shellOutput": "bun test greeting.test.ts\n\n[pass] uklanja dodatne razmake\n[pass] čuva obično ime\n\n2 testa prošla",
+  "settings.display.preview.shellOutput":
+    "bun test greeting.test.ts\n\n[pass] uklanja dodatne razmake\n[pass] čuva obično ime\n\n2 testa prošla",
   "settings.display.preview.query": "Podrezivanje stringova",
   "settings.display.preview.result": "trim() uklanja razmake sa oba kraja stringa.",
   "settings.display.preview.answer": "Pozdrav je ažuriran da uklanja dodatne razmake. Oba testa prolaze.",
@@ -279,6 +282,7 @@ export const dict = {
   "ui.permission.rule.removeFromAllowed": "Ukloni sa liste dozvoljenih",
   "ui.permission.rule.addToDenied": "Dodaj na listu odbijenih",
   "ui.permission.rule.removeFromDenied": "Ukloni sa liste odbijenih",
+  "ui.permission.rule.fromConfig": "Upravlja se konfiguracijskom datotekom",
   "ui.permission.toolLabel.read": "Čitaj",
   "ui.permission.toolLabel.edit": "Uredi",
   "ui.permission.toolLabel.write": "Piši",
@@ -457,7 +461,8 @@ export const dict = {
   "settings.providers.subagentModel.description":
     "Zadani model i napor zaključivanja za podagente task-tool-a. Ostavite nepodešeno da naslijedi model pozivnog agenta.",
   "settings.models.hidePromptTraining.title": "Sakrij modele koji treniraju na promptovima",
-  "settings.models.hidePromptTraining.description": "Sakrij modele čiji pružaoci mogu koristiti vaše promptove za treniranje.",
+  "settings.models.hidePromptTraining.description":
+    "Sakrij modele čiji pružaoci mogu koristiti vaše promptove za treniranje.",
   "settings.providers.modeModels": "Model po režimu",
   "settings.providers.modeModels.description":
     "Zamijenite podrazumijevani model za određene režime. Ako nije postavljeno, koristi se globalni podrazumijevani model.",
@@ -748,19 +753,23 @@ export const dict = {
   "settings.network.proxy.title": "Proxy",
   "settings.network.proxy.none": "Proxy nije konfigurisan (http.proxy je prazan ili podrška za proxy je isključena).",
   "settings.network.inlineCredentials": "Ugradjene vjerodajnice",
-  "settings.network.inlineCredentials.description": "Vrijednost http.proxy sadrži vjerodajnice koje imaju prednost nad vjerodajnicama koje se ovdje upravljaju.",
+  "settings.network.inlineCredentials.description":
+    "Vrijednost http.proxy sadrži vjerodajnice koje imaju prednost nad vjerodajnicama koje se ovdje upravljaju.",
   "settings.network.credentials.title": "Vjerodajnice",
-  "settings.network.credentials.description": "Host, mehanizam i korisničko ime vjerodajnica u upotrebi; lozinka se nikada ne prikazuje.",
+  "settings.network.credentials.description":
+    "Host, mehanizam i korisničko ime vjerodajnica u upotrebi; lozinka se nikada ne prikazuje.",
   "settings.network.credentials.none": "Nema konfigurisanih vjerodajnica.",
   "settings.network.credentials.anonymous": "anoniman",
   "settings.network.credentials.user": "korisnik: {{user}}",
   "settings.network.credentials.session": "samo sesija",
   "settings.network.credentials.stored": "sačuvano u OS keychainu",
   "settings.network.remember.title": "Zapamti vjerodajnice",
-  "settings.network.remember.description": "Sigurno čuva proxy vjerodajnice u OS keychainu. Ako nije označeno, one ostaju samo za ovu sesiju.",
+  "settings.network.remember.description":
+    "Sigurno čuva proxy vjerodajnice u OS keychainu. Ako nije označeno, one ostaju samo za ovu sesiju.",
   "settings.network.set": "Postavi",
   "settings.network.clear": "Očisti",
-  "settings.network.note": "Samo Basic autentifikacija. Digest, NTLM i Kerberos proxyji još nisu podržani — pokrenite eksterni lokalni forwarder i usmjerite http.proxy na njega.",
+  "settings.network.note":
+    "Samo Basic autentifikacija. Digest, NTLM i Kerberos proxyji još nisu podržani — pokrenite eksterni lokalni forwarder i usmjerite http.proxy na njega.",
 
   "common.add": "Dodaj",
 
@@ -957,7 +966,8 @@ export const dict = {
   "settings.autoApprove.tool.task":
     "Pokretanje pod-agenata. Omogućava pokretanje specijalizovanih pod-agenata za određene zadatke.",
   "settings.autoApprove.tool.skill":
-    "Učitavanje vještina. Omogućava učitavanje unaprijed definisanih vještina po imenu.",  "settings.autoApprove.tool.todoreadwrite":
+    "Učitavanje vještina. Omogućava učitavanje unaprijed definisanih vještina po imenu.",
+  "settings.autoApprove.tool.todoreadwrite":
     "Upravljanje listom zadataka. Dozvoljava čitanje i ažuriranje interne liste zadataka.",
   "settings.autoApprove.tool.webfetch": "Preuzimanje URL-a. Omogućava preuzimanje sadržaja sa određenog URL-a.",
   "settings.autoApprove.tool.external_directory":
@@ -1270,29 +1280,39 @@ export const dict = {
   "migration.roo.empty": "No Roo Code sessions found.",
   "prompt.paste.expand": "Click to expand pasted text",
   "prompt.action.autoApprove.sandboxExcluded": "Sandbox escalation prompts are always excluded.",
-  "prompt.action.sandbox.description.escalation": "Permission rules and auto-approve apply inside the sandbox. Commands that must leave it always ask.",
+  "prompt.action.sandbox.description.escalation":
+    "Permission rules and auto-approve apply inside the sandbox. Commands that must leave it always ask.",
   "settings.agentBehaviour.sharedAgentBoard.title": "Kilo Swarm",
-  "settings.agentBehaviour.sharedAgentBoard.description": "Share a board between a main session and its task subagents, including nested subagents. Use it for parallel solution attempts or complementary work, not every task.",
-  "settings.models.speechToText.disabledDescription": "No transcription source is configured. Enter an OpenAI-compatible transcription base URL and API key above to use voice input.",
-  "settings.models.speechToText.remoteDescription": "Voice input is unavailable in remote windows. Open Kilo in a local window to use the microphone.",
+  "settings.agentBehaviour.sharedAgentBoard.description":
+    "Share a board between a main session and its task subagents, including nested subagents. Use it for parallel solution attempts or complementary work, not every task.",
+  "settings.models.speechToText.disabledDescription":
+    "No transcription source is configured. Enter an OpenAI-compatible transcription base URL and API key above to use voice input.",
+  "settings.models.speechToText.remoteDescription":
+    "Voice input is unavailable in remote windows. Open Kilo in a local window to use the microphone.",
   "settings.models.speechToTextModel.title": "Speech to Text Model",
-  "settings.models.speechToTextModel.description": "Transcription model used by the local Kilo backend. Leave empty to use the default model.",
-  "settings.models.speechToTextModel.customDescription": "Model ID sent to your custom transcription endpoint, for example whisper-1. Voice input is unavailable until you set one.",
+  "settings.models.speechToTextModel.description":
+    "Transcription model used by the local Kilo backend. Leave empty to use the default model.",
+  "settings.models.speechToTextModel.customDescription":
+    "Model ID sent to your custom transcription endpoint, for example whisper-1. Voice input is unavailable until you set one.",
   "settings.models.speechToTextModel.customPlaceholder": "whisper-1",
   "settings.models.speechToTextBaseUrl.title": "Speech to Text Base URL",
-  "settings.models.speechToTextBaseUrl.description": "Use an OpenAI-compatible transcription API instead of the local backend. Models are read from /models and audio is sent to /audio/transcriptions. Leave empty to use the local backend.",
+  "settings.models.speechToTextBaseUrl.description":
+    "Use an OpenAI-compatible transcription API instead of the local backend. Models are read from /models and audio is sent to /audio/transcriptions. Leave empty to use the local backend.",
   "settings.models.speechToTextBaseUrl.placeholder": "https://api.openai.com/v1",
   "settings.models.speechToTextApiKey.title": "Speech to Text API Key",
-  "settings.models.speechToTextApiKey.description": "Bearer token sent to the custom transcription base URL. Stored in your Kilo config file.",
+  "settings.models.speechToTextApiKey.description":
+    "Bearer token sent to the custom transcription base URL. Stored in your Kilo config file.",
   "settings.models.speechToTextApiKey.placeholder": "sk-...",
   "settings.experimental.browserAutomation.title": "Integrated Browser",
   "settings.experimental.browserAutomation.description":
     "Prikažite preglede lokalnih aplikacija u Agent Manageru i omogućite alat browser_open sesijama Agent Managera.",
   "settings.experimental.browserAutomation.systemChrome.title": "Use System Chrome",
-  "settings.experimental.browserAutomation.systemChrome.description": "Use installed Google Chrome for the Integrated Browser. Disable only when a compatible Playwright Chromium browser is already installed.",
+  "settings.experimental.browserAutomation.systemChrome.description":
+    "Use installed Google Chrome for the Integrated Browser. Disable only when a compatible Playwright Chromium browser is already installed.",
   "settings.context.compactionModel.hint": "To choose which model is used for compaction, see the Models settings.",
   "settings.display.reasoningDisplay.title": "Reasoning Blocks",
-  "settings.display.reasoningDisplay.description": "Choose how reasoning blocks start. Expanded shows the full text, Preview caps it to a short scrolling preview, and Headline shows only the title and streaming indicator until you open it.",
+  "settings.display.reasoningDisplay.description":
+    "Choose how reasoning blocks start. Expanded shows the full text, Preview caps it to a short scrolling preview, and Headline shows only the title and streaming indicator until you open it.",
   "settings.providers.action.changeApiKey": "Change API key",
   "ui.permission.feedbackHint": "Enter to reject, Esc to cancel",
   "ui.permission.feedbackPlaceholder": "Tell Kilo what to do differently",
@@ -1303,9 +1323,11 @@ export const dict = {
   "diffViewer.comment.sendToGithub": "Send to GitHub #{{number}}",
   "diffViewer.comment.sendToKilo": "Send to Kilo",
   "diffViewer.comment.unavailable": "This line is not available in the current pull request snapshot.",
-  "notification.permission.descriptionSandboxEscalation": "This runs the whole command with filesystem and network restrictions removed, for this command only. Git must write to .git, which is read-only in the sandbox and outside the worktree in a linked worktree. Bash allow rules and auto-approve never approve this prompt automatically.",
+  "notification.permission.descriptionSandboxEscalation":
+    "This runs the whole command with filesystem and network restrictions removed, for this command only. Git must write to .git, which is read-only in the sandbox and outside the worktree in a linked worktree. Bash allow rules and auto-approve never approve this prompt automatically.",
   "settings.experimental.codeMode.title": "Programmatic Tool Calling",
-  "settings.experimental.codeMode.description": "Route MCP tool calls through a confined JavaScript runtime with on-demand tool discovery instead of exposing every MCP tool directly. Saves context when many MCP tools are connected.",
+  "settings.experimental.codeMode.description":
+    "Route MCP tool calls through a confined JavaScript runtime with on-demand tool discovery instead of exposing every MCP tool directly. Saves context when many MCP tools are connected.",
   "prompt.issues.title": "Problemi sesije",
   "prompt.mcp.openSettings": "Otvori u Postavkama",
   "prompt.mcp.provider": "MCP {{name}}",
@@ -1314,24 +1336,29 @@ export const dict = {
   "settings.agentBehaviour.editMcp.oauth.callbackPort": "Povratni port",
   "settings.agentBehaviour.editMcp.oauth.clientId": "ID klijenta",
   "settings.agentBehaviour.editMcp.oauth.clientSecret": "Tajni klijent",
-  "settings.agentBehaviour.editMcp.oauth.help": "Ostavite na Automatski osim ako server ne zahtijeva prethodno registrovanog klijenta. Tajni klijent se čuva u vašoj Kilo konfiguracionoj datoteci.",
+  "settings.agentBehaviour.editMcp.oauth.help":
+    "Ostavite na Automatski osim ako server ne zahtijeva prethodno registrovanog klijenta. Tajni klijent se čuva u vašoj Kilo konfiguracionoj datoteci.",
   "settings.agentBehaviour.editMcp.oauth.mode": "Način rada",
   "settings.agentBehaviour.editMcp.oauth.mode.automatic": "Automatski",
   "settings.agentBehaviour.editMcp.oauth.mode.custom": "Prilagođeni klijent",
   "settings.agentBehaviour.editMcp.oauth.mode.disabled": "Onemogućeno",
   "settings.agentBehaviour.editMcp.oauth.port.invalid": "Unesite port između 1 i 65535.",
   "settings.agentBehaviour.editMcp.oauth.redirectUri": "URI preusmjeravanja",
-  "settings.agentBehaviour.editMcp.oauth.redirectUri.help": "Zadano je http://127.0.0.1:19876/mcp/oauth/callback i poništava povratni port.",
+  "settings.agentBehaviour.editMcp.oauth.redirectUri.help":
+    "Zadano je http://127.0.0.1:19876/mcp/oauth/callback i poništava povratni port.",
   "settings.agentBehaviour.editMcp.oauth.redirectUri.invalid": "Unesite važeći URI preusmjeravanja.",
   "settings.agentBehaviour.editMcp.oauth.scope": "Opseg",
   "settings.agentBehaviour.editMcp.oauth.secret.invalid": "Tajni klijent zahtijeva ID klijenta.",
   "settings.agentBehaviour.mcpRemoving": "Uklanjanje…",
   "settings.agentBehaviour.mcpResetAuth": "Resetuj prijavu",
-  "settings.agentBehaviour.mcpResetAuth.confirm": "Ukloniti sačuvanu prijavu za \"{{name}}\"? Morat ćete se ponovo prijaviti.",
+  "settings.agentBehaviour.mcpResetAuth.confirm":
+    'Ukloniti sačuvanu prijavu za "{{name}}"? Morat ćete se ponovo prijaviti.',
   "settings.agentBehaviour.mcpResetAuth.title": "Resetuj MCP prijavu",
   "settings.agentBehaviour.mcpSignIn.cancel": "Otkaži prijavu",
-  "settings.agentBehaviour.removeMcp.bundleConfirm": "Ukloniti MCP server \"{{name}}\" i njegove pratećeg vještine? Ovo uklanja server i svaku vještinu koja pripada ovoj instalaciji sa Marketplace-a.",
-  "settings.agentBehaviour.removeSkill.bundleConfirm": "Ukloniti vještinu \"{{name}}\"? Ovo će također deinstalirati MCP server {{mcp}} i svaku pratećeg vještinu iz iste instalacije sa Marketplace-a.",
+  "settings.agentBehaviour.removeMcp.bundleConfirm":
+    'Ukloniti MCP server "{{name}}" i njegove pratećeg vještine? Ovo uklanja server i svaku vještinu koja pripada ovoj instalaciji sa Marketplace-a.',
+  "settings.agentBehaviour.removeSkill.bundleConfirm":
+    'Ukloniti vještinu "{{name}}"? Ovo će također deinstalirati MCP server {{mcp}} i svaku pratećeg vještinu iz iste instalacije sa Marketplace-a.',
   "task.todos.done": "Sve završeno",
   "task.todos.title": "Zadaci",
   "settings.experimental.browserLinks.title": "Otvori linkove u",

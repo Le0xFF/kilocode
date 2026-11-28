@@ -2293,6 +2293,7 @@ export const SessionProvider: ParentComponent = (props) => {
     response: "once" | "always" | "reject",
     approvedAlways: string[],
     deniedAlways: string[],
+    removedAlways: string[],
     feedback?: string,
   ): boolean {
     // The rendered request must still exist in this provider. Never fall back to
@@ -2302,10 +2303,8 @@ export const SessionProvider: ParentComponent = (props) => {
     if (isTerminalPermission(permissionId, permission.sessionID)) return false
     if (respondingPermissions().has(permissionId)) return false
 
-    // Mark as responding so the UI disables the buttons.
-    // The permission is removed when the server confirms via permission.replied SSE.
+    // Disable the buttons until the server confirms via the permission.replied event.
     setRespondingPermissions((prev) => new Set(prev).add(permissionId))
-
     const message = feedback?.trim()
     vscode.postMessage({
       type: "permissionResponse",
@@ -2314,6 +2313,7 @@ export const SessionProvider: ParentComponent = (props) => {
       response,
       approvedAlways,
       deniedAlways,
+      removedAlways,
       ...(message ? { feedback: message } : {}),
     })
     return true
@@ -2436,7 +2436,6 @@ export const SessionProvider: ParentComponent = (props) => {
   // selection time. Replayed by the reconnect effect below.
   let deferredFetch: { id: string; focus: boolean } | undefined
 
-
   function selectSession(id: string, options: { focus?: boolean; scrollToBottom?: boolean } = {}) {
     if (id.startsWith("cloud:")) {
       console.warn("[Kilo New] Cannot select cloud preview session via selectSession")
@@ -2444,7 +2443,7 @@ export const SessionProvider: ParentComponent = (props) => {
     }
     // Always reassign: a later plain selection must clear a request that
     // MessageList never got to consume, or it would fire on a future switch.
-     setScrollBottomID(options.scrollToBottom ? id : undefined)
+    setScrollBottomID(options.scrollToBottom ? id : undefined)
     releasedTranscripts.delete(id)
     const ready = loaded().has(id)
     batch(() => {
@@ -2668,8 +2667,7 @@ export const SessionProvider: ParentComponent = (props) => {
   }
 
   const sessions = createMemo(() =>
-    Object.values(store.sessions)
-      .sort((a, b) => new Date(b.updatedAt).getTime() - new Date(a.updatedAt).getTime()),
+    Object.values(store.sessions).sort((a, b) => new Date(b.updatedAt).getTime() - new Date(a.updatedAt).getTime()),
   )
 
   /**
