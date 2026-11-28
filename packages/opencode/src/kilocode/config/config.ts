@@ -355,7 +355,7 @@ export namespace KilocodeConfig {
 
     // Load Kilocode custom modes
     try {
-      const migration = await ModesMigrator.migrate({ projectDir: input.projectDir })
+      const migration = await ModesMigrator.migrate({ projectDir: input.projectDir, mcpAvailable: false })
       if (Object.keys(migration.agents).length > 0) {
         result = input.merge(result, { agent: migration.agents })
         log.debug("loaded kilocode custom modes", {
@@ -403,7 +403,7 @@ export namespace KilocodeConfig {
 
     // Load Kilocode MCP servers (skip global VSCode extension paths unless running in an editor or Console daemon)
     const skipGlobal = process.env["KILO_PLATFORM"] !== "vscode" && process.env["KILOCODE_FEATURE"] !== "daemon"
-    const mcp = await McpMigrator.loadMcpConfig(input.projectDir, skipGlobal)
+    const { mcp } = await McpMigrator.loadMcpConfig(input.projectDir, skipGlobal)
     if (Object.keys(mcp).length > 0) {
       result = input.merge(result, { mcp })
     }

@@ -5317,7 +5317,7 @@
             }
           }
         },
-        "description": "Save approved/denied always-rules for a pending permission request.",
+        "description": "Save approved/denied always-rules for a pending permission request, and delete the rules named in removedAlways.",
         "summary": "Save always-allow/deny permission rules",
         "requestBody": {
           "content": {
@@ -5332,6 +5332,12 @@
                     }
                   },
                   "deniedAlways": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "removedAlways": {
                     "type": "array",
                     "items": {
                       "type": "string"
