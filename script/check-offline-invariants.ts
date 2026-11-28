@@ -13,7 +13,7 @@
  * failed. The checks are read-only — this script never writes to the tree.
  */
 
-import { existsSync, readdirSync } from "node:fs"
+import { existsSync, readdirSync, statSync } from "node:fs"
 import path from "node:path"
 import { spawnSync } from "node:child_process"
 
@@ -24,7 +24,7 @@ const abs = (rel: string) => path.join(ROOT, rel)
 const hasFile = (rel: string) => existsSync(abs(rel))
 const hasDir = (rel: string) => {
   const p = abs(rel)
-  return existsSync(p) && Bun.file(p).isDirectory()
+  return existsSync(p) && statSync(p).isDirectory()
 }
 
 const readText = async (rel: string): Promise<string | null> => {
@@ -262,7 +262,10 @@ const fail = (id: string, name: string, detail: string) => results.push({ id, na
 // ---------------------------------------------------------------------------
 {
   const dirs = ["packages/kilo-gateway", "packages/kilo-telemetry"]
-  const present = dirs.filter(hasDir)
+  // Detect the package by its manifest, not bare directory presence: gitignored
+  // node_modules/.turbo shells may linger on dev machines without re-activating
+  // the pruned package.
+  const present = dirs.filter((d) => hasFile(`${d}/package.json`))
   const liveImport = /\b(?:import\s+[^'";]*from\s*|import\s*\(\s*|require\s*\(\s*|export\s+\{[^}]*\}\s+from\s*)["']@kilocode\/kilo-gateway["']/
   const offenders: string[] = []
   for (const file of tracked.filter((f) => f.endsWith(".ts"))) {
