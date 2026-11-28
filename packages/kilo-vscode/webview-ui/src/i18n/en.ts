@@ -1177,6 +1177,9 @@ export const dict = {
   "settings.saveBar.saveAnyway": "Save anyway",
   "settings.saveBar.cancel": "Cancel",
   "settings.saveBar.saveFailed": "Couldn't save settings",
+  "settings.saveBar.dismissError": "Dismiss",
+  "settings.saveBar.unconfirmedWrite": 'The change to "{{name}}" was not confirmed by the extension host.',
+  "settings.saveBar.unconfirmedSave": "The save was not confirmed by the extension host. Try again.",
 
   "diffViewer.source.workspace.label": "Branch",
   "diffViewer.source.workspace.tooltip":

@@ -1180,6 +1180,9 @@ export const dict = {
   "settings.saveBar.cancel": "キャンセル",
   "settings.saveBar.saving": "保存中…",
   "settings.saveBar.saveFailed": "設定を保存できませんでした",
+  "settings.saveBar.dismissError": "閉じる",
+  "settings.saveBar.unconfirmedWrite": "「{{name}}」 は拡張機能ホストによって確認されませんでした。",
+  "settings.saveBar.unconfirmedSave": "保存は拡張機能ホストによって確認されませんでした。もう一度お試しください。",
   "diffViewer.source.workspace.label": "ブランチ",
   "diffViewer.source.workspace.tooltip":
     "ベースブランチと比較したこのブランチのすべての変更。未コミットのファイル（staged、unstaged、未追跡）とベースにまだ反映されていないローカルコミットを含みます。",

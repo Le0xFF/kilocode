@@ -169,6 +169,7 @@ import {
 import { stopSessionProcesses } from "./kilo-provider/background-process"
 import { sandboxDefault, sandboxSessionMetadata } from "./shared/sandbox-session"
 import { REVERT_ERROR_CODE } from "./shared/revert-error"
+import { SESSION_ROUTE_UNRESOLVED } from "./shared/session-route-error"
 import {
   buildIndexingSettingsMessage,
   validIndexingSetting,
@@ -1539,6 +1540,7 @@ export class KiloProvider implements vscode.WebviewViewProvider {
             message.projectUnset,
             message.globalBindingId,
             message.projectBindingId,
+            message.requestId,
           )
           break
         case "openSettingsTab":
@@ -1567,7 +1569,9 @@ export class KiloProvider implements vscode.WebviewViewProvider {
           await this.handleRenameSession(message.sessionID, message.title)
           break
         case "updateSetting":
-          await this.handleUpdateSetting(message.key, message.value)
+          this.handleUpdateSetting(message.key, message.value, message.writeId).catch((e) =>
+            console.error("[Kilo New] handleUpdateSetting failed:", e),
+          )
           break
         case "requestClaudeCompatSetting":
           this.sendClaudeCompatSetting()
@@ -2579,6 +2583,10 @@ export class KiloProvider implements vscode.WebviewViewProvider {
    * Handle deleting a session.
    */
   private async handleDeleteSession(sessionID: string): Promise<void> {
+    if (this.isAmbiguousSession(sessionID)) {
+      this.postAmbiguousSession(sessionID)
+      return
+    }
     if (!this.client) {
       this.postMessage({ type: "error", message: "Not connected to CLI backend" })
       return
@@ -2614,6 +2622,11 @@ export class KiloProvider implements vscode.WebviewViewProvider {
       messageID,
       ...(requestID !== undefined ? { requestID } : {}),
     }
+    if (this.isAmbiguousSession(sessionID)) {
+      this.postAmbiguousSession(sessionID)
+      this.postMessage({ ...result, success: false })
+      return
+    }
     const client = this.client
     if (!client) {
       this.postMessage({ type: "error", message: "Not connected to CLI backend", sessionID })
@@ -2642,6 +2655,10 @@ export class KiloProvider implements vscode.WebviewViewProvider {
    * Handle renaming a session.
    */
   private async handleRenameSession(sessionID: string, title: string): Promise<void> {
+    if (this.isAmbiguousSession(sessionID)) {
+      this.postAmbiguousSession(sessionID)
+      return
+    }
     try {
       const updated = await renameSession({
         client: this.client,
@@ -3933,9 +3950,14 @@ export class KiloProvider implements vscode.WebviewViewProvider {
     projectUnset: string[][] = [],
     globalBindingId?: string,
     projectBindingId?: string,
+    requestId?: string,
   ): Promise<void> {
     if (!this.client || this.connectionState !== "connected") {
-      this.postMessage({ type: "configUpdateFailed", message: "Not connected to CLI backend" })
+      this.postMessage({
+        type: "configUpdateFailed",
+        message: "Not connected to CLI backend",
+        ...(requestId !== undefined ? { requestId } : {}),
+      })
       return
     }
 
@@ -3964,7 +3986,11 @@ export class KiloProvider implements vscode.WebviewViewProvider {
         )
       : undefined
     if ((hasGlobal && !globalBinding) || (hasProject && !projectBinding)) {
-      this.postMessage({ type: "configUpdateFailed", message: "Settings changed or expired. Reload before saving." })
+      this.postMessage({
+        type: "configUpdateFailed",
+        message: "Settings changed or expired. Reload before saving.",
+        ...(requestId !== undefined ? { requestId } : {}),
+      })
       return
     }
 
@@ -4014,7 +4040,7 @@ export class KiloProvider implements vscode.WebviewViewProvider {
         if (globalBinding) this.configBindings.consume(globalBinding.id)
         if (projectBinding) this.configBindings.consume(projectBinding.id)
       }
-      this.postConfigFailure(error, completed, snapshot, dir)
+      this.postConfigFailure(error, completed, snapshot, dir, requestId)
       this.pending--
       return
     }
@@ -4063,6 +4089,7 @@ export class KiloProvider implements vscode.WebviewViewProvider {
         bindings,
         settings: this.configSettings(),
         features,
+        ...(requestId !== undefined ? { requestId } : {}),
       })
       const currentSpeech = this.speechToTextSource()
       // Re-discover the catalog only when the saved source changed, so a draft
@@ -4075,7 +4102,7 @@ export class KiloProvider implements vscode.WebviewViewProvider {
         refreshSpeech ? this.fetchAndSendSpeechToTextModels() : Promise.resolve(),
       ]).catch((error) => console.error("[Kilo New] KiloProvider: Post-config refresh failed:", error))
     } catch (error) {
-      this.postConfigFailure(error, completed, snapshot, dir)
+      this.postConfigFailure(error, completed, snapshot, dir, requestId)
     } finally {
       this.pending--
     }
@@ -4131,6 +4158,7 @@ export class KiloProvider implements vscode.WebviewViewProvider {
     completed: Array<"global" | "project"> = [],
     snapshot?: ConfigSnapshot,
     directory?: string,
+    requestId?: string,
   ): void {
     console.error("[Kilo New] KiloProvider: Failed to update config:", error)
     const bindings = snapshot && directory ? this.bindingsFor(directory, snapshot.targets) : undefined
@@ -4145,6 +4173,7 @@ export class KiloProvider implements vscode.WebviewViewProvider {
       ...(snapshot?.homeDir !== undefined ? { homeDir: snapshot.homeDir } : {}),
       projectConfig: bindings?.project ? snapshot?.targets.project.raw : undefined,
       bindings,
+      ...(requestId !== undefined ? { requestId } : {}),
     })
   }
   private async resolveSession(sessionID?: string, draftID?: string, context?: string, contextDirectory?: string) {
@@ -4310,10 +4339,9 @@ export class KiloProvider implements vscode.WebviewViewProvider {
   /** Cancel an active retry loop for a session */
   private cancelRetry(sid: string): void {
     const controller = this.retryAbortControllers.get(sid)
-    if (controller) {
-      controller.abort()
-      this.postMessage({ type: "sessionStatus", sessionID: sid, status: "idle" })
-    }
+    if (!controller || controller.signal.aborted) return
+    controller.abort()
+    this.postMessage({ type: "sessionStatus", sessionID: sid, status: "idle" })
   }
 
   private maxCostSetting(): number {
@@ -4866,6 +4894,10 @@ export class KiloProvider implements vscode.WebviewViewProvider {
   }
 
   private stopSession(sid: string, scope?: "session" | "tree"): Promise<boolean> {
+    if (this.isAmbiguousSession(sid)) {
+      this.cancelRetry(sid)
+      return Promise.resolve(false)
+    }
     this.cancelRetry(sid)
     const client = this.client
     if (!client) return Promise.resolve(false)
@@ -4902,6 +4934,11 @@ export class KiloProvider implements vscode.WebviewViewProvider {
   }
 
   private async handleAbort(sessionID?: string, scope?: "session" | "tree"): Promise<void> {
+    if (sessionID && this.isAmbiguousSession(sessionID)) {
+      this.cancelRetry(sessionID)
+      this.postAmbiguousSession(sessionID)
+      return
+    }
     const sid = sessionID || this.currentSession?.id
     if (!sid || !(await this.stopSession(sid, scope))) return
     this.mark(sid)
@@ -4909,6 +4946,10 @@ export class KiloProvider implements vscode.WebviewViewProvider {
   }
 
   private async handleRevertSession(sessionID: string, messageID: string, partID?: string): Promise<void> {
+    if (this.isAmbiguousSession(sessionID)) {
+      this.postAmbiguousSession(sessionID)
+      return
+    }
     if (!this.client) return
     const dir = this.getWorkspaceDirectory(sessionID)
     const { data, error } = await this.client.session.revert({ sessionID, messageID, partID, directory: dir })
@@ -4929,6 +4970,10 @@ export class KiloProvider implements vscode.WebviewViewProvider {
   }
 
   private async handleUnrevertSession(sessionID: string): Promise<void> {
+    if (this.isAmbiguousSession(sessionID)) {
+      this.postAmbiguousSession(sessionID)
+      return
+    }
     if (!this.client) return
     const dir = this.getWorkspaceDirectory(sessionID)
     const { data, error } = await this.client.session.unrevert({ sessionID, directory: dir })
@@ -4952,6 +4997,10 @@ export class KiloProvider implements vscode.WebviewViewProvider {
    * Handle compact (context summarization) request from the webview.
    */
   private async handleCompact(sessionID?: string, providerID?: string, modelID?: string): Promise<void> {
+    if (sessionID && this.isAmbiguousSession(sessionID)) {
+      this.postAmbiguousSession(sessionID)
+      return
+    }
     if (!this.client) {
       this.postMessage({
         type: "error",
@@ -5040,33 +5089,63 @@ export class KiloProvider implements vscode.WebviewViewProvider {
   /**
    * Handle a generic setting update from the webview.
    */
-  private async handleUpdateSetting(key: string, value: unknown): Promise<void> {
-    if (key === "maxCost") {
-      const normalized = this.setMaxCost(value)
-      await vscode.workspace
-        .getConfiguration("kilo-code.new")
-        .update("maxCost", normalized, vscode.ConfigurationTarget.Global)
-      for (const sid of this.trackedSessionIds) {
-        const oldLimit = this.activeAlerts.get(sid)
-        if (oldLimit !== undefined) {
-          this.activeAlerts.delete(sid)
-          this.postMessage({ type: "sessionCostAlertResolved", sessionID: sid, limit: oldLimit })
+  private async handleUpdateSetting(key: string, value: unknown, writeId?: string): Promise<void> {
+    // Every write answers with exactly one terminal message so the webview can
+    // reconcile optimistic state: `settingUpdated` for a stored write and
+    // `settingUpdateFailed` for an invalid value or a rejected write. A write id
+    // from the request comes back unchanged on that message, so a sender can
+    // tell which write it settles; a request without one yields no id.
+    const echo = writeId == null ? {} : { writeId }
+    try {
+      if (key === "maxCost") {
+        const config = vscode.workspace.getConfiguration("kilo-code.new")
+        const normalized = this.setMaxCost(value)
+        try {
+          await config.update("maxCost", normalized, vscode.ConfigurationTarget.Global)
+        } catch (error) {
+          this.setMaxCost(config.get<number>("maxCost", 0))
+          throw error
         }
-        this.costs.rearm(sid)
-        this.requestCostAlert(sid, this.costs.sessionCost(sid))
+        this.setMaxCost(normalized)
+        for (const sid of this.trackedSessionIds) {
+          const oldLimit = this.activeAlerts.get(sid)
+          if (oldLimit !== undefined) {
+            this.activeAlerts.delete(sid)
+            this.postMessage({ type: "sessionCostAlertResolved", sessionID: sid, limit: oldLimit })
+          }
+          this.costs.rearm(sid)
+          this.requestCostAlert(sid, this.costs.sessionCost(sid))
+        }
+        this.postMessage({ type: "settingUpdated", key, value: normalized, ...echo })
+        return
       }
-      return
+      const { section, leaf } = buildSettingPath(key)
+      const invalid =
+        
+        (section === "indexing" && !validIndexingSetting(leaf, value)) ||
+        (section === "chat" && !validChatSetting(leaf, value))
+      if (invalid) {
+        this.postMessage({
+          type: "settingUpdateFailed",
+          key,
+          message: `Invalid value for the ${key} setting.`,
+          ...echo,
+        })
+        return
+      }
+      const config = vscode.workspace.getConfiguration(`kilo-code.new${section ? `.${section}` : ""}`)
+      const next = value === null ? undefined : value
+      await config.update(leaf, next, vscode.ConfigurationTarget.Global)
+      if (isWorkStyleSetting(key)) this.sendWorkStyle()
+      this.postMessage({ type: "settingUpdated", key, value: next, ...echo })
+    } catch (error) {
+      this.postMessage({
+        type: "settingUpdateFailed",
+        key,
+        message: getErrorMessage(error) || `Failed to update the ${key} setting.`,
+        ...echo,
+      })
     }
-    const { section, leaf } = buildSettingPath(key)
-    if (section === "indexing" && !validIndexingSetting(leaf, value)) return
-    if (section === "chat" && !validChatSetting(leaf, value)) return
-    const config = vscode.workspace.getConfiguration(`kilo-code.new${section ? `.${section}` : ""}`)
-    // Normalize a webview-side clear to `undefined` so VS Code removes the
-    // key from settings.json rather than persisting a literal `null`. This
-    // lets the runtime fall back to the resolved default.
-    const next = value === null ? undefined : value
-    await config.update(leaf, next, vscode.ConfigurationTarget.Global)
-    if (isWorkStyleSetting(key)) this.sendWorkStyle()
   }
 
   /**
@@ -5899,6 +5978,19 @@ export class KiloProvider implements vscode.WebviewViewProvider {
       return null
     }
     return undefined
+  }
+
+  private isAmbiguousSession(sessionId?: string): boolean {
+    return this.isSessionRouteAmbiguous(sessionId ?? "")
+  }
+
+  /** Report an unresolved session directory to the webview. */
+  private postAmbiguousSession(sessionID: string): void {
+    this.postMessage({
+      type: "error",
+      sessionID,
+      message: SESSION_ROUTE_UNRESOLVED,
+    })
   }
 
   private isCurrentProjectDirectory(directory: string): boolean {

@@ -212,6 +212,8 @@ export interface PermissionErrorMessage {
   type: "permissionError"
   permissionID: string
   stale?: boolean
+  /** User-facing reason, shown in place of the generic toast title. */
+  message?: string
 }
 
 export interface TodoUpdatedMessage {
@@ -717,6 +719,8 @@ export interface ConfigUpdatedMessage {
   collections?: ConfigCollections
   settings?: ExtensionSettings
   features: FeatureFlags
+  /** The `requestId` of the request this answers, when the request carried one. */
+  requestId?: string
 }
 
 export interface ConfigUpdateFailedMessage {
@@ -733,6 +737,8 @@ export interface ConfigUpdateFailedMessage {
   homeDir?: string
   projectConfig?: Config
   bindings?: { global?: SettingsConfigBinding; project?: SettingsConfigBinding }
+  /** The `requestId` of the request this answers, when the request carried one. */
+  requestId?: string
 }
 
 export interface ConfigBindingExpiredMessage {
@@ -1677,6 +1683,24 @@ export interface ProxyAuthStatusLoadedMessage {
   stored: boolean
 }
 
+export interface SettingUpdatedMessage {
+  type: "settingUpdated"
+  key: string
+  value: unknown
+  /** The `writeId` of the request this answers, when the request carried one. */
+  writeId?: string
+}
+
+/** The host rejected a setting written with `updateSetting`. `key` is the write key as sent. */
+export interface SettingUpdateFailedMessage {
+  type: "settingUpdateFailed"
+  key: string
+  message: string
+  details?: string
+  /** The `writeId` of the request this answers, when the request carried one. */
+  writeId?: string
+}
+
 export type ExtensionMessage =
   | {
       type: "agentManager.resolveCommentResult" | "agentManager.unresolveCommentResult"
@@ -1768,6 +1792,8 @@ export type ExtensionMessage =
   | ClaudeCompatSettingLoadedMessage
   | ConfigLoadedMessage
   | ConfigUpdatedMessage
+  | SettingUpdatedMessage
+  | SettingUpdateFailedMessage
   | ConfigUpdateFailedMessage
   | ConfigBindingExpiredMessage
   | GlobalConfigLoadedMessage

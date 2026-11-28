@@ -1167,6 +1167,9 @@ export const dict = {
   "settings.saveBar.cancel": "İptal",
   "settings.saveBar.saving": "Kaydediliyor…",
   "settings.saveBar.saveFailed": "Ayarlar kaydedilemedi",
+  "settings.saveBar.dismissError": "Kapat",
+  "settings.saveBar.unconfirmedWrite": "“{{name}}” uzantı ana bilgisayarı tarafından onaylanmadı.",
+  "settings.saveBar.unconfirmedSave": "Kaydetme uzantı ana bilgisayarı tarafından onaylanmadı. Tekrar deneyin.",
   // Missing translations - English fallbacks until translated
   "settings.agentBehaviour.createMode": "Yeni Mod Oluştur",
   "settings.agentBehaviour.createMode.button": "Oluştur",

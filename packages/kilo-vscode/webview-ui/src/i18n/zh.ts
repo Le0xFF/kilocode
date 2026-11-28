@@ -1119,6 +1119,9 @@ export const dict = {
   "settings.saveBar.saveAnyway": "仍然保存",
   "settings.saveBar.saving": "保存中…",
   "settings.saveBar.saveFailed": "无法保存设置",
+  "settings.saveBar.dismissError": "忽略",
+  "settings.saveBar.unconfirmedWrite": "扩展宿主未确认「{{name}}」。",
+  "settings.saveBar.unconfirmedSave": "扩展宿主未确认保存。请重试。",
   "settings.saveBar.cancel": "取消",
   "diffViewer.source.workspace.label": "分支",
   "diffViewer.source.workspace.tooltip":

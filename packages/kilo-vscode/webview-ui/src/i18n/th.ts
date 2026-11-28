@@ -1162,6 +1162,9 @@ export const dict = {
   "settings.saveBar.cancel": "ยกเลิก",
   "settings.saveBar.saving": "กำลังบันทึก…",
   "settings.saveBar.saveFailed": "ไม่สามารถบันทึกการตั้งค่าได้",
+  "settings.saveBar.dismissError": "ปิด",
+  "settings.saveBar.unconfirmedWrite": "โฮสต์ของส่วนขยายไม่ได้ยืนยัน “{{name}}”",
+  "settings.saveBar.unconfirmedSave": "โฮสต์ของส่วนขยายไม่ได้ยืนยันการบันทึก ลองอีกครั้ง",
   "diffViewer.source.workspace.label": "สาขา",
   "diffViewer.source.workspace.tooltip":
     "การเปลี่ยนแปลงทั้งหมดบนสาขานี้เมื่อเทียบกับสาขาเบส รวมถึงไฟล์ที่ยังไม่ได้คอมมิต (staged, unstaged, untracked) และคอมมิตในเครื่องที่ยังไม่มีในเบส",

@@ -1188,6 +1188,9 @@ export const dict = {
   "settings.saveBar.cancel": "Отмена",
   "settings.saveBar.saving": "Сохранение…",
   "settings.saveBar.saveFailed": "Не удалось сохранить настройки",
+  "settings.saveBar.dismissError": "Закрыть",
+  "settings.saveBar.unconfirmedWrite": "Хост расширения не подтвердил «{{name}}».",
+  "settings.saveBar.unconfirmedSave": "Хост расширения не подтвердил сохранение. Повторите попытку.",
   "diffViewer.source.workspace.label": "Ветка",
   "diffViewer.source.workspace.tooltip":
     "Все изменения в этой ветке по сравнению с базовой. Включает незакоммиченные файлы (staged, unstaged, неотслеживаемые) и локальные коммиты, которых ещё нет в базе.",

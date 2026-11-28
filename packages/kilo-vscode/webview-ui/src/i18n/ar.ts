@@ -1159,6 +1159,9 @@ export const dict = {
   "settings.saveBar.cancel": "إلغاء",
   "settings.saveBar.saving": "جارٍ الحفظ…",
   "settings.saveBar.saveFailed": "تعذر حفظ الإعدادات",
+  "settings.saveBar.dismissError": "رفض",
+  "settings.saveBar.unconfirmedWrite": "لم يؤكد مضيف الإضافة «{{name}}».",
+  "settings.saveBar.unconfirmedSave": "لم يؤكد مضيف الإضافة عملية الحفظ. حاول مرة أخرى.",
   "diffViewer.source.workspace.label": "الفرع",
   "diffViewer.source.workspace.tooltip":
     "جميع التغييرات على هذا الفرع مقارنة بالفرع الأساسي. يشمل الملفات غير الملتزمة (staged و unstaged وغير المتتبعة) والالتزامات المحلية التي لم تُضف بعد إلى الأساس.",

@@ -1168,6 +1168,9 @@ export const dict = {
   "settings.saveBar.cancel": "Скасувати",
   "settings.saveBar.saving": "Збереження…",
   "settings.saveBar.saveFailed": "Не вдалося зберегти налаштування",
+  "settings.saveBar.dismissError": "Закрити",
+  "settings.saveBar.unconfirmedWrite": "Хост розширення не підтвердив «{{name}}».",
+  "settings.saveBar.unconfirmedSave": "Хост розширення не підтвердив збереження. Спробуйте ще раз.",
   // Missing translations - English fallbacks until translated
   "settings.agentBehaviour.createMode": "Створити новий режим",
   "settings.agentBehaviour.createMode.button": "Створити",

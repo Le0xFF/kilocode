@@ -1194,6 +1194,9 @@ export const dict = {
   "settings.saveBar.cancel": "Anuluj",
   "settings.saveBar.saving": "Zapisywanie…",
   "settings.saveBar.saveFailed": "Nie można zapisać ustawień",
+  "settings.saveBar.dismissError": "Odrzuć",
+  "settings.saveBar.unconfirmedWrite": "Host rozszerzenia nie potwierdził „{{name}}”.",
+  "settings.saveBar.unconfirmedSave": "Host rozszerzenia nie potwierdził zapisu. Spróbuj ponownie.",
   "diffViewer.source.workspace.label": "Gałąź",
   "diffViewer.source.workspace.tooltip":
     "Wszystkie zmiany na tej gałęzi w porównaniu z gałęzią bazową. Obejmuje niezacommitowane pliki (staged, unstaged, nieśledzone) oraz lokalne commity, których jeszcze nie ma w bazie.",

@@ -1087,6 +1087,9 @@ export const dict = {
   "settings.saveBar.saveAnyway": "Salva comunque",
   "settings.saveBar.cancel": "Annulla",
   "settings.saveBar.saveFailed": "Impossibile salvare le impostazioni",
+  "settings.saveBar.dismissError": "Ignora",
+  "settings.saveBar.unconfirmedWrite": "L'host dell'estensione non ha confermato “{{name}}”.",
+  "settings.saveBar.unconfirmedSave": "L'host dell'estensione non ha confermato il salvataggio. Riprova.",
 
   // Marketplace agents (replaces modes)
   "settings.agentBehaviour.noAgentsFound": "Nessun agente trovato.",

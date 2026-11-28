@@ -1126,6 +1126,9 @@ export const dict = {
   "settings.saveBar.cancel": "取消",
   "settings.saveBar.saving": "儲存中…",
   "settings.saveBar.saveFailed": "無法儲存設定",
+  "settings.saveBar.dismissError": "忽略",
+  "settings.saveBar.unconfirmedWrite": "擴充功能主機未確認「{{name}}」。",
+  "settings.saveBar.unconfirmedSave": "擴充功能主機未確認儲存。請重試。",
   "diffViewer.source.workspace.label": "分支",
   "diffViewer.source.workspace.tooltip":
     "此分支相對於基礎分支的所有變更。包含未提交的檔案（已暫存、未暂存、未追蹤）以及尚未合入基礎分支的本機提交。",
