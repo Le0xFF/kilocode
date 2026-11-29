@@ -2,7 +2,7 @@
 
 Procedura di riferimento per ogni sync del fork offline verso upstream. È la fonte operativa usata da tutti gli step del piano (`.kilo/plans/…-leocode-upstream-sync-plan.md`) e dalla skill `.kilo/skills/upstream-sync/SKILL.md`; i vincoli strutturali sono in `PRUNE-NOTES.md`.
 
-**Baseline corrente del fork: v7.8.27** (sync 2026-11-07, window v7.8.17 → v7.8.27 in 8 slice S1–S8; tag locale `v7.8.27-offline`, backup tag `pre-sync-20261107`). Il sync precedente era v7.8.17 (2026-10-24, tag `v7.8.17-offline`).
+**Baseline corrente del fork: v7.8.40** (sync 2026-11-28, window v7.8.28 → v7.8.40 in 7 slice S9–S15 con S13 diviso in S13a/S13b; tag di rollback `pre-sync-20261128`, cold backup bundle+tarball in `/tmp/kilo/backup-20261128/` mantenuto intatto per tutte le slice; la rimozione da `/tmp` è l'ultima azione del close-out S16 e avviene solo se tutti i task di verifica sono verdi, altrimenti resta in `/tmp` e la ragione va nel report). Il sync precedente era v7.8.27 (2026-11-07, tag `pre-sync-20261107`).
 
 ## Pre-condizioni
 
@@ -57,7 +57,7 @@ Il gate finale di packaging è `bun run compile` da `packages/kilo-vscode/` (pre
 
 Approccio alla risoluzione: risolvere conflitto per conflitto seguendo la matrice take-ours/take-theirs; dove la matrice tace, la porzione marcata `kilocode_change` vince e, in assenza di marker, preferire la versione che mantiene l'applicazione offline. Non fare refactoring extra durante la risoluzione.
 
-### Matrice invarianti I1–I18 e verifica post-merge
+### Matrice invarianti I1–I19 e verifica post-merge
 
 Ogni invariante va ri-verificata con grep dopo il merge (i path sono relativi a root):
 
@@ -81,6 +81,7 @@ Ogni invariante va ri-verificata con grep dopo il merge (i path sono relativi a 
 | I16 | Auto-update assente: nessuna route string `"/global/upgrade"` e nessun endpoint/handler `upgrade` registrati in `opencode/src/server` e `opencode/src/kilocode/server` (i commenti `kilocode_change` che annotano la rimozione restano; la CLI manuale `kilo upgrade` resta) | `grep -rn '"/global/upgrade"\|HttpApiEndpoint\.\w*("upgrade"\|\.handle(Raw)?("upgrade"' packages/opencode/src/server packages/opencode/src/kilocode/server --include='*.ts'` deve essere vuoto |
 | I17 | Egress automatici bloccati: `agent-manager/project/avatar.ts` senza `fetch(` né `github.com` (avatar solo da cache, altrimenti letter tile); la riga CSP `img-src` di `webview-html-utils.ts` concede solo l'origine webview + `data:` (nessun `https:`); il setting `kilo-code.new.agentManager.prStatusPolling` ha default `false`; `core/src/ripgrep/binary.ts` senza `github.com`/`HttpClientRequest` (risoluzione `KILO_RIPGREP`/system/bundled, on-demand download disabilitato) | `grep -n 'fetch(\|github.com' packages/kilo-vscode/src/agent-manager/project/avatar.ts` deve essere vuoto; `grep -n 'img-src' packages/kilo-vscode/src/webview-html-utils.ts` senza `https:`; `grep -n -A2 '"kilo-code.new.agentManager.prStatusPolling"' packages/kilo-vscode/package.json` con `"default": false`; `grep -n 'github.com\|HttpClientRequest' packages/core/src/ripgrep/binary.ts` deve essere vuoto |
 | I18 | Short-circuit probe cablato: `SessionNetwork` espone `hasProbes()` e `kilocode/session/processor.ts` short-circuita su di essa (immediato `"retry"` quando non ci sono host di probe); senza questo wiring un `urls` non vuoto riattiverebbe i probe live anche se l'azzeramento I2 fosse riapplicato | `grep -n 'hasProbes' packages/opencode/src/session/network.ts packages/opencode/src/kilocode/session/processor.ts` deve risaltare definizione e short-circuit |
+| I19 | Telemetria permanentemente disabilitata e rimossa (hard requirement; approccio solo-guard rifiutato): nessuna referenza live a `KILO_TELEMETRY_LEVEL` nel codice di produzione (test/fixture esclusi); la superficie preference (riga UI + handler `setTelemetryLevel` / message `telemetryLevelResult`) assente dall'estensione; la superficie HTTP telemetry (`groups/telemetry.ts` + `handlers/telemetry.ts`, route `/telemetry/capture`, `/telemetry/setEnabled`, `/telemetry/level`) resta keep-deleted e lo SDK rigenerato non espone le route; `experimental.openTelemetry` è pinna a `false` (default nel config decoding) e nessun codice fork la setta a `true` | `grep -rn "KILO_TELEMETRY_LEVEL" packages/opencode/src packages/kilo-vscode/src` senza hit in produzione (solo test/fixture); `ls packages/opencode/src/kilocode/server/httpapi/groups/telemetry.ts packages/opencode/src/kilocode/server/httpapi/handlers/telemetry.ts` deve fallire; `grep -n "openTelemetry" packages/core/src/v1/config/config.ts` con default `succeed(false)`. Il guard `check:offline` (19/19) verifica tutto sul testo con i commenti rimossi (un commento non può falsare il check) |
 
 ### Tabella take-ours / take-theirs per categoria
 
@@ -154,6 +155,21 @@ Ogni invariante va ri-verificata con grep dopo il merge (i path sono relativi a 
 |---|---|
 | `#16342` core telemetry-level API: preference nel About tab + endpoint `/telemetry/*` + rigenerazione SDK | Neutralizzato come "assente per costruzione". Decisione: **endpoint rimosso (keep-deleted)**, non "kept-but-forced-off". Rimossi dalla estensione la riga UI della preference e i message handlers; il default `experimental.openTelemetry` è pinna a `false` (chiave inerte); il backend spawnato non riceve env di telemetria; il group `/telemetry/*` resta non registrato e la rigenerazione SDK sparisce le route telemetry. Nessuna path utente può abilitare la telemetria. Bloccato dall'invariante **I19** (aggiunta in questo sync a `script/check-offline-invariants.ts`: no `KILO_TELEMETRY_LEVEL` live in prod, no handler/route telemetry-level, `openTelemetry` pinna a `false`). Effetto su S12: `#16293` (endpoint core gemello) si risolve come "già fatto" — verificare, non ri-editare. |
 
+### Casi limite emersi nel sync v7.8.28 → v7.8.40 (2026-11-28, S9–S15)
+
+| Caso | Gestione |
+|---|---|
+| S13 troppo grande per una slice: il dry-run `git merge-tree --write-tree --name-only v7.8.36 leocode` dava 54 conflitti di contenuto | Split pianificato in **S13a** (SHA midpoint `0e6ad52d`) + **S13b** (`v7.8.36`); il midpoint passa 19/19 + test:unit prima di S13b. La regola di split (>~25 conflitti) è ora parte della checklist |
+| Bulk `git checkout --theirs` su più file (incidente in S12, ricapitato in S14) | Il checkout-theirs in blocco aveva sovrascritto 6–7 manifest di dipendenze con i hard-cut del fork (I3/I7), riportando dipendenze online: caught via `bun install`/drop-check, ripristinati dai file del pre-sync tag. Regola: sui file shared con hard-cut mai bulk checkout — solo risoluzioni mirate hunk-per-hunk |
+| S13b full-revert della superficie auth (user-ruled) + restore | La full-revert di S13b (auth/login wave #16556/#16564/#16488 keep-deleted come superficie pruned) ha fatto cadere anche fix ortogonali del fork: #16518/#16479 (auto-approve persistence + saved-rule removal UI) e #16519/#16487/#16515 (settings-save confirmations + session-dir resolution) → restore in commit separati (`1d7ceb0d37`, `3880d6b74c` con i fix di test) |
+| Floor upstream alzato a `^1.105.1` + identità `kilo-code` (S13b) | Rifiutato per **I12** + identità fork: `packages/kilo-vscode/package.json` resta a `^1.103.0` / `kilo-code-offline`; il delta upstream sul package.json è tenuto alla versione corrente + bump di versione, floor/identità mai riallineate. Documentato, non "fixato" |
+| `visual-regression.yml` **keep-ours** (deviazione, S13b) | Upstream l'ha rimosso (#16580) ma il fork lo mantiene: è nell'allowlist I10 di `script/check-workflows.ts` (11 file) e la fallback dei baseline visual al close-out (S16) passa da quella job |
+| `ui-browser-tests.yml` (S13b) | keep-deleted (superficie upstream-only, non nel set del fork) |
+| `modes-migrator` (S13b) | Graft del migrator upstream con la `OrganizationMode` locale del fork (la superficie organization è keep-deleted): la enum/mapping è adattata allo schema locale |
+| devDep `@opencode-ai/script` in `packages/ui` (S14) | Aggiunto come devDependency: senza di esso il typecheck in clean-install falliva sugli import dello script package |
+| #16637 split (S15) | `publish.yml` keep-deleted (toolchain publish pruned) / `smoke-test.yml` take-theirs; release commit `c0b44ac0b6` → versione 7.8.40 |
+| Baseline `providers-load-failure-chromium-linux.png` (S13a) | `git rm` nel slice (baseline di una story nuova senza counterpart nel fork al momento); rigenerata una sola volta al close-out S16 insieme al resto del set |
+
 ## Rollback
 
 Il tag `pre-sync-*` congela il HEAD di `leocode` prima del merge:
@@ -175,7 +191,7 @@ Un sync è completo quando:
 
 - Gli step 0–8 del piano sono completati, ciascuno approvato dall'utente prima dello step successivo.
 - Ogni step termina con codebase compilabile, eccetto lo step merge (step 2) la cui riconciliazione è completata nello step 5 — dipendenza esplicita a due step prevista dal piano.
-- Le invarianti I1–I18 sono verificate una per una: `bun run check:offline` (guard `script/check-offline-invariants.ts`, traduzione programmatica dei grep della matrice sopra) deve uscire a 0, più lo smoke offline. La matrice resta la fonte; il guard ne automatizza l'assertion post-merge.
+- Le invarianti I1–I19 sono verificate una per una: `bun run check:offline` (guard `script/check-offline-invariants.ts`, traduzione programmatica dei grep della matrice sopra; riporta 19/19) deve uscire a 0, più lo smoke offline. La matrice resta la fonte; il guard ne automatizza l'assertion post-merge.
 - Il target del sync è completamente integrato: `git rev-list --count leocode..<target>` == 0, dove `<target>` è il tag upstream di chiusura (es. `v7.8.27`) con la deviazione merge-on-tag-SHA sopra, oppure `origin/main` quando si mergea la punta.
 - Nessuna funzionalità online è riattivata: gateway/claw/cloud/telemetry assenti da runtime e type surface; il marketplace è **probe-zeroed** — gli endpoint `/kilocode/marketplace` (list) e `/kilocode/marketplace/install` restano registrati per stabilità di forma ma non toccano mai la rete: il fetch del catalogo `api.kilo.ai` è azzerato in `packages/opencode/src/kilocode/marketplace/api.ts` (restituisce catalogo vuoto, stile I2) e il download remoto di skill (`marketplace/skill-archive.ts` → `stageSkill`) fallisce subito con un errore offline; l'installazione locale di MCP/agent/config resta.
 - Test unit, guard CI (`check-workflows`, `check-forbidden-strings`, `check-kilo-generated-artifacts`, `check-md-table-padding`, `check-kilocode-duplication`, `check-offline-invariants`), `compile` e smoke offline sono verdi.

@@ -1,5 +1,18 @@
 # kilo-code-offline
 
+## 7.8.40
+
+### Offline fork (leocode)
+
+This build is the **offline `leocode` fork** of Kilo Code, synced to upstream v7.8.40 (v7.8.28 → v7.8.40 in this cycle: 7 slices S9–S15, with S13 split into S13a/S13b, merged on the upstream tag SHAs rather than the `origin/main` tip, per plan). It runs fully offline against your local OpenAI-compatible providers only — there is no Kilo Gateway, marketplace service, cloud sessions, or KiloClaw, and all telemetry is disabled **and removed**.
+
+- Adopted from upstream: the provider-view-per-panel-project refresh (#16452), the permissions/auto-approve overhaul (#16414/#16453/#16479/#16518/#16484), the config-doc conversion, provider hardening (#16480/#16511/#16540), the #14982 Agent Manager worktree fix, the #16080 Mercury Edit retirement (Codestral becomes the default autocomplete model), SDK 7.9.0, the dependency bumps (hono 4.13.18, @hono/node-server 2.1.7, node-forge 1.4.3, fast-xml-parser 5.12.0), and the window's CI churn.
+- Rejected or removed for offline use: the **Kilo telemetry preference UI + telemetry-level API (#16342/#16293 — removed entirely, pinned off by invariant I19)**, #16506 session-export upload, Session Host hosted-workspace/PR/profile/extra-repo endpoints, Cloud Agent control-token exchange, gateway-charged cost display (#16098), `client.kilo.edit` + gateway edit exports (gone with the pruned gateway + SDK regen), kilo-bench/publish CI (#16637), `ui-browser-tests.yml`, and the upstream VS Code floor raise to `^1.105.1` (the fork keeps `^1.103.0` — I12). The auth/login UI wave (#16556/#16564/#16488) was reverted in full and its orthogonal fork fixes restored (auto-approve persistence #16518, saved-rule removal #16479, settings-save confirmations #16519/#16487, session-dir resolution #16515).
+- Invariants I1–I19 re-verified via `bun run check:offline` (19/19, I19 new in this cycle) plus the matrix greps.
+- VS Code floor: `engines.vscode`/`@types/vscode` remain at `^1.103.0` (I12) — the upstream floor raise was rejected, not accepted.
+- Extension identity `kilocode.kilo-code-offline` and the probe-zeroed marketplace are unchanged; the VSIX artifacts are now named `kilo-code-7.8.40-{linux,win32}.vsix` (version flows from the merged release commit; anything keyed on the old `7.8.27` filename must be updated).
+- Close-out (2026-11-29): all gates green (typecheck 20/20, lint, root guards, `check:offline` 19/19, unit suite 514/514, `knip`, `check-kilocode-change`, `compile`, `package:vsix` with the `dist/node_modules` playwright-runtime self-check, offline smoke: `/provider` = local/configured providers only, marketplace empty catalog, `/telemetry/*` 404/405, proxy-auth inactive without credentials, 8 standard proxy vars inherited from the shell (I14), zero outbound sockets); visual baselines regenerated once — the only delta is the new `settings/providers-load-failure` story baseline (its PNG had been removed in S13a), every other baseline compared unchanged.
+
 ## 7.8.27
 
 ### Offline fork (leocode)
