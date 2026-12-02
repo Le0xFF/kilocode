@@ -397,16 +397,20 @@ const fail = (id: string, name: string, detail: string) => results.push({ id, na
 }
 
 // ---------------------------------------------------------------------------
-// I12 — VS Code 1.103 floor: engines.vscode and @types/vscode pinned to
-// ^1.103.0 in the extension manifest. Any upstream change raising the floor
-// (newer vscode APIs, @types/vscode past 1.103) must be rejected or
-// neutralized during conflict resolution; a silent bump fails here.
+// I12 — VS Code/VSCodium 1.140 floor: engines.vscode and @types/vscode
+// pinned to ^1.140.0 in the extension manifest. Hosts below this line
+// (VS Code < 1.137 / VSCodium < 1.140) treat transient webview
+// service-worker registration failures (microsoft/vscode#125993) as fatal
+// and leave webview panels blank; the self-heal fix (microsoft/vscode#333833)
+// shipped in VS Code 1.137 / VSCodium 1.140.06880. Any upstream change
+// altering the floor (up or down) must be rejected or neutralized during
+// conflict resolution; a silent bump fails here.
 // ---------------------------------------------------------------------------
 {
   const rel = "packages/kilo-vscode/package.json"
   const text = await readText(rel)
   if (text === null) {
-    fail("I12", "vscode 1.103 floor", `${rel} not found`)
+    fail("I12", "vscode 1.140 floor", `${rel} not found`)
   } else {
     const pkg = JSON.parse(text) as {
       engines?: { vscode?: string }
@@ -416,10 +420,10 @@ const fail = (id: string, name: string, detail: string) => results.push({ id, na
     const engine = pkg.engines?.vscode
     const types = pkg.devDependencies?.["@types/vscode"] ?? pkg.dependencies?.["@types/vscode"]
     const parts: string[] = []
-    if (engine !== "^1.103.0") parts.push(`engines.vscode is ${engine ?? "missing"}, expected ^1.103.0`)
-    if (types !== "^1.103.0") parts.push(`@types/vscode is ${types ?? "missing"}, expected ^1.103.0`)
-    if (parts.length === 0) pass("I12", "vscode 1.103 floor")
-    else fail("I12", "vscode 1.103 floor", parts.join("; "))
+    if (engine !== "^1.140.0") parts.push(`engines.vscode is ${engine ?? "missing"}, expected ^1.140.0`)
+    if (types !== "^1.140.0") parts.push(`@types/vscode is ${types ?? "missing"}, expected ^1.140.0`)
+    if (parts.length === 0) pass("I12", "vscode 1.140 floor")
+    else fail("I12", "vscode 1.140 floor", parts.join("; "))
   }
 }
 

@@ -1,5 +1,11 @@
 # kilo-code-offline
 
+## Unreleased
+
+### Offline fork (leocode)
+
+- VS Code floor raised to `^1.140.0` (invariant I12, user-approved 2026-12-02): hosts below VS Code 1.137 / VSCodium 1.140 treat transient webview service-worker registration failures (microsoft/vscode#125993) as fatal and leave the Kilo webview panels blank; the self-heal fix (microsoft/vscode#333833 — registration retry with backoff plus webview reload) ships in VS Code 1.137 and in the first VSCodium release carrying it, 1.140.06880. `engines.vscode`/`@types/vscode` are aligned at `^1.140.0` and the `check:offline` I12 guard asserts the new floor.
+
 ## 7.8.40
 
 ### Offline fork (leocode)
